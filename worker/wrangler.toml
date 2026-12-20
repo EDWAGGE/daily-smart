@@ -9,10 +9,10 @@ crons = ["*/15 * * * *"]
 SITE_URL = "https://edwagge.github.io/daily-smart"
 GRAPH_URL = "https://graph.facebook.com/v26.0"
 
-# The storage. "wrangler kv namespace create STORE" gives the real id during setup.
+# The storage. This id is not a secret.
 [[kv_namespaces]]
 binding = "STORE"
-id = "SET_DURING_SETUP"
+id = "a6e08cb8b6cc4e3ba7b70adcd4eda79a"
 
 [observability]
 enabled = true

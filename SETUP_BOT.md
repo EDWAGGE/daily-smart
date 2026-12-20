@@ -4,13 +4,11 @@ The bot's code is finished. These steps give it a home and a WhatsApp number. **
 
 Never paste a token or secret into a chat, a file or GitHub. You type each one into the terminal yourself, when it asks.
 
-## 1. Put the app online
-- **Claude:** publish the project on GitHub Pages, so the link in the 8 AM message opens on your phone.
+## 1. Put the app online: done
+https://edwagge.github.io/daily-smart/
 
-## 2. Cloudflare (the bot's home)
-1. **You:** create a free account at https://dash.cloudflare.com/sign-up. Stay on the Free plan.
-2. **You:** in a terminal in the `worker` folder, run `npx wrangler login` and approve it in the browser.
-3. **Claude:** create the storage, upload the bot and give you its web address.
+## 2. Cloudflare (the bot's home): done
+The bot lives at https://daily-smart-bot.edwagge-studio.workers.dev and checks the time every 15 minutes. It stays silent until steps 3 to 5 are finished.
 
 ## 3. Meta (the WhatsApp number)
 1. **You:** create a developer account at https://developers.facebook.com, then create an app and add WhatsApp to it. Meta gives you a free test number.
@@ -29,7 +27,7 @@ Never paste a token or secret into a chat, a file or GitHub. You type each one i
 | `npx wrangler secret put VERIFY_TOKEN` | any long random phrase you make up |
 
 ## 5. Connect the two
-1. **You:** in Meta's WhatsApp settings, set the webhook address to the bot's address followed by `/webhook`, enter the same VERIFY_TOKEN, and subscribe to `messages`.
+1. **You:** in Meta's WhatsApp settings, set the webhook address to `https://daily-smart-bot.edwagge-studio.workers.dev/webhook`, enter the same VERIFY_TOKEN, and subscribe to `messages`.
 2. **Claude:** put the start date, the test number and the bot's address into `config.json` and publish it.
 3. **You:** send "hi" to the test number from your phone. The bot should answer within a few seconds.
 
