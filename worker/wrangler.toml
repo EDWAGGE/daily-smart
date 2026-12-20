@@ -8,6 +8,7 @@ crons = ["*/15 * * * *"]
 [vars]
 SITE_URL = "https://edwagge.github.io/daily-smart"
 GRAPH_URL = "https://graph.facebook.com/v26.0"
+WABA_ID = "2214393945953414" # the WhatsApp account the bot's number belongs to
 
 # The storage. This id is not a secret.
 [[kv_namespaces]]

@@ -175,6 +175,19 @@ async function handleMessage(env, msg, now) {
 }
 
 // ---------- timer ----------
+// Meta only passes messages on once the WhatsApp account is subscribed to the app. Done once.
+export async function ensureSubscribed(env) {
+  if (!env.WABA_ID || !env.ACCESS_TOKEN || (await env.STORE.get(`subscribed:${env.WABA_ID}`))) return;
+  const res = await fetch(`${env.GRAPH_URL}/${env.WABA_ID}/subscribed_apps`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.ACCESS_TOKEN}` },
+  });
+  const text = (await res.text()).slice(0, 300);
+  if (!res.ok) throw new Error(`Could not subscribe to WhatsApp messages: ${res.status} ${text}`);
+  await env.STORE.put(`subscribed:${env.WABA_ID}`, "1");
+  console.log("Subscribed to WhatsApp messages", text);
+}
+
 export async function tick(env, now) {
   const last = Number(await env.STORE.get("lastMessage")) || 0;
   const age = now - last;
@@ -309,6 +322,11 @@ export default {
     return new Response("Not found", { status: 404 });
   },
   async scheduled(event, env) {
+    try {
+      await ensureSubscribed(env);
+    } catch (e) {
+      console.error(e.message);
+    }
     await tick(env, event.scheduledTime);
   },
 };

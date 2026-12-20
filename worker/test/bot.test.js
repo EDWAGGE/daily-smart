@@ -1,7 +1,7 @@
 import { test, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import bot, { tick } from "../src/index.js";
+import bot, { tick, ensureSubscribed } from "../src/index.js";
 
 const ME = "2340000000000", SECRET = "test-secret", HOUR = 3600e3;
 const at = (s) => Date.parse(`${s}:00+01:00`); // Lagos time
@@ -109,6 +109,15 @@ test("rejects fake senders, other numbers and duplicates", async () => {
   assert.equal(sent.length, 0);
   await say("help", { id: "same" }); await say("help", { id: "same" });
   assert.equal(sent.length, 1);
+});
+
+test("subscribes to WhatsApp messages once, and retries after a failure", async () => {
+  env.WABA_ID = "222";
+  const calls = () => fetch.mock.calls.filter((c) => c.arguments[0].endsWith("/222/subscribed_apps")).length;
+  mock.method(globalThis, "fetch", async () => (fail ? new Response("no", { status: 400 }) : Response.json({ success: true })));
+  fail = true; await assert.rejects(ensureSubscribed(env));
+  fail = false; await ensureSubscribed(env); await ensureSubscribed(env);
+  assert.equal(calls(), 2);
 });
 
 test("webhook check from Meta", async () => {
