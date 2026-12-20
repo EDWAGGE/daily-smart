@@ -1,0 +1,79 @@
+{
+  "id": "inflation",
+  "number": 5,
+  "subject": "Money",
+  "color": "#b45309",
+  "title": "Inflation",
+  "minutes": 6,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p><b>Inflation</b> means the prices of most things go up over time. So the same amount of money buys <b>less</b> than before.</p><p>Your ₦5,000 note doesn't change, but what it can buy shrinks.</p>"
+    },
+    {
+      "heading": "A simple example",
+      "body": "<p>Say a loaf of bread costs ₦1,000 this year and ₦1,200 next year. The price went up by ₦200, which is <b>20%</b>.</p><p>Official inflation does this for a big \"basket\" of things people buy: food, transport, rent and more. In Nigeria, the National Bureau of Statistics publishes it.</p>"
+    },
+    {
+      "heading": "What causes it",
+      "body": "<ul><li><b>Too much money chasing too few goods:</b> if people have more money but there isn't more to buy, sellers raise prices.</li><li><b>Rising costs:</b> when fuel, transport or imported goods get dearer, sellers pass it on.</li><li><b>A weaker currency:</b> imports cost more naira.</li></ul>"
+    },
+    {
+      "heading": "Who it hurts",
+      "body": "<p>Inflation hurts people who keep savings in cash, and people whose salary doesn't rise.</p><p>If your bank pays you 5% a year but prices rise 20%, your money is actually <b>losing</b> buying power. Economists call what's left after inflation the <b>real return</b>.</p>"
+    },
+    {
+      "heading": "How it's fought",
+      "body": "<p>The central bank, in Nigeria the <b>CBN</b>, usually fights inflation by <b>raising interest rates</b>.</p><p>Loans become more expensive, so people and businesses borrow and spend less, and prices rise more slowly. The cost is a slower economy and sometimes fewer jobs.</p>"
+    },
+    {
+      "heading": "A little is normal",
+      "body": "<p>Most central banks don't aim for zero. Many in richer countries aim for about 2% a year.</p><p>Falling prices, called <b>deflation</b>, can be harmful too: people delay buying, hoping things get cheaper, and businesses suffer.</p>"
+    },
+    {
+      "heading": "Protecting yourself",
+      "body": "<ul><li>Build skills that raise your income</li><li>Compare any savings rate with the inflation rate</li><li>Avoid holding a lot of cash for a long time</li><li>Run from \"double your money\" offers; they are often scams</li></ul>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Inflation means money buys less over time.</li><li>It's measured with a basket of common items.</li><li>Central banks raise interest rates to fight it.</li><li>Savings only grow for real if they beat inflation.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What does inflation mean?",
+      "options": [
+        "Prices rise and money buys less",
+        "Everyone's salary goes up",
+        "The naira gets stronger"
+      ],
+      "answer": 0,
+      "explanation": "Inflation shrinks what your money can buy."
+    },
+    {
+      "question": "To fight inflation, a central bank usually…",
+      "options": [
+        "Prints more money",
+        "Raises interest rates",
+        "Closes the banks"
+      ],
+      "answer": 1,
+      "explanation": "Dearer loans slow spending, so prices rise more slowly."
+    },
+    {
+      "question": "Your savings earn 5% a year while prices rise 20%. What happens?",
+      "options": [
+        "You get richer",
+        "Your money buys less over time",
+        "Nothing changes"
+      ],
+      "answer": 1,
+      "explanation": "Your real return is negative."
+    }
+  ]
+}

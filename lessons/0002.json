@@ -1,0 +1,79 @@
+{
+  "id": "saturn",
+  "number": 2,
+  "subject": "Space",
+  "color": "#3730a3",
+  "title": "Saturn",
+  "minutes": 6,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p>Saturn is the <b>sixth planet</b> from the Sun and the second biggest, after Jupiter.</p><p>It's a <b>gas giant</b>. There's no solid ground to stand on. If you tried to land, you'd just sink deeper into thicker and hotter gas.</p>"
+    },
+    {
+      "heading": "What it's made of",
+      "body": "<p>Saturn is mostly <b>hydrogen and helium</b>, the same light gases that make up the Sun.</p><p>It's so light for its size that its average density is <b>less than water</b>. People like to say it would float in a bathtub, if you could find one big enough.</p>"
+    },
+    {
+      "heading": "The famous rings",
+      "body": "<p>The rings aren't solid. They're billions of pieces of <b>ice and rock</b>, from specks of dust to chunks as big as a house, all circling the planet.</p><p>They're hundreds of thousands of kilometres wide, but amazingly thin. In many places the main rings are only about 10 metres thick.</p>"
+    },
+    {
+      "heading": "Days and years",
+      "body": "<ul><li><b>One day</b> on Saturn is only about 10.7 hours, because it spins very fast.</li><li>That fast spin makes it bulge out at the middle.</li><li><b>One year</b>, one trip around the Sun, takes about 29 Earth years.</li></ul>"
+    },
+    {
+      "heading": "A crowd of moons",
+      "body": "<p>Saturn has more known moons than any other planet: more than 270 by 2025.</p><p><b>Titan</b>, the biggest, is larger than the planet Mercury and has a thick, hazy atmosphere. <b>Enceladus</b> shoots jets of water ice into space from an ocean hidden under its icy crust, so scientists search there for signs of life.</p>"
+    },
+    {
+      "heading": "Visiting Saturn",
+      "body": "<p>NASA's <b>Cassini</b> spacecraft circled Saturn from 2004 to 2017, then ended its mission by diving into the planet.</p><p>It carried a small probe called <b>Huygens</b>, which landed on Titan in 2005. NASA is now preparing a flying drone called <b>Dragonfly</b> to explore Titan.</p>"
+    },
+    {
+      "heading": "Why it matters on Earth",
+      "body": "<p>Titan has clouds, rain, rivers and lakes, but they're made of liquid <b>methane and ethane</b>, not water.</p><p>Studying a weather system so different from ours helps scientists understand how weather and climate work in general, including on Earth.</p>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Saturn is a gas giant of hydrogen and helium.</li><li>Its rings are ice and rock, wide but very thin.</li><li>A day is about 10.7 hours, a year about 29 Earth years.</li><li>Titan has lakes of liquid methane and ethane.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is Saturn mostly made of?",
+      "options": [
+        "Rock and iron",
+        "Hydrogen and helium",
+        "Water"
+      ],
+      "answer": 1,
+      "explanation": "Like the Sun, Saturn is mostly these two light gases."
+    },
+    {
+      "question": "What are Saturn's rings made of?",
+      "options": [
+        "Glowing gas",
+        "Pieces of ice and rock",
+        "One solid sheet of metal"
+      ],
+      "answer": 1,
+      "explanation": "Billions of chunks, from dust to house-sized."
+    },
+    {
+      "question": "Titan's lakes are filled with…",
+      "options": [
+        "Water",
+        "Liquid methane and ethane",
+        "Lava"
+      ],
+      "answer": 1,
+      "explanation": "Titan is far too cold for liquid water on its surface."
+    }
+  ]
+}

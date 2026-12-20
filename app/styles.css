@@ -60,3 +60,4 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .empty h2{font-size:26px;margin:6px 0}
 h3{font-size:20px;margin:22px 0 10px}
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+a.big{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}

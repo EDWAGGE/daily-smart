@@ -1,0 +1,79 @@
+{
+  "id": "gravity",
+  "number": 3,
+  "subject": "Physics",
+  "color": "#1d4ed8",
+  "title": "Gravity and the Moon",
+  "minutes": 7,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p><b>Gravity</b> is the pull that every object with mass has on every other object.</p><ul><li>More mass means a stronger pull.</li><li>More distance means a weaker pull.</li></ul><p>Earth is huge, so its pull on you is strong enough to keep your feet on the ground.</p>"
+    },
+    {
+      "heading": "Newton's big thought",
+      "body": "<p><b>Isaac Newton</b> realised that the force pulling an apple to the ground is the same force keeping the Moon going around Earth.</p><p>That was a giant idea: the same rules work on Earth and in the sky.</p>"
+    },
+    {
+      "heading": "Why the Moon doesn't fall",
+      "body": "<p>Here's the surprise: the Moon <b>is</b> falling, all the time!</p><p>But it's also moving sideways at about <b>1 kilometre every second</b>. As it falls towards Earth, it travels so far sideways that it keeps missing. That endless falling and missing is called an <b>orbit</b>.</p>"
+    },
+    {
+      "heading": "The cannonball test",
+      "body": "<p>Imagine a cannon on a very tall mountain. Fire it gently and the ball lands nearby. Fire harder and it lands further away.</p><p>Fire it fast enough, and the ground curves away as fast as the ball falls. It never lands. That's exactly how satellites and the International Space Station stay up.</p>"
+    },
+    {
+      "heading": "Tides",
+      "body": "<p>The Moon's gravity tugs on Earth's oceans and makes the water bulge. As Earth spins through those bulges, most coasts get <b>two high tides and two low tides</b> a day.</p><p>The Sun pulls too. When the Sun and Moon line up, tides are extra big.</p>"
+    },
+    {
+      "heading": "When gravity wins",
+      "body": "<p>Gravity also holds our air. Smaller worlds like Mars have weaker gravity, which is partly why Mars lost most of its air over billions of years.</p><p>In stars, gravity pulls in while heat pushes out. When a big star runs out of fuel, the heat stops pushing, gravity wins and the core <b>collapses</b>, into a neutron star or even a black hole.</p>"
+    },
+    {
+      "heading": "The Moon is drifting away",
+      "body": "<p>Astronauts on the Apollo missions left mirrors on the Moon. Scientists bounce lasers off them to measure its distance.</p><p>The result: the Moon moves about <b>3.8 centimetres further away</b> each year, roughly as fast as your fingernails grow. Meanwhile, Earth's day is very slowly getting longer.</p>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Gravity pulls masses together, weaker with distance.</li><li>The Moon is always falling, but moves sideways fast enough to keep missing.</li><li>The Moon's pull makes the tides.</li><li>When a big star dies, gravity makes it collapse.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why doesn't the Moon crash into Earth?",
+      "options": [
+        "There's no gravity in space",
+        "It moves sideways fast enough to keep missing",
+        "Magnets push it away"
+      ],
+      "answer": 1,
+      "explanation": "It is always falling, but its sideways speed carries it around Earth."
+    },
+    {
+      "question": "What mainly causes ocean tides?",
+      "options": [
+        "Wind",
+        "The Moon's gravity",
+        "Rivers flowing into the sea"
+      ],
+      "answer": 1,
+      "explanation": "The Moon's pull makes the oceans bulge."
+    },
+    {
+      "question": "What happens when a big star runs out of fuel?",
+      "options": [
+        "It floats away",
+        "Gravity makes its core collapse",
+        "It turns into a planet"
+      ],
+      "answer": 1,
+      "explanation": "Without heat pushing out, gravity crushes the core."
+    }
+  ]
+}

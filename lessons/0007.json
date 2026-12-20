@@ -1,0 +1,79 @@
+{
+  "id": "water",
+  "number": 7,
+  "subject": "Environment",
+  "color": "#047857",
+  "title": "The water cycle and safe water",
+  "minutes": 7,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p>Earth's water is always on the move: from the sea to the sky, to the land and back to the sea.</p><p>It's the same water that has been going round for billions of years. Some of the water you drank today may once have fallen as rain on dinosaurs.</p>"
+    },
+    {
+      "heading": "The steps",
+      "body": "<ul><li><b>Evaporation:</b> the sun heats water and it rises as vapour</li><li><b>Transpiration:</b> plants release water from their leaves</li><li><b>Condensation:</b> vapour cools into clouds</li><li><b>Precipitation:</b> rain, hail or snow</li><li><b>Runoff and infiltration:</b> water flows to rivers or soaks into the ground</li></ul>"
+    },
+    {
+      "heading": "How little we can use",
+      "body": "<p>About <b>97%</b> of Earth's water is salty ocean. Most of the fresh water that's left is frozen in ice or hidden deep underground.</p><p>Less than 1% of all the water on Earth is fresh water that's easy for us to reach. That's why protecting it matters so much.</p>"
+    },
+    {
+      "heading": "Wells and groundwater",
+      "body": "<p>Rain that soaks into the ground becomes <b>groundwater</b>, which feeds wells and boreholes. Soil filters out some germs on the way.</p><p>But a shallow well too close to a pit latrine or soakaway can get contaminated, especially in sandy soil, where the water table is high, as in much of Lagos, and during the rainy season.</p>"
+    },
+    {
+      "heading": "Floods",
+      "body": "<p>Heavy rain can overwhelm drains. Flood water then mixes sewage and rubbish into streets, streams and wells.</p><p>That's why cholera and other gut infections often rise after floods. Drains blocked with plastic waste make the flooding worse.</p>"
+    },
+    {
+      "heading": "Making water safe at home",
+      "body": "<ul><li><b>Boil it:</b> a full rolling boil for one minute kills germs</li><li><b>Chlorinate it:</b> use water treatment tablets or the right drops of bleach</li><li><b>Filter it:</b> a good filter removes many germs</li><li><b>Store it well:</b> covered containers and clean cups</li></ul>"
+    },
+    {
+      "heading": "The climate link",
+      "body": "<p>Warmer air can hold more water vapour. So as the climate warms, heavy downpours can become stronger in many places, bringing more floods.</p><p>Other places get longer dry spells and droughts. Both extremes make safe water harder to get.</p>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Water cycles: evaporation, condensation, precipitation, runoff.</li><li>Less than 1% of Earth's water is easy-to-reach fresh water.</li><li>Keep latrines well away from wells.</li><li>Boil, chlorinate or filter water you're unsure of.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Rain falling from clouds is called…",
+      "options": [
+        "Evaporation",
+        "Precipitation",
+        "Condensation"
+      ],
+      "answer": 1,
+      "explanation": "Precipitation is any water falling from the sky."
+    },
+    {
+      "question": "Most of Earth's water is…",
+      "options": [
+        "Fresh river water",
+        "Salty ocean water",
+        "Frozen ice"
+      ],
+      "answer": 1,
+      "explanation": "About 97% is in the oceans."
+    },
+    {
+      "question": "Which simple step kills germs in water at home?",
+      "options": [
+        "Boiling it",
+        "Adding sugar",
+        "Leaving it in the fridge"
+      ],
+      "answer": 0,
+      "explanation": "A rolling boil for one minute kills germs."
+    }
+  ]
+}

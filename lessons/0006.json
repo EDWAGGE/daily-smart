@@ -1,0 +1,79 @@
+{
+  "id": "immune",
+  "number": 6,
+  "subject": "Your body",
+  "color": "#be123c",
+  "title": "The immune system",
+  "minutes": 7,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p>Your <b>immune system</b> is your body's army. It defends you against germs: bacteria, viruses, fungi and parasites.</p><p>It works in layers: walls, fast fighters and specialists with memory.</p>"
+    },
+    {
+      "heading": "The first wall",
+      "body": "<ul><li><b>Skin</b> blocks most germs</li><li><b>Mucus</b> in your nose and throat traps them</li><li><b>Stomach acid</b> kills many that you swallow</li><li><b>Tears and saliva</b> contain germ-killing substances</li></ul>"
+    },
+    {
+      "heading": "The fast fighters",
+      "body": "<p>If germs get through, white blood cells rush in. Some of them, like <b>macrophages</b>, swallow and destroy invaders.</p><p>The redness, heat and swelling around a cut is called <b>inflammation</b>. It's the body sending more fighters to the spot. A fever can also help slow germs down.</p>"
+    },
+    {
+      "heading": "The specialists",
+      "body": "<p><b>B cells</b> make <b>antibodies</b>: Y-shaped proteins that lock onto one particular germ, like a key fitting one lock, and mark it for destruction.</p><p><b>T cells</b> find and kill your own cells that have been infected, and help direct the whole fight.</p>"
+    },
+    {
+      "heading": "Memory",
+      "body": "<p>After a fight, some B and T cells stay behind as <b>memory cells</b>.</p><p>If the same germ comes back, they recognise it and attack so fast that you often don't get sick at all. That's what <b>immunity</b> means.</p>"
+    },
+    {
+      "heading": "How vaccines work",
+      "body": "<p>A vaccine shows your immune system a harmless version or a piece of a germ. Your body builds memory cells without you getting sick.</p><p>In 1796, <b>Edward Jenner</b> used cowpox to protect against smallpox. Vaccines went on to wipe smallpox off the planet. It was declared eradicated in 1980.</p>"
+    },
+    {
+      "heading": "The environment link",
+      "body": "<p>Your defences depend on how you live. Good food, clean water and sleep keep them strong.</p><p><b>Malnutrition</b> weakens immunity, which is why germs like cholera are deadlier where people are hungry. Smoky, polluted air also irritates the airways and makes infections easier.</p>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Skin, mucus and acid are the first wall.</li><li>White blood cells attack fast.</li><li>B cells make antibodies; T cells kill infected cells.</li><li>Memory cells give immunity, and vaccines build them safely.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What makes antibodies?",
+      "options": [
+        "Red blood cells",
+        "B cells",
+        "Skin cells"
+      ],
+      "answer": 1,
+      "explanation": "B cells produce antibodies that target one specific germ."
+    },
+    {
+      "question": "Why are you less likely to catch the same germ twice?",
+      "options": [
+        "Memory cells recognise it",
+        "The germ gets tired",
+        "Fever kills it forever"
+      ],
+      "answer": 0,
+      "explanation": "Memory cells launch a fast attack the second time."
+    },
+    {
+      "question": "How do vaccines work?",
+      "options": [
+        "They kill every germ in the body",
+        "They safely train immune memory",
+        "They replace your blood"
+      ],
+      "answer": 1,
+      "explanation": "They teach the body to recognise a germ without making you sick."
+    }
+  ]
+}

@@ -14,6 +14,9 @@ You write lessons for Daily Smart, a personal daily learning app.
 
 ## Writing
 - Save one JSON file per lesson: `lessons/0008.json`, `lessons/0009.json`, and so on.
+- `color` is a dark hex colour that white text reads well on, the same for every lesson in a subject. `answer` counts from 0.
+- Quiz text goes out on WhatsApp: keep a question, its 3 options and any explanation under 800 characters together.
+- When the batch has passed its checks, set `count` in `lessons/index.json` to the highest lesson number, with no gaps. The app and the bot only see lessons up to that number.
 - Write at most 10 lessons per job, unless told a smaller number.
 - If you are unsure of a fact, leave it out.
 

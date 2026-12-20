@@ -1,0 +1,261 @@
+// Daily Smart WhatsApp bot (Cloudflare Worker).
+// fetch():     receives your WhatsApp messages from Meta, and gives the app your quiz scores.
+// scheduled(): wakes every 15 minutes to send the morning message, reminders and keep-alive.
+
+const MIN = 60_000;
+const HOUR = 60 * MIN;
+const WINDOW = 24 * HOUR - 5 * MIN; // Meta allows 24 hours; stop 5 minutes early to be safe
+const KEEP_ALIVE_AFTER = 23 * HOUR;
+const MONTHLY_LIMIT = 900; // stay well under Meta's 1,000 free messages a month
+const LOW_STOCK = 14;
+
+// Lagos time, and how long after that time a message may still go out
+const SLOTS = [
+  { name: "morning", at: 8 * 60, late: 180 },
+  { name: "noon", at: 12 * 60, late: 60 },
+  { name: "evening", at: 19 * 60, late: 60 },
+];
+
+const HELP = "Here's what I understand:\n\n*Done*: you've finished today's lesson, start the quiz\n*Quiz*: take today's quiz again\n*Lesson*: get today's lesson link\n*Help*: show this list";
+
+// ---------- dates (Lagos is always UTC+1) ----------
+const lagos = (now) => new Date(now + HOUR);
+const dateOf = (now) => lagos(now).toISOString().slice(0, 10);
+const minuteOf = (now) => lagos(now).getUTCHours() * 60 + lagos(now).getUTCMinutes();
+const pad = (n) => String(n).padStart(4, "0");
+
+// ---------- lessons, read from the website ----------
+async function getJson(env, path) {
+  const res = await fetch(`${env.SITE_URL}/${path}`);
+  if (!res.ok) throw new Error(`Could not read ${path}: ${res.status}`);
+  return res.json();
+}
+const getLesson = (env, n) => getJson(env, `lessons/${pad(n)}.json`);
+
+async function listResults(env) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await env.STORE.list({ prefix: "result:", cursor });
+    for (const k of page.keys) {
+      const [, date, n] = k.name.split(":");
+      out.push({ date, lesson: Number(n), score: k.metadata.score, of: k.metadata.of });
+    }
+    cursor = page.list_complete ? null : page.cursor;
+  } while (cursor);
+  return out;
+}
+
+// Which lesson belongs to today? After the stock runs out, the lowest-scoring old lesson comes back.
+async function getToday(env, now) {
+  const date = dateOf(now);
+  const [config, { count }] = await Promise.all([getJson(env, "config.json"), getJson(env, "lessons/index.json")]);
+  if (!config.startDate) return { date, day: 0, lesson: null };
+  const day = Math.round((Date.parse(date) - Date.parse(config.startDate)) / (24 * HOUR)) + 1;
+  if (day < 1) return { date, day, lesson: null, startDate: config.startDate };
+  if (day <= count) return { date, day, lesson: day, left: count - day, count };
+  let lesson = Number(await env.STORE.get(`review:${date}`)) || null;
+  if (!lesson) {
+    const latest = new Map();
+    for (const r of await listResults(env)) latest.set(r.lesson, r); // keys are in date order
+    const worst = [...latest.values()].sort((a, b) => a.score / a.of - b.score / b.of || a.date.localeCompare(b.date))[0];
+    lesson = worst ? worst.lesson : 1;
+    await env.STORE.put(`review:${date}`, String(lesson), { expirationTtl: 7 * 86400 });
+  }
+  return { date, day, lesson, left: 0, count, review: true };
+}
+
+// ---------- sending ----------
+async function send(env, content, now) {
+  const key = `count:${dateOf(now).slice(0, 7)}`;
+  const used = Number(await env.STORE.get(key)) || 0;
+  if (used >= MONTHLY_LIMIT) throw new Error("Monthly safety limit reached, message not sent");
+  const res = await fetch(`${env.GRAPH_URL}/${env.PHONE_NUMBER_ID}/messages`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.ACCESS_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to: env.MY_NUMBER, ...content }),
+  });
+  if (!res.ok) throw new Error(`WhatsApp refused the message: ${res.status} ${(await res.text()).slice(0, 300)}`);
+  try {
+    await env.STORE.put(key, String(used + 1), { expirationTtl: 62 * 86400 });
+  } catch (e) {
+    console.error("Could not update the message count", e.message); // the message itself was sent
+  }
+}
+const sendText = (env, body, now) => send(env, { type: "text", text: { body, preview_url: false } }, now);
+const sendButtons = (env, body, buttons, now) =>
+  send(env, {
+    type: "interactive",
+    interactive: {
+      type: "button",
+      body: { text: body },
+      action: { buttons: buttons.map(([id, title]) => ({ type: "reply", reply: { id, title } })) },
+    },
+  }, now);
+
+// ---------- messages ----------
+async function lessonText(env, today, greeting) {
+  if (!today.lesson) {
+    return today.startDate ? `Your first lesson arrives on ${today.startDate}.` : "I'm connected! Your start date isn't set yet, so there's no lesson today.";
+  }
+  const { title } = await getLesson(env, today.lesson);
+  let text = today.review
+    ? `${greeting}It's a review day. Let's go over this one again: *${title}*`
+    : `${greeting}Today's lesson is ready: *${title}*`;
+  text += `\n\n${env.SITE_URL}/app/`;
+  if (today.review) text += "\n\nYou've read every lesson. Ask Claude Code to write the next batch.";
+  else if (today.left < LOW_STOCK) text += `\n\nOnly ${today.left} new lesson${today.left === 1 ? "" : "s"} left after today. Ask Claude Code for the next batch.`;
+  return text;
+}
+
+// A button id holds the whole quiz so far: quiz:<lesson>:<question>:<earlier answers>:<this answer>
+function question(lesson, n, q, answers, before = "") {
+  const item = lesson.quiz[q];
+  const body = `${before}*Question ${q + 1} of ${lesson.quiz.length}*\n${item.question}\n\n${item.options.map((o, i) => `*${"ABC"[i]}.* ${o}`).join("\n")}`;
+  return [body, item.options.map((_, i) => [`quiz:${n}:${q}:${answers}:${i}`, "ABC"[i]])];
+}
+
+async function startQuiz(env, n, now, before) {
+  const [body, buttons] = question(await getLesson(env, n), n, 0, "", before);
+  await sendButtons(env, body, buttons, now);
+}
+
+async function answerQuiz(env, id, today, now) {
+  const m = /^quiz:(\d+):(\d):(\d*):([0-2])$/.exec(id);
+  if (!m) return;
+  const n = Number(m[1]), q = Number(m[2]), answers = m[3] + m[4];
+  const lesson = await getLesson(env, n);
+  const item = lesson.quiz[q];
+  const feedback = `${Number(m[4]) === item.answer ? "✅ Correct!" : `❌ Not quite. The answer is ${"ABC"[item.answer]}.`} ${item.explanation}`;
+
+  if (q + 1 < lesson.quiz.length) {
+    const [body, buttons] = question(lesson, n, q + 1, answers, `${feedback}\n\n`);
+    await sendButtons(env, body, buttons, now);
+    return;
+  }
+  const of = lesson.quiz.length;
+  const score = lesson.quiz.filter((x, i) => Number(answers[i]) === x.answer).length;
+  await env.STORE.put(`result:${today.date}:${pad(n)}`, "1", { metadata: { score, of } });
+  if (n === today.lesson) await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
+  const praise = score === of ? "Perfect score. Well done! 🌟" : score >= 2 ? "Nice one, well done! 👏" : "Good effort. Every try makes it stick. 💪";
+  await sendText(env, `${feedback}\n\n*You scored ${score} out of ${of}.* ${praise}`, now);
+}
+
+async function handleMessage(env, msg, now) {
+  // Every message from you reopens the free 24-hour window
+  const at = Math.min(Number(msg.timestamp) * 1000 || now, now);
+  const last = Number(await env.STORE.get("lastMessage")) || 0;
+  if (at > last) await env.STORE.put("lastMessage", String(at));
+
+  const button = msg.interactive?.button_reply?.id;
+  if (button === "keep") return sendText(env, "Got it! Your lessons will keep coming. 👍", now);
+
+  const today = await getToday(env, now);
+  if (button) return answerQuiz(env, button, today, now);
+  if (msg.type === "reaction") return;
+
+  const text = (msg.text?.body || "").trim().toLowerCase();
+  const cmd = /^(done|quiz|lesson|help|hi|hello|start)\b[\s.!]*(\d+)?[\s.!]*$/.exec(text);
+  if (!cmd) return sendText(env, `I didn't catch that.\n\n${HELP}`, now);
+  const [, word, number] = cmd;
+  if (word === "help") return sendText(env, HELP, now);
+
+  if (word === "done" || word === "quiz") {
+    const n = number ? Number(number) : today.lesson;
+    if (!n) return sendText(env, await lessonText(env, today, ""), now);
+    const newest = Math.min(today.day, today.count);
+    if (n < 1 || n > newest) return sendText(env, "That lesson is still a surprise! 🎁", now);
+    if (word === "done" && n === today.lesson) await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
+    return startQuiz(env, n, now, word === "done" ? "Well done for reading! Quick quiz time.\n\n" : "");
+  }
+  await sendText(env, await lessonText(env, today, "Hello! "), now);
+  // No need to announce the lesson again at 8 AM
+  if (today.lesson) await env.STORE.put(`sent:${today.date}:morning`, "1", { expirationTtl: 3 * 86400 });
+}
+
+// ---------- timer ----------
+export async function tick(env, now) {
+  const last = Number(await env.STORE.get("lastMessage")) || 0;
+  const age = now - last;
+  if (age >= WINDOW) return; // outside the free window: stay quiet, never pay
+
+  const date = dateOf(now), minute = minuteOf(now);
+  const slot = SLOTS.find((s) => minute >= s.at && minute < s.at + s.late);
+  if (slot) {
+    const key = `sent:${date}:${slot.name}`;
+    const [sent, done] = await Promise.all([env.STORE.get(key), env.STORE.get(`done:${date}`)]);
+    if (!sent && !done) {
+      const today = await getToday(env, now);
+      if (today.lesson) {
+        const text = slot.name === "morning" ? await lessonText(env, today, "Good morning! ")
+          : slot.name === "noon" ? `Your lesson is waiting whenever you have a few minutes. 📖\n\n${env.SITE_URL}/app/`
+          : `Still time for today's lesson. It only takes a few minutes. 🌙\n\n${env.SITE_URL}/app/`;
+        await sendText(env, text, now);
+        await env.STORE.put(key, "1", { expirationTtl: 3 * 86400 });
+      }
+    }
+  }
+
+  if (age >= KEEP_ALIVE_AFTER && !(await env.STORE.get(`keep:${last}`))) {
+    await sendButtons(env, "Tap 👍 to keep your lessons coming.", [["keep", "👍 Keep coming"]], now);
+    await env.STORE.put(`keep:${last}`, "1", { expirationTtl: 3 * 86400 });
+  }
+}
+
+// ---------- security ----------
+// Meta signs every message with your app secret, so nobody else can pretend to be WhatsApp
+async function signedByMeta(env, request, body) {
+  const hex = /^sha256=([0-9a-f]{64})$/.exec(request.headers.get("X-Hub-Signature-256") || "")?.[1];
+  if (!hex || !env.APP_SECRET) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.APP_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  return crypto.subtle.verify("HMAC", key, Uint8Array.from(hex.match(/../g), (b) => parseInt(b, 16)), body);
+}
+
+async function webhook(request, env) {
+  const body = await request.arrayBuffer();
+  if (!(await signedByMeta(env, request, body))) return new Response("Not allowed", { status: 401 });
+  const data = JSON.parse(new TextDecoder().decode(body));
+  for (const entry of data.entry || []) {
+    for (const change of entry.changes || []) {
+      const value = change.value || {};
+      if (value.metadata?.phone_number_id !== env.PHONE_NUMBER_ID) continue;
+      for (const msg of value.messages || []) {
+        if (msg.from !== env.MY_NUMBER) { console.log("Ignored a message from another number"); continue; }
+        if (await env.STORE.get(`seen:${msg.id}`)) continue; // Meta sometimes delivers twice
+        await env.STORE.put(`seen:${msg.id}`, "1", { expirationTtl: 86400 });
+        try {
+          await handleMessage(env, msg, Date.now());
+        } catch (e) {
+          console.error("Could not answer a message:", e.message);
+        }
+      }
+    }
+  }
+  return new Response("ok");
+}
+
+// Lets the app show your streak and scores. Holds lesson numbers, dates and scores only.
+async function progress(env) {
+  const today = await getToday(env, Date.now());
+  const review = today.review ? { date: today.date, lesson: today.lesson } : null;
+  return Response.json({ results: await listResults(env), review }, {
+    headers: { "Access-Control-Allow-Origin": new URL(env.SITE_URL).origin, "Cache-Control": "no-store" },
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/webhook" && request.method === "GET") {
+      const p = url.searchParams;
+      const ok = p.get("hub.mode") === "subscribe" && env.VERIFY_TOKEN && p.get("hub.verify_token") === env.VERIFY_TOKEN;
+      return ok ? new Response(p.get("hub.challenge")) : new Response("Not allowed", { status: 403 });
+    }
+    if (url.pathname === "/webhook" && request.method === "POST") return webhook(request, env);
+    if (url.pathname === "/progress" && request.method === "GET") return progress(env);
+    return new Response("Not found", { status: 404 });
+  },
+  async scheduled(event, env) {
+    await tick(env, event.scheduledTime);
+  },
+};

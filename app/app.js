@@ -9,95 +9,133 @@ immune:`<svg viewBox="0 0 300 180"><path d="M150 14l70 26v46c0 44-30 70-70 84-40
 water:`<svg viewBox="0 0 300 180"><circle cx="50" cy="38" r="22" fill="#ffd166"/><path d="M180 40a22 22 0 0 1 40-8 18 18 0 0 1 30 14 16 16 0 0 1-6 30h-70a18 18 0 0 1 6-36z" fill="#fff"/><g stroke="#bae6fd" stroke-width="4" stroke-linecap="round"><path d="M196 86l-6 14M214 86l-6 14M232 86l-6 14"/></g><path d="M0 150q40-14 80 0t80 0 80 0 60 0v30H0z" fill="#0ea5e9"/><path d="M180 150l30-44 26 30 18-16 46 30z" fill="#4ade80"/><g fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6"><path d="M70 138q-10-50 40-70"/></g><path d="M104 64l10 4-6 9" fill="none" stroke="#fff" stroke-width="3"/><text x="40" y="118" font-size="12" fill="#fff" font-family="Nunito" font-weight="800">evaporation</text><text x="196" y="122" font-size="12" fill="#fff" font-family="Nunito" font-weight="800">rain</text></svg>`
 };
 
-const K="dailysmart.v1";
-const pad=n=>String(n).padStart(2,"0");
-const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+// ---------- saved progress ----------
+const K="dailysmart.v2";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd=d=>d.toLocaleDateString("en-CA",{timeZone:"Africa/Lagos"}); // 2026-12-20
+const addDays=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
 const today=ymd(new Date());
-let save={start:today,done:{}};
+let save={start:today,results:[],review:null};
 try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.start)save=s}catch(e){}
 const store=()=>{try{localStorage.setItem(K,JSON.stringify(save))}catch(e){}};
 store();
-const dayNo=Math.max(0,Math.round((parse(today)-parse(save.start))/864e5));
-const unlocked=i=>i<=dayNo;
 
+// ---------- lessons and settings ----------
+let config={},count=0,day=1;
+const L={}; // lessons by number, only the ones already unlocked
 let ui={view:"today",lesson:null,quiz:null,answers:{}};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-$("today-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"})+" · Day "+(dayNo+1);
+const getJson=async(url,opts)=>{const r=await fetch(url,opts);if(!r.ok)throw new Error(url+" "+r.status);return r.json()};
+const loadLesson=async n=>L[n]??=await getJson(`../lessons/${String(n).padStart(4,"0")}.json`);
+const unlockedList=()=>Array.from({length:Math.max(0,Math.min(day,count))},(_,i)=>i+1);
+const result=n=>save.results.filter(r=>r.lesson===n).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+const doneToday=n=>save.results.some(r=>r.lesson===n&&r.date===today);
 
+// Today's lesson number, an old one on a review day, or null
 function todaysLesson(){
-  for(let i=0;i<L.length;i++){if(unlocked(i)&&!save.done[L[i].id])return i}
-  return -1;
+  if(day<1)return null;
+  if(day<=count)return day;
+  if(config.botUrl)return save.review?.date===today?save.review.lesson:null;
+  if(save.review?.date!==today){
+    const worst=unlockedList().map(result).filter(Boolean).sort((a,b)=>a.score/a.of-b.score/b.of||a.date.localeCompare(b.date))[0];
+    save.review={date:today,lesson:worst?worst.lesson:1};store();
+  }
+  return save.review.lesson;
 }
 
-function lessonView(i){
-  const l=L[i],n=l.cards.length,d=save.done[l.id];
-  const cards=l.cards.map((c,k)=>`<article class="card" id="card-${k}"><div class="step">${k+1} of ${n}</div><h2>${c[0]}</h2>${c[1]}${k===n-1?`<button class="big" id="done-btn">I'm done for today</button>`:""}</article>`).join("");
-  return `<section style="--c:${l.c}">
-  <div class="hero" style="background:${l.c}"><div><span class="tag">${l.subject}</span><h1>${l.title}</h1><div class="meta">Day ${i+1} · about ${l.mins} minutes${d?" · finished":""}</div></div>${ART[l.id]}</div>
+// Quiz scores live with the WhatsApp bot once it is connected
+async function syncProgress(){
+  if(!config.botUrl)return;
+  try{const p=await getJson(config.botUrl+"/progress");save.results=p.results;save.review=p.review;store()}catch(e){console.warn("Could not reach the bot, showing saved progress")}
+}
+
+// ---------- screens ----------
+function doneButton(n){
+  if(!config.botNumber)return `<button class="big" id="done-btn">I'm done for today</button>`;
+  const text=n===todaysLesson()?"Done":"Done "+n;
+  return `<a class="big" id="done-link" href="https://wa.me/${config.botNumber}?text=${encodeURIComponent(text)}">I'm done for today</a><p class="note">This opens WhatsApp. Press send and your quiz will arrive there.</p>`;
+}
+
+function lessonView(n){
+  const l=L[n],c=l.cards.length,d=result(n),review=day>count&&n===todaysLesson();
+  const cards=l.cards.map((x,k)=>`<article class="card" id="card-${k}"><div class="step">${k+1} of ${c}</div><h2>${x.heading}</h2>${x.body}${k===c-1?doneButton(n):""}</article>`).join("");
+  return `<section style="--c:${l.color}">
+  <div class="hero" style="background:${l.color}"><div><span class="tag">${l.subject}</span><h1>${l.title}</h1><div class="meta">${review?"Review day":"Day "+n} · about ${l.minutes} minutes${d?" · finished":""}</div></div>${ART[l.id]||""}</div>
   <div class="track" id="track" tabindex="0" aria-label="Lesson cards">${cards}</div>
   <div class="ctrl"><button id="prev" aria-label="Previous card">Back</button><div class="dots" id="dots">${l.cards.map(()=>"<i></i>").join("")}</div><button id="next" aria-label="Next card">Next</button></div>
   <div id="quiz-box"></div></section>`;
 }
 
-function quizView(i){
-  const l=L[i];
+// The in-app quiz is used only until the WhatsApp bot is connected
+function quizView(n){
+  const l=L[n];
   const qs=l.quiz.map((q,k)=>{
     const a=ui.answers[k];
-    const opts=q.o.map((o,j)=>{let cls="opt";if(a!=null){if(j===q.a)cls+=" right";else if(j===a)cls+=" wrong"}return `<button class="${cls}" data-q="${k}" data-o="${j}" ${a!=null?"disabled":""}>${esc(o)}</button>`}).join("");
-    return `<div class="q"><b>${k+1}. ${esc(q.q)}</b>${opts}${a!=null?`<div class="why">${a===q.a?"Correct! ":"Not quite. "}${esc(q.why)}</div>`:""}</div>`;
+    const opts=q.options.map((o,j)=>{let cls="opt";if(a!=null){if(j===q.answer)cls+=" right";else if(j===a)cls+=" wrong"}return `<button class="${cls}" data-q="${k}" data-o="${j}" ${a!=null?"disabled":""}>${esc(o)}</button>`}).join("");
+    return `<div class="q"><b>${k+1}. ${esc(q.question)}</b>${opts}${a!=null?`<div class="why">${a===q.answer?"Correct! ":"Not quite. "}${esc(q.explanation)}</div>`:""}</div>`;
   }).join("");
-  const answered=Object.keys(ui.answers).length;
   let end="";
-  if(answered===l.quiz.length){
-    const score=l.quiz.filter((q,k)=>ui.answers[k]===q.a).length;
-    if(!save.done[l.id]){save.done[l.id]={score,of:l.quiz.length,date:today};store()}
+  if(Object.keys(ui.answers).length===l.quiz.length){
+    const score=l.quiz.filter((q,k)=>ui.answers[k]===q.answer).length;
+    if(!doneToday(n)){save.results.push({date:today,lesson:n,score,of:l.quiz.length});store()}
     const msg=score===l.quiz.length?"Perfect score. Well done!":score>=2?"Nice one, well done!":"Good effort. Tomorrow's another chance.";
-    end=`<div class="score">${score} out of ${l.quiz.length}. ${msg}</div><p class="note">Your next lesson unlocks tomorrow morning. Soon this quiz will come to you on WhatsApp instead.</p>`;
+    end=`<div class="score">${score} out of ${l.quiz.length}. ${msg}</div>`;
   }
   return `<div class="quiz"><h2>Quick quiz</h2><div style="color:var(--soft)">Three questions on ${esc(l.title.toLowerCase())}.</div>${qs}${end}</div>`;
 }
 
 function libraryView(){
-  return `<h3 style="margin-top:0">Your lessons</h3><div class="grid">${L.map((l,i)=>{
-    if(!unlocked(i))return `<div class="tile locked"><span class="s">Day ${i+1}</span><span class="t">A surprise</span><span class="d">Unlocks in ${i-dayNo} day${i-dayNo>1?"s":""}</span></div>`;
-    const d=save.done[l.id];
-    return `<button class="tile" style="background:${l.c}" data-open="${i}"><span class="s">Day ${i+1} · ${l.subject}</span><span class="t">${l.title}</span><span class="d">${d?"Done · "+d.score+" of "+d.of:"Ready to read"}</span></button>`;
-  }).join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
+  const open=unlockedList().reverse().map(n=>{
+    const l=L[n],d=result(n);
+    return `<button class="tile" style="background:${l.color}" data-open="${n}"><span class="s">Day ${n} · ${l.subject}</span><span class="t">${l.title}</span><span class="d">${d?"Done · "+d.score+" of "+d.of:"Ready to read"}</span></button>`;
+  });
+  const from=Math.max(1,day+1),locked=Array.from({length:Math.max(0,Math.min(6,count-from+1))},(_,k)=>from+k)
+    .map(n=>`<div class="tile locked"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">Unlocks in ${n-day} day${n-day>1?"s":""}</span></div>`);
+  return `<h3 style="margin-top:0">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
 }
 
 function streak(){
-  let s=0,d=parse(today);
-  const days=new Set(Object.values(save.done).map(x=>x.date));
-  if(!days.has(ymd(d)))d.setDate(d.getDate()-1);
-  while(days.has(ymd(d))){s++;d.setDate(d.getDate()-1)}
+  const days=new Set(save.results.map(r=>r.date));
+  let s=0,d=days.has(today)?today:addDays(today,-1);
+  while(days.has(d)){s++;d=addDays(d,-1)}
   return s;
 }
 
 function progressView(){
-  const done=Object.values(save.done);
+  const open=unlockedList(),done=open.map(result).filter(Boolean);
   const right=done.reduce((a,x)=>a+x.score,0),of=done.reduce((a,x)=>a+x.of,0);
-  const subs=[...new Set(L.map(l=>l.subject))].map(s=>{const ls=L.filter(l=>l.subject===s);return{s,c:ls[0].c,n:ls.filter(l=>save.done[l.id]).length,t:ls.length}});
+  const subs=[...new Set(open.map(n=>L[n].subject))].map(s=>{const ns=open.filter(n=>L[n].subject===s);return{s,c:L[ns[0]].color,n:ns.filter(result).length,t:ns.length}});
   return `<div class="stats"><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${done.length}</b><span>lessons done</span></div><div class="stat"><b>${of?Math.round(right/of*100)+"%":"–"}</b><span>quiz score</span></div></div>
-  <div class="bars"><b style="font-size:18px">Subjects covered</b>${subs.map(x=>`<div class="bar"><div style="display:flex;justify-content:space-between;background:none;height:auto;margin-bottom:4px"><span>${x.s}</span><span>${x.n} of ${x.t}</span></div><div><i style="width:${x.t?x.n/x.t*100:0}%;background:${x.c}"></i></div></div>`).join("")}</div>
-  <p class="note">Your progress is saved on this phone.</p>`;
+  <div class="bars"><b style="font-size:18px">Subjects so far</b>${subs.map(x=>`<div class="bar"><div style="display:flex;justify-content:space-between;background:none;height:auto;margin-bottom:4px"><span>${x.s}</span><span>${x.n} of ${x.t}</span></div><div><i style="width:${x.n/x.t*100}%;background:${x.c}"></i></div></div>`).join("")}</div>
+  <p class="note">${config.botUrl?"Your scores come from your WhatsApp quizzes.":"Your progress is saved on this phone."}</p>`;
 }
 
-function render(){
+const message=(title,text,button="")=>`<div class="empty"><svg width="90" height="90" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffb703"/><path d="M12 21l6 6 11-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${title}</h2><p>${text}</p>${button}</div>`;
+
+async function render(){
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.v===ui.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  const v=$("view");
-  if(ui.view==="library"){v.innerHTML=libraryView();return}
-  if(ui.view==="progress"){v.innerHTML=progressView();return}
-  let i=ui.lesson!=null?ui.lesson:todaysLesson();
-  if(i<0){
-    const last=L.reduce((a,l,k)=>save.done[l.id]&&save.done[l.id].date===today?k:a,-1);
-    v.innerHTML=`<div class="empty"><svg width="90" height="90" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffb703"/><path d="M12 21l6 6 11-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>You're done for today</h2><p>${dayNo+1>=L.length?"You've finished this week's batch. New lessons are on the way.":"Your next surprise lesson unlocks tomorrow morning."}</p>${last>=0?`<button class="big" style="--c:${L[last].c};background:${L[last].c}" data-open="${last}">Read today's lesson again</button>`:""}</div>`;
-    return;
+  const v=$("view"),view=ui.view,asked=ui.lesson;
+  try{
+    if(view!=="today"){
+      await Promise.all(unlockedList().map(loadLesson));
+      if(ui.view===view)v.innerHTML=view==="library"?libraryView():progressView();
+      return;
+    }
+    const n=asked??todaysLesson();
+    if(n==null){v.innerHTML=day<1?message("Almost time","Your first lesson unlocks soon."):message("You're all caught up","New lessons are on the way.");return}
+    await loadLesson(n);
+    if(ui.view!==view||ui.lesson!==asked)return; // you moved on while it was loading
+    if(asked==null&&doneToday(n)&&ui.quiz!==n){
+      v.innerHTML=message("You're done for today","Your next surprise lesson unlocks tomorrow morning.",`<button class="big" style="background:${L[n].color}" data-open="${n}">Read today's lesson again</button>`);
+      return;
+    }
+    v.innerHTML=lessonView(n);
+    wireLesson(n);
+  }catch(e){
+    console.error(e);
+    v.innerHTML=message("Couldn't load this","Check your internet connection, then open the app again.");
   }
-  v.innerHTML=lessonView(i);
-  wireLesson(i);
 }
 
 function wireLesson(i){
@@ -114,19 +152,41 @@ function wireLesson(i){
   $("next").onclick=()=>step(1);
   t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
   upd();
+  if(config.botNumber)return; // the quiz happens in WhatsApp
   const showQuiz=()=>{$("quiz-box").innerHTML=quizView(i)};
   $("done-btn").onclick=()=>{ui.quiz=i;showQuiz();$("quiz-box").scrollIntoView({behavior:"smooth",block:"start"})};
-  if(ui.quiz===i||save.done[L[i].id]){
-    if(save.done[L[i].id]&&ui.quiz!==i){ui.answers={};L[i].quiz.forEach((q,k)=>ui.answers[k]=q.a)}
-    showQuiz();
-  }
+  if(ui.quiz===i)showQuiz();
   $("quiz-box").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ui.answers[+b.dataset.q]=+b.dataset.o;showQuiz()});
 }
 
-document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ui.view=b.dataset.v;ui.lesson=null;ui.quiz=null;ui.answers={};location.hash=ui.view;render()});
-$("view").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(!b)return;ui.view="today";ui.lesson=+b.dataset.open;ui.quiz=null;ui.answers={};render();window.scrollTo(0,0)});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(["today","library","progress"].includes(h)&&h!==ui.view){ui.view=h;ui.lesson=null;render()}});
+// ---------- start ----------
+const VIEWS=["today","library","progress"];
+const show=(view,lesson=null)=>{ui={view,lesson,quiz:null,answers:{}};return render()};
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+b.dataset.v);show(b.dataset.v)});
+$("view").addEventListener("click",async e=>{const b=e.target.closest("[data-open]");if(!b)return;await show("today",+b.dataset.open);window.scrollTo(0,0)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==ui.view)show(h)});
+// Coming back to the app: load the new day, or the score you just got in WhatsApp
+document.addEventListener("visibilitychange",async()=>{
+  if(document.hidden)return;
+  if(ymd(new Date())!==today){location.reload();return}
+  const before=JSON.stringify(save.results);
+  await syncProgress();
+  if(JSON.stringify(save.results)!==before)show(ui.view,ui.lesson);
+});
 
-const h=location.hash.slice(1);
-if(["today","library","progress"].includes(h))ui.view=h;
-render();
+(async()=>{
+  try{
+    let index;
+    [config,index]=await Promise.all([getJson("../config.json",{cache:"no-cache"}),getJson("../lessons/index.json",{cache:"no-cache"})]);
+    count=index.count;
+  }catch(e){
+    console.error(e);
+    $("view").innerHTML=message("Couldn't load this","Check your internet connection, then open the app again.");
+    return;
+  }
+  day=Math.round((Date.parse(today)-Date.parse(config.startDate||save.start))/864e5)+1;
+  $("today-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Lagos"})+(day>0?" · Day "+day:"");
+  await syncProgress();
+  const h=location.hash.slice(1);
+  show(VIEWS.includes(h)?h:"today");
+})();

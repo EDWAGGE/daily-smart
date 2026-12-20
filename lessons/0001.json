@@ -1,0 +1,79 @@
+{
+  "id": "cholera",
+  "number": 1,
+  "subject": "Environmental health",
+  "color": "#0e7490",
+  "title": "Cholera",
+  "minutes": 7,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p>Cholera is a disease caused by a tiny germ called <b>Vibrio cholerae</b>. It lives in dirty water and food and attacks your gut.</p><p>It can kill a healthy adult within hours. But here's the good news: it's one of the easiest serious diseases to treat, if you act fast.</p>"
+    },
+    {
+      "heading": "How it spreads",
+      "body": "<p>When a sick person passes stool, millions of germs come out with it. If that stool gets into drinking water, other people swallow the germs.</p><ul><li>A pit latrine leaking into a nearby well</li><li>Flood water mixing sewage into streams and wells</li><li>Food washed in dirty water, or touched with unwashed hands</li></ul>"
+    },
+    {
+      "heading": "What it does inside you",
+      "body": "<p>The germ sticks to the wall of your small intestine and releases a poison, called a toxin.</p><p>Normally your gut <b>absorbs</b> water. The toxin flips that switch, so your gut <b>pours water out</b> instead. The result is huge amounts of watery stool that looks like rice water, often with vomiting.</p>"
+    },
+    {
+      "heading": "Why it kills",
+      "body": "<p>The germ itself doesn't eat your organs. What kills is <b>dehydration</b>: losing water and salts faster than you can replace them.</p><p>Without enough fluid, the blood thickens, blood pressure falls and the kidneys and heart start to fail. Many infected people feel only mild illness, but they can still pass the germ on.</p>"
+    },
+    {
+      "heading": "The detective story",
+      "body": "<p>In 1854, cholera hit Soho in London. At the time, most people believed disease came from \"bad air\".</p><p>A doctor called <b>John Snow</b> marked every death on a map. They clustered around one water pump on Broad Street. He got the pump's handle removed, and his map helped prove that cholera travels through water. Many people call him a father of epidemiology.</p>"
+    },
+    {
+      "heading": "How we treat it",
+      "body": "<p>The hero is <b>oral rehydration solution</b> (ORS): clean water with the right amounts of salt and sugar. The sugar helps the gut pull the salt and water back in.</p><p>Most patients recover with ORS alone. Very sick patients need fluids through a drip, and antibiotics can make the illness shorter.</p>"
+    },
+    {
+      "heading": "Cholera in Nigeria today",
+      "body": "<p>Cholera outbreaks still happen in Nigeria, often in the rainy season, when floods push sewage into wells and streams. Lagos had an outbreak in 2024.</p><p>The real cure is environmental: safe water, proper toilets, handwashing and clean food. That's exactly the work of environmental health. An oral cholera vaccine also helps during outbreaks.</p>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Cholera is a water and food germ, spread by stool.</li><li>It kills by dehydration, not by the germ eating you.</li><li>ORS saves most lives.</li><li>Clean water and toilets stop it at the source.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What actually kills people who have cholera?",
+      "options": [
+        "The germ eating their organs",
+        "Dehydration from losing so much fluid",
+        "A very high fever"
+      ],
+      "answer": 1,
+      "explanation": "The toxin makes the gut pour out water and salts. Losing them is what kills."
+    },
+    {
+      "question": "John Snow traced the 1854 London outbreak to…",
+      "options": [
+        "A water pump",
+        "Bad air from rubbish heaps",
+        "Rats in the sewers"
+      ],
+      "answer": 0,
+      "explanation": "Deaths clustered around the Broad Street pump."
+    },
+    {
+      "question": "What is the first treatment for most cholera patients?",
+      "options": [
+        "Painkillers",
+        "Oral rehydration solution",
+        "Stopping all drinking"
+      ],
+      "answer": 1,
+      "explanation": "ORS replaces the water and salts the body has lost."
+    }
+  ]
+}

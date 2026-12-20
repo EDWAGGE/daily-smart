@@ -1,0 +1,79 @@
+{
+  "id": "typhoid",
+  "number": 4,
+  "subject": "Environmental health",
+  "color": "#c2410c",
+  "title": "Typhoid fever",
+  "minutes": 7,
+  "source": {
+    "name": "",
+    "url": ""
+  },
+  "series": null,
+  "cards": [
+    {
+      "heading": "The big idea",
+      "body": "<p>Typhoid fever is caused by a bacterium called <b>Salmonella Typhi</b>. Only humans carry it.</p><p>It spreads when food or water gets contaminated with the stool, or sometimes urine, of an infected person. Then someone else swallows it.</p>"
+    },
+    {
+      "heading": "What it feels like",
+      "body": "<ul><li>A fever that climbs higher day by day and lasts</li><li>Weakness, headache and stomach pain</li><li>Constipation or diarrhoea</li></ul><p>Without treatment, it can make a hole in the intestine, which is an emergency.</p>"
+    },
+    {
+      "heading": "Carriers and Typhoid Mary",
+      "body": "<p>Some people recover but keep the germ in their body, often in the gallbladder. They feel fine, but they can still spread it. They're called <b>carriers</b>.</p><p>The most famous was <b>Mary Mallon</b>, a cook in New York in the early 1900s. She infected many people through the food she made and became known as \"Typhoid Mary\".</p>"
+    },
+    {
+      "heading": "The testing problem in Nigeria",
+      "body": "<p>Many people are told \"you have typhoid\" after a <b>Widal test</b>. But the Widal test is unreliable. It can come back positive because of an old infection, a vaccine or another illness.</p><p>A <b>blood culture</b> is the better test. Because of this, typhoid is often diagnosed when it isn't there, and antibiotics get overused.</p>"
+    },
+    {
+      "heading": "Germs that fight back",
+      "body": "<p>Every time antibiotics are used when they're not needed, the germs that survive get stronger.</p><p>In 2016, a strain of typhoid that resists most common antibiotics, called <b>XDR typhoid</b>, spread in Pakistan. It's a warning to the whole world.</p>"
+    },
+    {
+      "heading": "How engineering beat it",
+      "body": "<p>In the early 1900s, cities in Europe and America saw typhoid fall sharply after they built clean piped water, filtered it and added chlorine.</p><p>Safe water defeated typhoid in those cities before antibiotics even existed. That's environmental health at work.</p>"
+    },
+    {
+      "heading": "How to prevent it",
+      "body": "<ul><li>Drink safe water and use proper toilets</li><li>Wash hands with soap, especially before eating and cooking</li><li>Eat food that's well cooked and still hot</li><li>Get vaccinated: the newer typhoid conjugate vaccine protects for years</li></ul>"
+    },
+    {
+      "heading": "Remember this",
+      "body": "<ul><li>Typhoid spreads through contaminated food and water.</li><li>Healthy-looking carriers can spread it.</li><li>The Widal test is unreliable; blood culture is better.</li><li>Clean water beat typhoid before antibiotics did.</li></ul>"
+    }
+  ],
+  "quiz": [
+    {
+      "question": "How does typhoid mainly spread?",
+      "options": [
+        "Mosquito bites",
+        "Contaminated food and water",
+        "Coughing"
+      ],
+      "answer": 1,
+      "explanation": "Germs from stool or urine get into food or water."
+    },
+    {
+      "question": "Which test is more reliable for typhoid?",
+      "options": [
+        "Widal test",
+        "Blood culture",
+        "Looking at the tongue"
+      ],
+      "answer": 1,
+      "explanation": "The Widal test gives many false positives."
+    },
+    {
+      "question": "A person who looks healthy but spreads typhoid is called a…",
+      "options": [
+        "Carrier",
+        "Vector",
+        "Patient zero"
+      ],
+      "answer": 0,
+      "explanation": "Like Typhoid Mary, carriers spread germs without feeling sick."
+    }
+  ]
+}

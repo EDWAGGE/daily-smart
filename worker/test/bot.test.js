@@ -1,0 +1,141 @@
+import { test, beforeEach, mock } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import bot, { tick } from "../src/index.js";
+
+const ME = "2340000000000", SECRET = "test-secret", HOUR = 3600e3;
+const at = (s) => Date.parse(`${s}:00+01:00`); // Lagos time
+let env, sent, count, config, fail, ids = 0;
+
+class FakeKV {
+  m = new Map();
+  async get(k) { return this.m.get(k)?.v ?? null; }
+  async put(k, v, o = {}) { this.m.set(k, { v, metadata: o.metadata }); }
+  async list({ prefix }) {
+    const keys = [...this.m].filter(([k]) => k.startsWith(prefix)).sort().map(([name, x]) => ({ name, metadata: x.metadata }));
+    return { keys, list_complete: true };
+  }
+}
+const lesson = (n) => ({ title: `Lesson ${n}`, quiz: [0, 1, 2].map((i) => ({ question: `Q${i}`, options: ["a", "b", "c"], answer: i, explanation: "Because." })) });
+
+beforeEach(() => {
+  mock.timers.reset();
+  mock.timers.enable({ apis: ["Date"], now: at("2026-12-21T07:00") });
+  sent = []; count = 30; fail = false;
+  config = { startDate: "2026-12-21" };
+  env = { STORE: new FakeKV(), SITE_URL: "https://site.test/x", GRAPH_URL: "https://graph.test/v1", PHONE_NUMBER_ID: "111", MY_NUMBER: ME, APP_SECRET: SECRET, VERIFY_TOKEN: "vt", ACCESS_TOKEN: "t" };
+  mock.method(globalThis, "fetch", async (url, o) => {
+    if (url.startsWith("https://graph.test")) {
+      if (fail) return new Response("no", { status: 400 });
+      sent.push(JSON.parse(o.body)); return Response.json({});
+    }
+    if (url.endsWith("config.json")) return Response.json(config);
+    if (url.endsWith("index.json")) return Response.json({ count });
+    const n = Number(/(\d{4})\.json$/.exec(url)[1]);
+    return n <= count ? Response.json(lesson(n)) : new Response("", { status: 404 });
+  });
+  mock.method(console, "log", () => {}); mock.method(console, "error", () => {});
+});
+
+const goTo = (s) => mock.timers.setTime(at(s));
+const body = (m) => m.text?.body ?? m.interactive.body.text;
+const post = (msg, { secret = SECRET, id } = {}) => {
+  const raw = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "111" }, messages: [{ from: ME, id: id ?? `m${++ids}`, timestamp: String(Date.now() / 1000), ...msg }] } }] }] });
+  return bot.fetch(new Request("https://bot.test/webhook", { method: "POST", body: raw, headers: { "X-Hub-Signature-256": "sha256=" + createHmac("sha256", secret).update(raw).digest("hex") } }), env);
+};
+const say = (t, o) => post({ type: "text", text: { body: t } }, o);
+const tap = (i) => post({ type: "interactive", interactive: { button_reply: { id: sent.at(-1).interactive.action.buttons[i].reply.id } } });
+const tickAt = (s) => { goTo(s); return tick(env, at(s)); };
+
+test("a full day: morning, reminders, Done, quiz, score", async () => {
+  goTo("2026-12-20T20:00"); await say("hi"); sent = [];
+  await tickAt("2026-12-21T07:45"); assert.equal(sent.length, 0);
+  await tickAt("2026-12-21T08:00"); assert.match(body(sent[0]), /Good morning.*Lesson 1/);
+  await tickAt("2026-12-21T08:15"); assert.equal(sent.length, 1, "morning sent once");
+  await tickAt("2026-12-21T12:00"); assert.match(body(sent[1]), /waiting/);
+  goTo("2026-12-21T13:00"); await say("Done");
+  assert.match(body(sent[2]), /Question 1 of 3/);
+  await tap(0); assert.match(body(sent[3]), /Correct[^]*Question 2/);
+  await tap(0); assert.match(body(sent[4]), /Not quite. The answer is B[^]*Question 3/);
+  await tap(2); assert.match(body(sent[5]), /2 out of 3/);
+  await tickAt("2026-12-21T19:00"); assert.equal(sent.length, 6, "no evening reminder after Done");
+  const p = await (await bot.fetch(new Request("https://bot.test/progress"), env)).json();
+  assert.deepEqual(p.results, [{ date: "2026-12-21", lesson: 1, score: 2, of: 3 }]);
+});
+
+test("never sends outside the 24-hour window", async () => {
+  await tickAt("2026-12-21T08:00"); assert.equal(sent.length, 0, "never messaged");
+  goTo("2026-12-21T09:00"); await say("help"); sent = [];
+  await tickAt("2026-12-22T09:00"); assert.equal(sent.length, 0);
+  await tickAt("2026-12-22T12:00"); assert.equal(sent.length, 0);
+});
+
+test("keep-alive goes out once, about an hour before closing, and reopens the window", async () => {
+  goTo("2026-12-21T17:00"); await say("done"); sent = [];
+  await tickAt("2026-12-22T15:45"); assert.equal(sent.length, 0);
+  await tickAt("2026-12-22T16:00"); assert.match(body(sent[0]), /Tap 👍/);
+  await tickAt("2026-12-22T16:15"); assert.equal(sent.length, 1);
+  await tap(0); assert.match(body(sent[1]), /Got it/);
+  await tickAt("2026-12-23T08:00"); assert.match(body(sent[2]), /Lesson 3/);
+});
+
+test("rejects fake senders, other numbers and duplicates", async () => {
+  assert.equal((await say("hi", { secret: "wrong" })).status, 401);
+  await post({ from: "999", type: "text", text: { body: "hi" } });
+  assert.equal(sent.length, 0);
+  await say("help", { id: "same" }); await say("help", { id: "same" });
+  assert.equal(sent.length, 1);
+});
+
+test("webhook check from Meta", async () => {
+  const get = (t) => bot.fetch(new Request(`https://bot.test/webhook?hub.mode=subscribe&hub.verify_token=${t}&hub.challenge=42`), env);
+  assert.equal(await (await get("vt")).text(), "42");
+  assert.equal((await get("nope")).status, 403);
+});
+
+test("future lessons stay secret, old ones can be quizzed", async () => {
+  goTo("2026-12-23T10:00");
+  await say("done 9"); assert.match(body(sent[0]), /surprise/);
+  await say("done 1"); assert.match(body(sent[1]), /Question 1/);
+  assert.equal(await env.STORE.get("done:2026-12-23"), null, "an old lesson doesn't finish today");
+});
+
+test("review day brings back the lowest score, and stays the same all day", async () => {
+  count = 3; goTo("2026-12-25T07:00");
+  for (const [d, n, score] of [["21", 1, 3], ["22", 2, 1], ["23", 3, 2]]) await env.STORE.put(`result:2026-12-${d}:000${n}`, "1", { metadata: { score, of: 3 } });
+  await say("lesson"); assert.match(body(sent[0]), /review day[^]*Lesson 2/);
+  await say("done"); await tap(0); await tap(1); await tap(2);
+  await say("lesson"); assert.match(body(sent.at(-1)), /Lesson 2/);
+});
+
+test("low stock warning", async () => {
+  count = 10; await say("lesson"); assert.match(body(sent[0]), /Only 9 new lessons left/);
+  count = 15; await say("lesson"); assert.doesNotMatch(body(sent[1]), /left/);
+});
+
+test("stops at the monthly safety limit", async () => {
+  await env.STORE.put("count:2026-12", "900"); await say("hi"); assert.equal(sent.length, 0);
+});
+
+test("a failed morning message is tried again", async () => {
+  await say("help"); sent = []; fail = true;
+  await assert.rejects(tickAt("2026-12-21T08:00"));
+  fail = false; await tickAt("2026-12-21T08:15"); assert.match(body(sent[0]), /Good morning/);
+});
+
+test("before a start date is set", async () => {
+  config = { startDate: "" }; await say("hi"); assert.match(body(sent[0]), /start date isn't set/);
+  await say("done"); assert.equal(sent.length, 2);
+});
+
+test("messages fit WhatsApp's limits with the real lessons", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const dir = new URL("../../lessons/", import.meta.url);
+  for (const f of (await readdir(dir)).filter((f) => /^\d{4}\.json$/.test(f))) {
+    const { quiz } = JSON.parse(await readFile(new URL(f, dir), "utf8"));
+    assert.equal(quiz.length, 3, f);
+    const long = Math.max(...quiz.map((q) => q.explanation.length)) + Math.max(...quiz.map((q) => q.question.length + q.options.join("").length)) + 150;
+    assert.ok(long <= 1024, `${f} quiz text is too long for WhatsApp`);
+    for (const q of quiz) assert.ok(q.options.length === 3 && q.answer >= 0 && q.answer <= 2, f);
+  }
+});

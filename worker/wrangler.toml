@@ -1,0 +1,21 @@
+name = "daily-smart-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+SITE_URL = "https://edwagge.github.io/daily-smart"
+GRAPH_URL = "https://graph.facebook.com/v26.0"
+
+# The storage. "wrangler kv namespace create STORE" gives the real id during setup.
+[[kv_namespaces]]
+binding = "STORE"
+id = "SET_DURING_SETUP"
+
+[observability]
+enabled = true
+
+# Secrets, set with "wrangler secret put NAME". Never write them in this file:
+# ACCESS_TOKEN, APP_SECRET, VERIFY_TOKEN, PHONE_NUMBER_ID, MY_NUMBER
