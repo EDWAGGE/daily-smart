@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#ffc8d6"/>
+<defs>
+<g id="mg">
+<path d="M-26 6 C -26 -34 26 -34 26 6" fill="none" stroke="#7a1f0f" stroke-width="30" stroke-linecap="round"/>
+<path d="M-26 6 C -26 -34 26 -34 26 6" fill="none" stroke="#ff6b35" stroke-width="20" stroke-linecap="round"/>
+<circle cx="-24" cy="-2" r="7" fill="#fff"/><circle cx="-10" cy="-8" r="7" fill="#fff"/>
+<circle cx="-22" cy="-1" r="3.5" fill="#1b1b2f"/><circle cx="-8" cy="-7" r="3.5" fill="#1b1b2f"/>
+<path d="M26 6 C 38 22 14 30 26 46" fill="none" stroke="#7a1f0f" stroke-width="5" stroke-linecap="round"/>
+</g>
+</defs>
+<!-- wall fingers -->
+<rect x="0" y="470" width="800" height="90" fill="#9d0d3a"/>
+<g fill="#e5446d" stroke="#9d0d3a" stroke-width="6">
+<rect x="30" y="330" width="100" height="150" rx="50"/><rect x="170" y="330" width="100" height="150" rx="50"/><rect x="310" y="330" width="100" height="150" rx="50"/><rect x="450" y="330" width="100" height="150" rx="50"/><rect x="590" y="330" width="100" height="150" rx="50"/>
+</g>
+<g fill="#fff"><circle cx="60" cy="400" r="9"/><circle cx="100" cy="400" r="9"/><circle cx="200" cy="400" r="9"/><circle cx="240" cy="400" r="9"/><circle cx="340" cy="400" r="9"/><circle cx="380" cy="400" r="9"/><circle cx="480" cy="400" r="9"/><circle cx="520" cy="400" r="9"/><circle cx="620" cy="400" r="9"/><circle cx="660" cy="400" r="9"/></g>
+<g fill="#1b1b2f"><circle cx="62" cy="402" r="4.5"/><circle cx="102" cy="402" r="4.5"/><circle cx="202" cy="402" r="4.5"/><circle cx="242" cy="402" r="4.5"/><circle cx="342" cy="402" r="4.5"/><circle cx="382" cy="402" r="4.5"/><circle cx="482" cy="402" r="4.5"/><circle cx="522" cy="402" r="4.5"/><circle cx="622" cy="402" r="4.5"/><circle cx="662" cy="402" r="4.5"/></g>
+<g fill="none" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"><path d="M70 428 Q80 440 92 428"/><path d="M210 428 Q220 440 232 428"/><path d="M350 428 Q360 440 372 428"/><path d="M490 428 Q500 440 512 428"/><path d="M630 428 Q640 440 652 428"/></g>
+<!-- germs holding on -->
+<use href="#mg" transform="translate(80 298) scale(1.4)"/>
+<use href="#mg" transform="translate(360 298) scale(1.4)"/>
+<use href="#mg" transform="translate(640 298) scale(1.4)"/>
+<use href="#mg" transform="translate(220 160) scale(1.2) rotate(-12)"/>
+<use href="#mg" transform="translate(500 175) scale(1.2) rotate(12)"/>
+
+<!-- labels -->
+<rect x="120" y="22" width="560" height="64" rx="32" fill="#1b1b2f"/>
+<text x="400" y="66" font-size="38" font-weight="bold" fill="#ffd23f" text-anchor="middle">They cling to the gut wall</text>
+<text x="400" y="535" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">wall of the small intestine</text>
+</svg>

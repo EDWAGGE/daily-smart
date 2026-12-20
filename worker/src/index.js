@@ -53,7 +53,7 @@ async function getToday(env, now) {
   const [config, { count }] = await Promise.all([getJson(env, "config.json"), getJson(env, "lessons/index.json")]);
   if (!config.startDate) return { date, day: 0, lesson: null };
   const day = Math.round((Date.parse(date) - Date.parse(config.startDate)) / (24 * HOUR)) + 1;
-  if (day < 1) return { date, day, lesson: null, startDate: config.startDate };
+  if (day < 1) return { date, day, lesson: null, startDate: config.startDate, count };
   if (day <= count) return { date, day, lesson: day, left: count - day, count };
   let lesson = Number(await env.STORE.get(`review:${date}`)) || null;
   if (!lesson) {
@@ -97,7 +97,7 @@ const sendButtons = (env, body, buttons, now) =>
 // ---------- messages ----------
 async function lessonText(env, today, greeting) {
   if (!today.lesson) {
-    return today.startDate ? `Your first lesson arrives on ${today.startDate}.` : "I'm connected! Your start date isn't set yet, so there's no lesson today.";
+    return today.startDate ? (today.day === 0 ? "Your first lesson arrives tomorrow at 8 AM." : `Your first lesson arrives on ${today.startDate}.`) : "I'm connected! Your start date isn't set yet, so there's no lesson today.";
   }
   const { title } = await getLesson(env, today.lesson);
   let text = today.review
@@ -122,11 +122,12 @@ async function startQuiz(env, n, now, before) {
 }
 
 async function answerQuiz(env, id, today, now) {
-  const m = /^quiz:(\d+):(\d):(\d*):([0-2])$/.exec(id);
-  if (!m) return;
+  const m = /^quiz:(\d+):(\d{1,2}):(\d*):([0-2])$/.exec(id);
+  if (!m || m[3].length !== Number(m[2])) return;
   const n = Number(m[1]), q = Number(m[2]), answers = m[3] + m[4];
   const lesson = await getLesson(env, n);
   const item = lesson.quiz[q];
+  if (!item) return; // an old button from before the lesson was changed
   const feedback = `${Number(m[4]) === item.answer ? "✅ Correct!" : `❌ Not quite. The answer is ${"ABC"[item.answer]}.`} ${item.explanation}`;
 
   if (q + 1 < lesson.quiz.length) {
@@ -138,7 +139,7 @@ async function answerQuiz(env, id, today, now) {
   const score = lesson.quiz.filter((x, i) => Number(answers[i]) === x.answer).length;
   await env.STORE.put(`result:${today.date}:${pad(n)}`, "1", { metadata: { score, of } });
   if (n === today.lesson) await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
-  const praise = score === of ? "Perfect score. Well done! 🌟" : score >= 2 ? "Nice one, well done! 👏" : "Good effort. Every try makes it stick. 💪";
+  const praise = score === of ? "Perfect score. Well done! 🌟" : score >= of * 0.6 ? "Nice one, well done! 👏" : "Good effort. Every try makes it stick. 💪";
   await sendText(env, `${feedback}\n\n*You scored ${score} out of ${of}.* ${praise}`, now);
 }
 
@@ -194,6 +195,16 @@ export async function tick(env, now) {
   if (age >= WINDOW) return; // outside the free window: stay quiet, never pay
 
   const date = dateOf(now), minute = minuteOf(now);
+
+  // The day before the first lesson, say so once (between 8 AM and 10 PM)
+  if (minute >= 8 * 60 && minute < 22 * 60 && !(await env.STORE.get(`checked-start:${date}`))) {
+    const today = await getToday(env, now);
+    if (today.day === 0 && today.startDate) {
+      await sendText(env, "🚀 Daily Smart is up and running!\n\nYour first lesson arrives *tomorrow at 8 AM*, right here in this chat. Read it in the app, tap *I'm done*, and your questions will come to you here.\n\nSee you in the morning! 🌅", now);
+    }
+    await env.STORE.put(`checked-start:${date}`, "1", { expirationTtl: 3 * 86400 });
+  }
+
   const slot = SLOTS.find((s) => minute >= s.at && minute < s.at + s.late);
   if (slot) {
     const key = `sent:${date}:${slot.name}`;

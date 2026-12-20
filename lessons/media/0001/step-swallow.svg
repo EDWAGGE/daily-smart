@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#ffe3a3"/>
+<circle cx="680" cy="90" r="60" fill="#ffd166"/><circle cx="90" cy="480" r="70" fill="#ffd166"/>
+<defs>
+<g id="mg">
+<path d="M-26 6 C -26 -34 26 -34 26 6" fill="none" stroke="#7a1f0f" stroke-width="30" stroke-linecap="round"/>
+<path d="M-26 6 C -26 -34 26 -34 26 6" fill="none" stroke="#ff6b35" stroke-width="20" stroke-linecap="round"/>
+<circle cx="-24" cy="-2" r="7" fill="#fff"/><circle cx="-10" cy="-8" r="7" fill="#fff"/>
+<circle cx="-22" cy="-1" r="3.5" fill="#1b1b2f"/><circle cx="-8" cy="-7" r="3.5" fill="#1b1b2f"/>
+</g>
+</defs>
+<!-- glass -->
+<path d="M150 130 L410 130 L380 430 Q378 450 358 450 L202 450 Q182 450 180 430 Z" fill="#f5fbff" stroke="#1b1b2f" stroke-width="8" stroke-linejoin="round"/>
+<path d="M158 190 L402 190 L378 428 Q376 440 358 440 L202 440 Q184 440 182 428 Z" fill="#b58a4a"/>
+<path d="M158 190 Q205 170 280 190 T402 190" fill="none" stroke="#d7b277" stroke-width="10"/>
+<use href="#mg" x="0" y="0" transform="translate(235 300) scale(1.4)"/>
+<use href="#mg" transform="translate(330 365) scale(1.2) rotate(15)"/>
+<use href="#mg" transform="translate(300 250) scale(1.0) rotate(-15)"/>
+<!-- arrow -->
+<path d="M430 290 H495 M465 250 L510 290 L465 330" fill="none" stroke="#d00000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- child face -->
+<circle cx="650" cy="300" r="115" fill="#8d5524" stroke="#1b1b2f" stroke-width="8"/>
+<path d="M545 270 Q650 140 755 270 Q700 215 650 220 Q600 215 545 270Z" fill="#1b1b2f"/>
+<circle cx="610" cy="275" r="17" fill="#fff"/><circle cx="690" cy="275" r="17" fill="#fff"/>
+<circle cx="613" cy="279" r="8" fill="#1b1b2f"/><circle cx="693" cy="279" r="8" fill="#1b1b2f"/>
+<ellipse cx="650" cy="355" rx="32" ry="38" fill="#4a0d0d" stroke="#1b1b2f" stroke-width="6"/>
+<ellipse cx="650" cy="372" rx="18" ry="14" fill="#e5707e"/>
+<!-- label -->
+<rect x="160" y="22" width="480" height="64" rx="32" fill="#1b1b2f"/>
+<text x="400" y="66" font-size="38" font-weight="bold" fill="#ffd23f" text-anchor="middle">Just one thirsty gulp</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#ffd9b0"/>
+<circle cx="720" cy="120" r="70" fill="#ffc48a"/><circle cx="60" cy="500" r="60" fill="#ffc48a"/>
+<rect x="150" y="22" width="500" height="64" rx="32" fill="#1b1b2f"/>
+<text x="400" y="66" font-size="36" font-weight="bold" fill="#ffd23f" text-anchor="middle">Body water: nearly empty</text>
+<!-- tank -->
+<rect x="90" y="130" width="230" height="340" rx="26" fill="#fff" stroke="#1b1b2f" stroke-width="8"/>
+<rect x="98" y="385" width="214" height="77" rx="18" fill="#38b6ff"/>
+<g stroke="#1b1b2f" stroke-width="6" stroke-linecap="round"><line x1="320" y1="180" x2="360" y2="180"/><line x1="320" y1="300" x2="360" y2="300"/><line x1="320" y1="420" x2="360" y2="420"/></g>
+<path d="M205 150 V355 M170 320 L205 360 L240 320" fill="none" stroke="#d00000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="205" y="510" font-size="34" font-weight="bold" fill="#1b1b2f" text-anchor="middle">water + salts</text>
+<!-- tired child -->
+<circle cx="580" cy="300" r="125" fill="#8d5524" stroke="#1b1b2f" stroke-width="8"/>
+<path d="M462 270 Q580 120 698 270 Q640 215 580 218 Q520 215 462 270Z" fill="#1b1b2f"/>
+<path d="M530 292 Q550 276 570 292" fill="none" stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"/>
+<path d="M595 292 Q615 276 635 292" fill="none" stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"/>
+<path d="M525 262 L568 252 M635 252 L675 262" stroke="#1b1b2f" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M545 372 Q582 340 620 372" fill="none" stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"/>
+<path d="M676 330 q-14 -26 0 -44 q14 18 0 44z" fill="#38b6ff" stroke="#0b5f99" stroke-width="4"/>
+
+</svg>

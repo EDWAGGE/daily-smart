@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#b9f0d0"/>
+<circle cx="60" cy="90" r="60" fill="#9be3bb"/><circle cx="760" cy="500" r="70" fill="#9be3bb"/>
+<rect x="130" y="22" width="540" height="64" rx="32" fill="#1b1b2f"/>
+<text x="400" y="66" font-size="38" font-weight="bold" fill="#ffd23f" text-anchor="middle">Sugar opens the door</text>
+<!-- sugar -->
+<rect x="60" y="215" width="110" height="110" rx="16" fill="#fff" stroke="#1b1b2f" stroke-width="7"/>
+<circle cx="95" cy="258" r="9" fill="#1b1b2f"/><circle cx="135" cy="258" r="9" fill="#1b1b2f"/>
+<path d="M92 290 Q115 312 140 290" fill="none" stroke="#1b1b2f" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(150 190) rotate(30)"><circle r="16" fill="none" stroke="#ffb703" stroke-width="9"/><path d="M14 0 H58 M44 0 V14 M56 0 V12" stroke="#ffb703" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+<text x="115" y="385" font-size="34" font-weight="bold" fill="#1b1b2f" text-anchor="middle">sugar</text>
+<!-- salt -->
+<rect x="205" y="225" width="100" height="100" rx="16" fill="#cfd8e3" stroke="#1b1b2f" stroke-width="7"/>
+<circle cx="238" cy="265" r="9" fill="#1b1b2f"/><circle cx="272" cy="265" r="9" fill="#1b1b2f"/>
+<path d="M238 293 Q255 308 273 293" fill="none" stroke="#1b1b2f" stroke-width="7" stroke-linecap="round"/>
+<text x="255" y="385" font-size="34" font-weight="bold" fill="#1b1b2f" text-anchor="middle">salt</text>
+<!-- water -->
+<path d="M385 190 Q330 265 335 295 A52 52 0 0 0 435 295 Q440 265 385 190Z" fill="#38b6ff" stroke="#0b5f99" stroke-width="7"/>
+<circle cx="365" cy="293" r="8" fill="#1b1b2f"/><circle cx="405" cy="293" r="8" fill="#1b1b2f"/>
+<path d="M368 317 Q385 332 402 317" fill="none" stroke="#1b1b2f" stroke-width="7" stroke-linecap="round"/>
+<text x="385" y="385" font-size="34" font-weight="bold" fill="#1b1b2f" text-anchor="middle">water</text>
+<!-- arrow -->
+<!-- cell -->
+<ellipse cx="640" cy="300" rx="140" ry="170" fill="#ff8fab" stroke="#1b1b2f" stroke-width="8"/>
+<rect x="484" y="245" width="62" height="110" rx="14" fill="#ffd23f" stroke="#1b1b2f" stroke-width="7"/>
+<circle cx="515" cy="285" r="11" fill="#1b1b2f"/><path d="M515 290 V318" stroke="#1b1b2f" stroke-width="9" stroke-linecap="round"/>
+<circle cx="615" cy="235" r="16" fill="#fff"/><circle cx="675" cy="235" r="16" fill="#fff"/><circle cx="619" cy="239" r="8" fill="#1b1b2f"/><circle cx="679" cy="239" r="8" fill="#1b1b2f"/>
+<path d="M600 320 Q645 375 690 320" fill="#7a1f3d" stroke="#1b1b2f" stroke-width="7" stroke-linejoin="round"/>
+<text x="640" y="535" font-size="34" font-weight="bold" fill="#1b1b2f" text-anchor="middle">gut cell</text>
+<!-- go-in arrow -->
+<path d="M405 140 Q480 130 505 235" fill="none" stroke="#d00000" stroke-width="14" stroke-linecap="round"/>
+<path d="M485 215 L505 240 L526 218" fill="none" stroke="#d00000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

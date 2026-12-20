@@ -3,77 +3,437 @@
   "number": 1,
   "subject": "Environmental health",
   "color": "#0e7490",
-  "title": "Cholera",
-  "minutes": 7,
+  "accent": "#ffd23f",
+  "title": "The Dots That Caught a Killer",
+  "intro": "In 1854, hundreds of people died in a few London streets in days. One doctor started drawing dots on a map.",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "World Health Organization: Cholera fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/cholera"
   },
   "series": null,
-  "cards": [
+  "hero": {
+    "src": "map.jpg",
+    "alt": "Black-and-white street map of Soho, London, in 1854. Black bars mark cholera deaths, thickest along Broad Street.",
+    "credit": "Wellcome Collection",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Map_of_Soho_showing_deaths_from_Cholera,_1854._Wellcome_L0003055.jpg",
+    "licence": "CC BY 4.0"
+  },
+  "story": [
     {
-      "heading": "The big idea",
-      "body": "<p>Cholera is a disease caused by a tiny germ called <b>Vibrio cholerae</b>. It lives in dirty water and food and attacks your gut.</p><p>It can kill a healthy adult within hours. But here's the good news: it's one of the easiest serious diseases to treat, if you act fast.</p>"
+      "type": "chapter",
+      "title": "Why were whole streets dying?"
     },
     {
-      "heading": "How it spreads",
-      "body": "<p>When a sick person passes stool, millions of germs come out with it. If that stool gets into drinking water, other people swallow the germs.</p><ul><li>A pit latrine leaking into a nearby well</li><li>Flood water mixing sewage into streams and wells</li><li>Food washed in dirty water, or touched with unwashed hands</li></ul>"
+      "type": "text",
+      "body": "<p>It is late August 1854 in Soho, a crowded part of London. Families are falling sick with sudden, violent diarrhoea and vomiting. Many are dead within a day or two.</p><p>All of it is happening around one street. Its name is Broad Street.</p>"
     },
     {
-      "heading": "What it does inside you",
-      "body": "<p>The germ sticks to the wall of your small intestine and releases a poison, called a toxin.</p><p>Normally your gut <b>absorbs</b> water. The toxin flips that switch, so your gut <b>pours water out</b> instead. The result is huge amounts of watery stool that looks like rice water, often with vomiting.</p>"
+      "type": "number",
+      "value": "500+",
+      "label": "people died in about ten days, all within a short walk of one spot"
     },
     {
-      "heading": "Why it kills",
-      "body": "<p>The germ itself doesn't eat your organs. What kills is <b>dehydration</b>: losing water and salts faster than you can replace them.</p><p>Without enough fluid, the blood thickens, blood pressure falls and the kidneys and heart start to fail. Many infected people feel only mild illness, but they can still pass the germ on.</p>"
+      "type": "text",
+      "body": "<p>Almost every doctor blamed <b>miasma</b>, a theory that disease floats in foul-smelling air. It seemed sensible. The streets did stink.</p><p>But the illness was <b>cholera</b>, a disease of severe watery diarrhoea that can kill within hours. And bad air could not explain who got it.</p>"
     },
     {
-      "heading": "The detective story",
-      "body": "<p>In 1854, cholera hit Soho in London. At the time, most people believed disease came from \"bad air\".</p><p>A doctor called <b>John Snow</b> marked every death on a map. They clustered around one water pump on Broad Street. He got the pump's handle removed, and his map helped prove that cholera travels through water. Many people call him a father of epidemiology.</p>"
+      "type": "guess",
+      "question": "You are a detective in Soho in 1854. Nobody knows the cause. Where do you start?",
+      "options": [
+        "Sniff the air on every street",
+        "Mark where each victim lived on a map",
+        "Ask everyone to stay indoors"
+      ],
+      "answer": 1,
+      "reveal": "A doctor named John Snow chose the map. Turning panic into dots on paper is how he found a pattern."
     },
     {
-      "heading": "How we treat it",
-      "body": "<p>The hero is <b>oral rehydration solution</b> (ORS): clean water with the right amounts of salt and sugar. The sugar helps the gut pull the salt and water back in.</p><p>Most patients recover with ORS alone. Very sick patients need fluids through a drip, and antibiotics can make the illness shorter.</p>"
+      "type": "chapter",
+      "title": "Who was the detective with the map?"
     },
     {
-      "heading": "Cholera in Nigeria today",
-      "body": "<p>Cholera outbreaks still happen in Nigeria, often in the rainy season, when floods push sewage into wells and streams. Lagos had an outbreak in 2024.</p><p>The real cure is environmental: safe water, proper toilets, handwashing and clean food. That's exactly the work of environmental health. An oral cholera vaccine also helps during outbreaks.</p>"
+      "type": "text",
+      "body": "<p>John Snow did not believe in bad air. Cholera hit the gut first, not the lungs. If you breathed in a poison, he reasoned, your chest would suffer first.</p><p>So the poison must be swallowed. But swallowed from where?</p>"
     },
     {
-      "heading": "Remember this",
-      "body": "<ul><li>Cholera is a water and food germ, spread by stool.</li><li>It kills by dehydration, not by the germ eating you.</li><li>ORS saves most lives.</li><li>Clean water and toilets stop it at the source.</li></ul>"
+      "type": "art",
+      "src": "street-pump.svg",
+      "alt": "Cartoon street map. Red dots for deaths are crowded in the houses around a big blue pump in the middle, and are few near the two small pumps at the edges.",
+      "caption": "Snow's idea in cartoon form. The red dots bunch up around one pump. Nothing else in the street lined up like that."
+    },
+    {
+      "type": "text",
+      "body": "<p>Snow went door to door, asking who had died and where they got their water. Then he marked every death on a street map.</p><p>The dots piled up around the pump on Broad Street. The further from that pump, the fewer deaths there were.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Two clues that clinched it",
+      "body": "<p>A workhouse nearby, home to hundreds of people, lost very few. It had its own well.</p><p>Workers at a local brewery were spared too. They also had their own water.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "pump.jpg",
+      "alt": "A black pump on a granite base on a pavement beside a brick pub with a hanging sign showing a doctor's portrait.",
+      "caption": "A memorial pump stands near the spot on Broadwick Street, as Broad Street is now called. The pub beside it carries the doctor's name.",
+      "credit": "Whispyhistory",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:John_Snow_pub_and_pump.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>On 7 September, Snow showed his map to the local council. The next day the pump handle was taken off. No handle, no water.</p><p>The outbreak was already fading by then. But the map had shown something much bigger: how cholera travels.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "You catch cholera from the smell of dirty, rotting places.",
+      "truth": "You catch it by swallowing germs from the waste of a sick person, in water or food."
+    },
+    {
+      "type": "big",
+      "text": "But what exactly was in that water?"
+    },
+    {
+      "type": "chapter",
+      "title": "What was hiding in the water?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Snow never saw the culprit. Microscopes of his day were not good enough to settle it, and few people would have believed him anyway.</p><p>In the same year, an Italian scientist named Filippo Pacini saw curved germs in cholera patients. Almost nobody listened.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "Aug 1854",
+          "what": "Cholera strikes Soho and Snow starts mapping the deaths."
+        },
+        {
+          "when": "Sept 1854",
+          "what": "The Broad Street pump handle is removed."
+        },
+        {
+          "when": "1884",
+          "what": "German doctor Robert Koch publishes the proof that one germ causes cholera."
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "src": "microbe.jpg",
+      "alt": "A round microscope view with many small red comma-shaped germs, some with thin wavy tails.",
+      "caption": "The suspect, through a microscope. Each red comma is one germ, and each is far too small to see alone.",
+      "credit": "CDC",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Vibrio_cholerae_gram_stain_CDC.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "art",
+      "src": "germ.svg",
+      "alt": "A cartoon orange germ shaped like a comma, with a grumpy face and a thin tail, labelled Vibrio cholerae.",
+      "caption": "A cartoon of the germ. In real life it swims with its tail, and it loves warm, dirty water."
+    },
+    {
+      "type": "text",
+      "body": "<p>Meet <b>Vibrio cholerae</b>, a <b>bacterium</b>: a living cell far too small to see. It leaves a sick person in their diarrhoea.</p><p>If that waste gets into water that people drink, or onto food, the germ finds new victims. Then the circle starts again.</p>"
+    },
+    {
+      "type": "big",
+      "text": "So how can one tiny germ empty a whole body?"
+    },
+    {
+      "type": "chapter",
+      "title": "How does a germ empty a body?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "A sip of trouble",
+          "body": "The germs ride in dirty water or food. Many die in stomach acid, but a big dose can get through.",
+          "src": "step-swallow.svg",
+          "alt": "A glass of muddy water with three cartoon germs inside, an arrow, and a child's face with an open mouth."
+        },
+        {
+          "title": "They cling on",
+          "body": "In the small intestine, the long tube where food is absorbed, they grab the wall and multiply.",
+          "src": "step-attach.svg",
+          "alt": "Cartoon germs sitting on top of smiling pink cells that line the gut wall."
+        },
+        {
+          "title": "The toxin flips a switch",
+          "body": "The germs release a toxin, a poison. It tells gut cells to stop soaking water in and start pushing it out.",
+          "src": "step-switch.svg",
+          "alt": "A purple spiky toxin character points at a switch that has slid from IN to OUT, above a gut cell with water drops leaving it."
+        },
+        {
+          "title": "The tank runs dry",
+          "body": "Water and salts pour out as watery diarrhoea. Blood pressure drops and the body starts to fail, sometimes within hours.",
+          "src": "step-dry.svg",
+          "alt": "A nearly empty water tank with a red arrow pointing down, next to a tired child's face."
+        }
+      ]
+    },
+    {
+      "type": "guess",
+      "question": "So what actually kills a person with cholera?",
+      "options": [
+        "The germ eating their organs",
+        "Losing water and salts faster than they can drink",
+        "A very high fever"
+      ],
+      "answer": 1,
+      "reveal": "It is the loss of water and salts. The germ does not eat you. It makes your own gut drain you."
+    },
+    {
+      "type": "fact",
+      "title": "The silent spreaders",
+      "body": "<p>Most people who swallow the germ feel nothing, or only a little. Yet for 1 to 10 days they can still pass the germs out in their waste.</p><p>That is why outbreaks can be bigger than anyone sees.</p>"
+    },
+    {
+      "type": "big",
+      "text": "If the problem is lost water, how do you put it back?"
+    },
+    {
+      "type": "chapter",
+      "title": "How do you refill a leaking body?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Drinking plain water is not enough. It slips through a gut that is pushing water out.</p><p>But scientists found a trick. Even in cholera, the gut can still pull in <b>glucose</b> (a sugar), and it drags salt and water in with it.</p>"
+    },
+    {
+      "type": "art",
+      "src": "ors-key.svg",
+      "alt": "Cartoon sugar, salt and water characters walk towards a smiling gut cell. A golden door in its side has a keyhole, and a key rests on the sugar cube.",
+      "caption": "Sugar acts like a key, so salt and water can follow it into the cell."
+    },
+    {
+      "type": "text",
+      "body": "<p>Mix clean water with the right amount of salt and sugar and you get <b>oral rehydration solution</b>, or ORS. You drink it. It sends water back into the body.</p><p>Very sick patients also need fluids through a drip, and antibiotics. Speed matters most.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "ors.jpg",
+      "alt": "A white paper sachet with a blue UNICEF logo of a mother and child, and the French words Sels de rehydratation.",
+      "caption": "A sachet of ORS. You pour it into clean water and drink. No hospital needed for most patients.",
+      "credit": "Cjp24",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Oral_rehydration_salts_(ORS)_-_Packet.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "fact",
+      "title": "A big claim",
+      "body": "<p>In 1978 the medical journal The Lancet said ORS was possibly the most important medical advance of the 20th century. It is a mix you could stir in a kitchen.</p>"
+    },
+    {
+      "type": "big",
+      "text": "The cure is simple. So why is cholera still here?"
+    },
+    {
+      "type": "chapter",
+      "title": "Is cholera still around in Nigeria?"
+    },
+    {
+      "type": "number",
+      "value": "1.3 to 4 million",
+      "label": "cholera cases every year in the world, WHO researchers estimate"
+    },
+    {
+      "type": "text",
+      "body": "<p>Yes, and Nigeria has had many outbreaks, including a very large one in 2021 and another in Lagos in 2024. They often arrive with the rainy season.</p><p>Look at what rain does to a city.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "flood.jpg",
+      "alt": "A wide road in Lagos covered by brown flood water after rain, with cars driving slowly and a fallen white gate in the water.",
+      "caption": "A flooded road in Lagos. Water that spreads like this can carry whatever is in blocked drains.",
+      "credit": "Bibiire1",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Flooded_road_in_Lagos.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "art",
+      "src": "flood-well.svg",
+      "alt": "Cross-section cartoon. A latrine pit leaks brown waste through the soil, and floods wash over the ground, towards a shallow well where cartoon germs swim.",
+      "caption": "In many neighbourhoods a shallow well sits near a pit latrine. Heavy rain can link the two."
+    },
+    {
+      "type": "guess",
+      "question": "After a flood, the water from your neighbour's well looks perfectly clear. Is it safe to drink?",
+      "options": [
+        "Yes, clear water is clean water",
+        "No, germs are invisible, so treat it first",
+        "Only if it has no smell"
+      ],
+      "answer": 1,
+      "reveal": "You cannot see, smell or taste the germs. Boil the water, or treat it with chlorine, before drinking it."
+    },
+    {
+      "type": "photo",
+      "src": "mpape.jpg",
+      "alt": "Several children wade in shallow brown water in a rubbish-strewn drain beside a wall and banana plants.",
+      "caption": "In 2014, Nigerian field epidemiologists in training suspected a drain like this one in Mpape, Abuja. Two home wells nearby tested positive for cholera germs.",
+      "credit": "CDC Global",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Suspected_Source_of_Cholera-_Waste_Water_-_Nigeria_(16436898133).jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "big",
+      "text": "Those investigators did exactly what Snow did: follow the trail from the sick to the source."
+    },
+    {
+      "type": "chapter",
+      "title": "What really stops cholera?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Snow's lesson is simple: cut the road from one person's waste to another person's mouth.</p><p>You do not need a miracle. You need walls.</p>"
+    },
+    {
+      "type": "art",
+      "src": "walls.svg",
+      "alt": "A cartoon germ on a path is blocked by four tall coloured walls marked toilet, clean water, soap and vaccine. A happy child waits on the far side.",
+      "caption": "Each wall blocks the germ. The more walls, the safer the child."
+    },
+    {
+      "type": "text",
+      "body": "<p>Safe toilets keep waste out of water. Protected, treated water keeps germs out of drinks. Soap stops germs travelling on hands and into food.</p><p>During outbreaks, the <b>oral cholera vaccine</b> adds one more wall. Building the other walls is the work of environmental health officers.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Your pump handle might be a drain, a toilet or a tap."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Cholera is caught by swallowing germs from other people's waste in water or food.",
+        "John Snow's map of deaths found the source before anyone knew the germ.",
+        "The toxin makes the gut pour out water, and the loss of water and salts is what kills.",
+        "ORS saves lives, and safe toilets, clean water and soap stop it for good."
+      ]
     }
   ],
   "quiz": [
     {
-      "question": "What actually kills people who have cholera?",
+      "question": "Why was the bad-air theory so convincing, even though it was wrong?",
       "options": [
-        "The germ eating their organs",
-        "Dehydration from losing so much fluid",
-        "A very high fever"
-      ],
-      "answer": 1,
-      "explanation": "The toxin makes the gut pour out water and salts. Losing them is what kills."
-    },
-    {
-      "question": "John Snow traced the 1854 London outbreak to…",
-      "options": [
-        "A water pump",
-        "Bad air from rubbish heaps",
-        "Rats in the sewers"
+        "Deadly illness really did seem to turn up where rubbish and smells were",
+        "Doctors had tested the air and found poison in it",
+        "Nobody had ever suspected water before"
       ],
       "answer": 0,
-      "explanation": "Deaths clustered around the Broad Street pump."
+      "explanation": "A theory that fits what you can sense feels like proof. Snow's gift was to test it by counting."
     },
     {
-      "question": "What is the first treatment for most cholera patients?",
+      "question": "Snow marked deaths on a map. What did that let him do that smelling the air could not?",
       "options": [
-        "Painkillers",
-        "Oral rehydration solution",
-        "Stopping all drinking"
+        "See a pattern, with deaths bunched around one pump",
+        "Photograph the germ",
+        "Treat patients faster"
+      ],
+      "answer": 0,
+      "explanation": "Dots turn many stories into one picture. Patterns point at causes, even before you know the mechanism."
+    },
+    {
+      "question": "A nearby workhouse and brewery had very few cases. Why did this help Snow's case?",
+      "options": [
+        "They were too far away to smell the street",
+        "They had their own water, so the pump looked like the cause",
+        "They had better doctors"
       ],
       "answer": 1,
-      "explanation": "ORS replaces the water and salts the body has lost."
+      "explanation": "Good detectives look for the exceptions. When a group avoids harm, ask what they did differently."
+    },
+    {
+      "question": "The pump handle came off before anyone knew about the germ. What does that teach?",
+      "options": [
+        "Never act until the microscope proves everything",
+        "You can protect people on strong evidence, even before every detail is known",
+        "Evidence matters less than public opinion"
+      ],
+      "answer": 1,
+      "explanation": "Waiting for perfect proof costs lives. Public health often acts on the best evidence it has."
+    },
+    {
+      "question": "How does Vibrio cholerae usually get into a person?",
+      "options": [
+        "Breathed in near open sewers",
+        "Swallowed in water or food contaminated with waste",
+        "Carried in by insect bites"
+      ],
+      "answer": 1,
+      "explanation": "Remember the route: waste to water or food to mouth. Break any link and the germ cannot travel."
+    },
+    {
+      "question": "Why does the cholera toxin make the disease so deadly?",
+      "options": [
+        "It tells gut cells to push water out, so the body loses water and salts fast",
+        "It makes the blood too thick to flow",
+        "It destroys the stomach acid"
+      ],
+      "answer": 0,
+      "explanation": "The body ends up draining itself. That is why speed of treatment matters so much."
+    },
+    {
+      "question": "Many infected people feel fine but still pass the germ on. Why does that make outbreaks hard to stop?",
+      "options": [
+        "Hidden carriers spread germs that nobody is looking for",
+        "Healthy people cannot be tested at all",
+        "Carriers lose their germs after one hour"
+      ],
+      "answer": 0,
+      "explanation": "Counting only sick people undercounts the problem. That is why clean water and toilets for everyone work better than treating just the ill."
+    },
+    {
+      "question": "A child nearby has watery diarrhoea and the clinic is far. What is the wisest first move?",
+      "options": [
+        "Give nothing to drink so the diarrhoea stops",
+        "Give ORS and get to care quickly",
+        "Give plain water only and wait"
+      ],
+      "answer": 1,
+      "explanation": "Giving fluids is not the risk. Not replacing them is. ORS buys time while you travel."
+    },
+    {
+      "question": "Why does ORS contain sugar as well as salt and water?",
+      "options": [
+        "To make it taste nicer for children",
+        "Sugar helps the gut pull salt and water in together",
+        "Sugar kills the germ"
+      ],
+      "answer": 1,
+      "explanation": "The gut's sugar door still works during cholera. ORS uses it to sneak water back in."
+    },
+    {
+      "question": "Rain floods your street and your well water looks clear. What should you do?",
+      "options": [
+        "Drink it, because clear water is safe",
+        "Wait a day for the flood to settle",
+        "Treat it first, since germs cannot be seen"
+      ],
+      "answer": 2,
+      "explanation": "Clear does not mean clean. Boiling or chlorinating is a cheap safety net after floods."
+    },
+    {
+      "question": "You are an environmental health officer at a market with one shallow well and no toilets. What best cuts the path to the mouth?",
+      "options": [
+        "Build toilets away from the well and add handwashing points",
+        "Spray air freshener around the stalls",
+        "Close the market during the rainy season"
+      ],
+      "answer": 0,
+      "explanation": "Treat the route, not the smell. Prevention works best when it blocks the path at several points."
+    },
+    {
+      "question": "What did the Mpape investigators have in common with John Snow?",
+      "options": [
+        "They traced cases back to a shared source",
+        "They waited for a vaccine to arrive",
+        "They relied on bad-air theory"
+      ],
+      "answer": 0,
+      "explanation": "The same detective method has worked for over 160 years. Follow the cases and find what they share."
     }
   ]
 }

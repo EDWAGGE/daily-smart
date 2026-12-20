@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#c9f0ff"/>
+<rect x="0" y="400" width="800" height="160" fill="#7bc47f"/>
+<circle cx="740" cy="70" r="46" fill="#ffd23f"/>
+<rect x="130" y="16" width="540" height="64" rx="32" fill="#1b1b2f"/>
+<text x="400" y="60" font-size="36" font-weight="bold" fill="#ffd23f" text-anchor="middle">Build walls to the mouth</text>
+<!-- path -->
+<rect x="0" y="360" width="800" height="50" fill="#e6c88a"/>
+<!-- germ -->
+<path d="M30 380 C 30 300 125 300 125 380" fill="none" stroke="#7a1f0f" stroke-width="50" stroke-linecap="round"/>
+<path d="M30 380 C 30 300 125 300 125 380" fill="none" stroke="#ff6b35" stroke-width="36" stroke-linecap="round"/>
+<circle cx="52" cy="352" r="11" fill="#fff"/><circle cx="82" cy="338" r="11" fill="#fff"/><circle cx="55" cy="355" r="5" fill="#1b1b2f"/><circle cx="85" cy="341" r="5" fill="#1b1b2f"/>
+<!-- walls -->
+<g stroke="#1b1b2f" stroke-width="6">
+<rect x="195" y="170" width="70" height="240" rx="8" fill="#e76f51"/>
+<rect x="315" y="170" width="70" height="240" rx="8" fill="#2a9d8f"/>
+<rect x="435" y="170" width="70" height="240" rx="8" fill="#f4a261"/>
+<rect x="555" y="170" width="70" height="240" rx="8" fill="#6a4fcf"/>
+</g>
+<g stroke="#1b1b2f" stroke-width="4" opacity=".35"><path d="M195 230 H265 M195 290 H265 M195 350 H265 M315 230 H385 M315 290 H385 M315 350 H385 M435 230 H505 M435 290 H505 M435 350 H505 M555 230 H625 M555 290 H625 M555 350 H625"/></g>
+<g fill="#fff" stroke="#1b1b2f" stroke-width="5"><circle cx="230" cy="285" r="26"/><circle cx="350" cy="285" r="26"/><circle cx="470" cy="285" r="26"/><circle cx="590" cy="285" r="26"/></g>
+<!-- icons: toilet, drop, soap bubbles, needle -->
+<g fill="#1b1b2f"><rect x="222" y="268" width="16" height="12" rx="2"/><path d="M216 282 h28 q0 14 -14 14 q-14 0 -14 -14z"/></g>
+<path d="M350 266 Q338 284 340 289 A10 10 0 0 0 360 289 Q362 284 350 266Z" fill="#1d6fd8"/>
+<g fill="none" stroke="#1b1b2f" stroke-width="4"><circle cx="463" cy="292" r="9"/><circle cx="480" cy="276" r="7"/></g>
+<path d="M578 300 L600 270 M596 266 l8 8" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
+<!-- labels -->
+<rect x="170" y="100" width="120" height="52" rx="26" fill="#fff"/><text x="230" y="137" font-size="32" font-weight="bold" fill="#1b1b2f" text-anchor="middle">toilet</text>
+<rect x="415" y="100" width="110" height="52" rx="26" fill="#fff"/><text x="470" y="137" font-size="32" font-weight="bold" fill="#1b1b2f" text-anchor="middle">soap</text>
+<rect x="245" y="430" width="210" height="52" rx="26" fill="#fff"/><text x="350" y="467" font-size="32" font-weight="bold" fill="#1b1b2f" text-anchor="middle">clean water</text>
+<rect x="520" y="430" width="140" height="52" rx="26" fill="#fff"/><text x="590" y="467" font-size="32" font-weight="bold" fill="#1b1b2f" text-anchor="middle">vaccine</text>
+<!-- child -->
+<circle cx="712" cy="330" r="62" fill="#8d5524" stroke="#1b1b2f" stroke-width="6"/>
+<path d="M655 315 Q712 235 769 315 Q740 285 712 287 Q684 285 655 315Z" fill="#1b1b2f"/>
+<circle cx="691" cy="325" r="8" fill="#fff"/><circle cx="733" cy="325" r="8" fill="#fff"/><circle cx="693" cy="327" r="4" fill="#1b1b2f"/><circle cx="735" cy="327" r="4" fill="#1b1b2f"/>
+<path d="M684 352 Q712 384 740 352" fill="#7a1f3d" stroke="#1b1b2f" stroke-width="5" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#d9c8ff"/>
+<circle cx="740" cy="500" r="80" fill="#c3adf7"/><circle cx="60" cy="110" r="50" fill="#c3adf7"/>
+<!-- toxin -->
+<g transform="translate(150 175)">
+<g stroke="#4a1d96" stroke-width="10" stroke-linecap="round"><line x1="0" y1="-62" x2="0" y2="62"/><line x1="-62" y1="0" x2="62" y2="0"/><line x1="-44" y1="-44" x2="44" y2="44"/><line x1="44" y1="-44" x2="-44" y2="44"/></g>
+<circle r="44" fill="#7c3aed" stroke="#4a1d96" stroke-width="8"/>
+<circle cx="-14" cy="-8" r="9" fill="#fff"/><circle cx="14" cy="-8" r="9" fill="#fff"/><circle cx="-12" cy="-6" r="4.5" fill="#1b1b2f"/><circle cx="16" cy="-6" r="4.5" fill="#1b1b2f"/>
+<path d="M-14 16 Q0 8 14 16" fill="none" stroke="#1b1b2f" stroke-width="5" stroke-linecap="round"/>
+</g>
+<text x="150" y="290" font-size="34" font-weight="bold" fill="#1b1b2f" text-anchor="middle">toxin</text>
+<!-- arrow to switch -->
+<path d="M215 195 H335" stroke="#1b1b2f" stroke-width="12" stroke-linecap="round"/><path d="M308 168 L338 195 L308 222" fill="none" stroke="#1b1b2f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- switch box -->
+<rect x="370" y="110" width="380" height="200" rx="28" fill="#2b2d42" stroke="#fff" stroke-width="6"/>
+<rect x="400" y="140" width="150" height="62" rx="16" fill="#2a9d4a"/><text x="475" y="186" font-size="42" font-weight="bold" fill="#fff" text-anchor="middle">IN</text>
+<rect x="570" y="140" width="150" height="62" rx="16" fill="#d00000"/><text x="645" y="186" font-size="42" font-weight="bold" fill="#fff" text-anchor="middle">OUT</text>
+<rect x="410" y="245" width="300" height="26" rx="13" fill="#6c6f93"/>
+<path d="M520 258 L640 258" stroke="#ffd23f" stroke-width="0"/>
+<circle cx="680" cy="258" r="26" fill="#ffd23f" stroke="#fff" stroke-width="6"/>
+<path d="M470 258 H640" stroke="#fff" stroke-width="0"/>
+<!-- cell pouring water out -->
+<rect x="0" y="470" width="800" height="90" fill="#9d0d3a"/>
+<rect x="290" y="385" width="220" height="110" rx="55" fill="#e5446d" stroke="#9d0d3a" stroke-width="6"/>
+<circle cx="360" cy="425" r="10" fill="#fff"/><circle cx="440" cy="425" r="10" fill="#fff"/><circle cx="363" cy="428" r="5" fill="#1b1b2f"/><circle cx="443" cy="428" r="5" fill="#1b1b2f"/>
+<ellipse cx="400" cy="462" rx="20" ry="14" fill="#4a0d0d"/>
+<g fill="#38b6ff" stroke="#0b5f99" stroke-width="4">
+<path d="M330 365 q-16 -26 0 -44 q16 18 0 44z"/><path d="M400 368 q-16 -26 0 -44 q16 18 0 44z"/><path d="M470 365 q-16 -26 0 -44 q16 18 0 44z"/>
+<path d="M120 440 q-16 -26 0 -44 q16 18 0 44z"/><path d="M175 395 q-16 -26 0 -44 q16 18 0 44z"/><path d="M640 440 q-16 -26 0 -44 q16 18 0 44z"/><path d="M690 395 q-16 -26 0 -44 q16 18 0 44z"/>
+</g>
+<text x="400" y="538" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">water pours out</text>
+</svg>

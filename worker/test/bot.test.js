@@ -17,12 +17,13 @@ class FakeKV {
     return { keys, list_complete: true };
   }
 }
-const lesson = (n) => ({ title: `Lesson ${n}`, quiz: [0, 1, 2].map((i) => ({ question: `Q${i}`, options: ["a", "b", "c"], answer: i, explanation: "Because." })) });
+let questions;
+const lesson = (n) => ({ title: `Lesson ${n}`, quiz: Array.from({ length: questions }, (_, i) => i % 3).map((i) => ({ question: `Q${i}`, options: ["a", "b", "c"], answer: i, explanation: "Because." })) });
 
 beforeEach(() => {
   mock.timers.reset();
   mock.timers.enable({ apis: ["Date"], now: at("2026-12-21T07:00") });
-  sent = []; count = 30; fail = false;
+  sent = []; count = 30; fail = false; questions = 3;
   config = { startDate: "2026-12-21" };
   env = { STORE: new FakeKV(), SITE_URL: "https://site.test/x", GRAPH_URL: "https://graph.test/v1", PHONE_NUMBER_ID: "111", MY_NUMBER: ME, APP_SECRET: SECRET, VERIFY_TOKEN: "vt", ACCESS_TOKEN: "t" };
   mock.method(globalThis, "fetch", async (url, o) => {
@@ -141,6 +142,13 @@ test("review day brings back the lowest score, and stays the same all day", asyn
   await say("lesson"); assert.match(body(sent.at(-1)), /Lesson 2/);
 });
 
+test("a 12-question quiz keeps count from start to finish", async () => {
+  questions = 12; await say("done");
+  for (let i = 0; i < 12; i++) { assert.match(body(sent.at(-1)), new RegExp(`Question ${i + 1} of 12`)); await tap(i === 11 ? 0 : i % 3); }
+  assert.match(body(sent.at(-1)), /11 out of 12/);
+  assert.ok(sent.every((m) => !m.interactive || m.interactive.action.buttons.every((b) => b.reply.id.length <= 256)));
+});
+
 test("low stock warning", async () => {
   count = 10; await say("lesson"); assert.match(body(sent[0]), /Only 9 new lessons left/);
   count = 15; await say("lesson"); assert.doesNotMatch(body(sent[1]), /left/);
@@ -156,6 +164,14 @@ test("a failed morning message is tried again", async () => {
   fail = false; await tickAt("2026-12-21T08:15"); assert.match(body(sent[0]), /Good morning/);
 });
 
+test("the day before the start, it announces itself once and sends nothing else", async () => {
+  goTo("2026-12-20T18:40"); await say("help"); sent = [];
+  await tickAt("2026-12-20T18:45"); assert.equal(sent.length, 1); assert.match(body(sent[0]), /tomorrow at 8 AM/);
+  await tickAt("2026-12-20T19:00"); assert.equal(sent.length, 1, "no reminder before the first lesson");
+  await say("done"); assert.match(body(sent[1]), /arrives tomorrow/);
+  await tickAt("2026-12-21T08:00"); assert.match(body(sent[2]), /Good morning.*Lesson 1/);
+});
+
 test("before a start date is set", async () => {
   config = { startDate: "" }; await say("hi"); assert.match(body(sent[0]), /start date isn't set/);
   await say("done"); assert.equal(sent.length, 2);
@@ -166,7 +182,7 @@ test("messages fit WhatsApp's limits with the real lessons", async () => {
   const dir = new URL("../../lessons/", import.meta.url);
   for (const f of (await readdir(dir)).filter((f) => /^\d{4}\.json$/.test(f))) {
     const { quiz } = JSON.parse(await readFile(new URL(f, dir), "utf8"));
-    assert.equal(quiz.length, 3, f);
+    assert.ok(quiz.length === 3 || (quiz.length >= 10 && quiz.length <= 12), f);
     const long = Math.max(...quiz.map((q) => q.explanation.length)) + Math.max(...quiz.map((q) => q.question.length + q.options.join("").length)) + 150;
     assert.ok(long <= 1024, `${f} quiz text is too long for WhatsApp`);
     for (const q of quiz) assert.ok(q.options.length === 3 && q.answer >= 0 && q.answer <= 2, f);

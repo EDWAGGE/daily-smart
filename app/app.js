@@ -72,14 +72,44 @@ function whatsappButton(n){
   return `<a class="big" id="done-link" href="https://wa.me/${config.botNumber}?text=${encodeURIComponent(text)}">I'm done for today</a><p class="note">This opens WhatsApp. Press send and your quiz will arrive there.</p>`;
 }
 
+// ---------- the story: each lesson is a list of blocks, drawn one after another ----------
+const media=(n,src)=>`../lessons/media/${String(n).padStart(4,"0")}/${src}`;
+const credit=b=>b.credit?`<span class="credit">Photo: <a href="${esc(b.creditUrl)}" target="_blank" rel="noopener">${esc(b.credit)}</a>, ${esc(b.licence)}</span>`:"";
+const figure=(n,b,cls="")=>`<figure class="${cls}"><img src="${media(n,b.src)}" alt="${esc(b.alt)}" loading="lazy">${b.caption||b.credit?`<figcaption>${esc(b.caption||"")} ${credit(b)}</figcaption>`:""}</figure>`;
+const BLOCKS={
+  text:b=>`<div class="text">${b.body}</div>`,
+  photo:(b,n)=>figure(n,b,"photo"),
+  art:(b,n)=>figure(n,b,"art"),
+  big:b=>`<p class="bigline">${esc(b.text)}</p>`,
+  number:b=>`<div class="number"><b>${esc(b.value)}</b><span>${esc(b.label)}</span></div>`,
+  fact:b=>`<aside class="fact"><h3>${esc(b.title)}</h3>${b.body}</aside>`,
+  steps:(b,n)=>`<ol class="steps">${b.items.map((x,i)=>`<li>${x.src?`<img src="${media(n,x.src)}" alt="${esc(x.alt||"")}" loading="lazy">`:""}<div><i>${i+1}</i><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div></li>`).join("")}</ol>`,
+  timeline:b=>`<ol class="timeline">${b.items.map(x=>`<li><b>${esc(x.when)}</b><span>${esc(x.what)}</span></li>`).join("")}</ol>`,
+  compare:b=>{const max=Math.max(...b.items.map(x=>x.value));return `<div class="compare"><h3>${esc(b.title)}</h3>${b.items.map(x=>`<div class="cmp"><span>${esc(x.label)}</span><b>${esc(x.display)}</b><i style="width:${Math.max(3,x.value/max*100)}%"></i></div>`).join("")}</div>`},
+  myth:b=>`<div class="myth"><div><h3>People say</h3><p>${esc(b.myth)}</p></div><div><h3>Actually</h3><p>${esc(b.truth)}</p></div></div>`,
+  guess:(b,n,k)=>`<div class="guess" data-k="${k}"><h3>Take a guess</h3><p>${esc(b.question)}</p><div class="picks">${b.options.map((o,i)=>`<button data-pick="${i}">${esc(o)}</button>`).join("")}</div><p class="reveal" role="status" hidden></p></div>`,
+  recap:b=>`<div class="recap"><h2>Remember this</h2><ol>${b.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`,
+};
+// Older lessons were cards. Show them in the new layout until they are remade.
+const storyOf=l=>l.story||l.cards.flatMap(c=>[{type:"chapter",title:c.heading},{type:"text",body:c.body}]);
+
 function lessonView(n){
-  const l=L[n],c=l.cards.length,d=result(n),review=day>count&&n===todaysLesson();
-  const cards=l.cards.map((x,k)=>`<article class="card" id="card-${k}"><div class="step">${k+1} of ${c}</div><h2>${x.heading}</h2>${x.body}${k===c-1?doneButton(n):""}</article>`).join("");
-  return `<section style="--c:${l.color}">
-  <div class="hero" style="background:${l.color}"><div><span class="tag">${l.subject}</span><h1>${l.title}</h1><div class="meta">${review?"Review day":"Day "+n} · about ${l.minutes} minutes${d?" · finished":""}</div></div>${ART[l.id]||""}</div>
-  <div class="track" id="track" tabindex="0" aria-label="Lesson cards">${cards}</div>
-  <div class="ctrl"><button id="prev" aria-label="Previous card">Back</button><div class="dots" id="dots">${l.cards.map(()=>"<i></i>").join("")}</div><button id="next" aria-label="Next card">Next</button></div>
-  <div id="quiz-box"></div></section>`;
+  const l=L[n],d=result(n),review=day>count&&n===todaysLesson();
+  // a new coloured band starts at each chapter
+  const bands=[[]];let ch=0;
+  storyOf(l).forEach((b,k)=>{
+    if(b.type==="chapter"){ch++;bands.push([`<h2 class="chapter">${esc(b.title)}</h2>`])}
+    else if(b.type==="recap")bands.push([BLOCKS.recap(b)]);
+    else bands.at(-1).push(BLOCKS[b.type](b,n,k));
+  });
+  const pic=l.hero?`<img src="${media(n,l.hero.src)}" alt="${esc(l.hero.alt)}">`:ART[l.id]||"";
+  return `<div class="readbar" aria-hidden="true"><i id="readbar"></i></div>
+  <article class="story" style="--c:${l.color};--a:${l.accent||"#ffb703"}">
+  <header class="cover"><span class="tag">${esc(l.subject)}</span><h1>${esc(l.title)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:""}<div class="meta">${review?"Review day":"Day "+n} · ${l.minutes} minute read${d?" · finished":""}</div>
+  <div class="coverpic${l.hero?"":" drawn"}">${pic}</div>${l.hero?`<div class="covercredit">${credit(l.hero)}</div>`:""}</header>
+  ${bands.filter(x=>x.length).map((x,i)=>`<section class="band b${i%4}">${x.join("")}</section>`).join("")}
+  <section class="finish">${l.source?.name?`<p class="note">Main source: <a href="${esc(l.source.url)}" target="_blank" rel="noopener">${esc(l.source.name)}</a></p>`:""}${doneButton(n)}</section>
+  <div id="quiz-box"></div></article>`;
 }
 
 // The in-app quiz is used only until the WhatsApp bot is connected
@@ -94,10 +124,10 @@ function quizView(n){
   if(Object.keys(ui.answers).length===l.quiz.length){
     const score=l.quiz.filter((q,k)=>ui.answers[k]===q.answer).length;
     if(!doneToday(n)){save.results.push({date:today,lesson:n,score,of:l.quiz.length});store()}
-    const msg=score===l.quiz.length?"Perfect score. Well done!":score>=2?"Nice one, well done!":"Good effort. Tomorrow's another chance.";
+    const msg=score===l.quiz.length?"Perfect score. Well done!":score>=l.quiz.length*.6?"Nice one, well done!":"Good effort. Tomorrow's another chance.";
     end=`<div class="score">${score} out of ${l.quiz.length}. ${msg}</div>`;
   }
-  return `<div class="quiz"><h2>Quick quiz</h2><div style="color:var(--soft)">Three questions on ${esc(l.title.toLowerCase())}.</div>${qs}${end}</div>`;
+  return `<div class="quiz"><h2>Quick quiz</h2><div style="color:var(--soft)">${l.quiz.length} questions to think about.</div>${qs}${end}</div>`;
 }
 
 function libraryView(){
@@ -154,19 +184,14 @@ async function render(){
 }
 
 function wireLesson(i){
-  const t=$("track"),dots=[...$("dots").children],n=dots.length;
-  // distance from one card to the next, including the gap, so long lessons count correctly
-  const cur=()=>n<2?0:Math.round(t.scrollLeft/($("card-1").offsetLeft-$("card-0").offsetLeft));
-  const upd=()=>{const c=cur();dots.forEach((d,k)=>d.classList.toggle("on",k===c));$("prev").disabled=c===0;$("next").disabled=c===n-1};
-  const go=k=>{const el=$("card-"+Math.max(0,Math.min(n-1,k)));el&&t.scrollTo({left:el.offsetLeft-t.offsetLeft-16+16,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})};
-  t.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
-  // remember where we are heading, so quick taps are not lost while the cards are still sliding
-  let aim=null,timer;
-  const step=by=>{aim=Math.max(0,Math.min(n-1,(aim??cur())+by));go(aim);clearTimeout(timer);timer=setTimeout(()=>{aim=null},600)};
-  $("prev").onclick=()=>step(-1);
-  $("next").onclick=()=>step(1);
-  t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
-  upd();
+  const story=document.querySelector(".story");
+  story.addEventListener("click",e=>{
+    const b=e.target.closest("[data-pick]");if(!b)return;
+    const box=b.closest(".guess"),g=storyOf(L[i])[+box.dataset.k],pick=+b.dataset.pick,out=box.querySelector(".reveal");
+    box.querySelectorAll("button").forEach((x,k)=>{x.disabled=true;if(k===g.answer)x.classList.add("right");else if(k===pick)x.classList.add("wrong")});
+    out.textContent=(pick===g.answer?"You got it! ":"Surprise! ")+g.reveal;out.hidden=false;
+  });
+  updateReadbar();
   if(config.botNumber){ // the quiz happens in WhatsApp
     if(linked())$("done-btn").onclick=()=>tellBot(i);
     return;
@@ -188,6 +213,15 @@ async function tellBot(n){
   note.remove();
   b.outerHTML=`<p class="note">WhatsApp didn't get that. Tap once more to send it yourself.</p>`+whatsappButton(n);
 }
+
+// The thin line at the top that fills as you read
+function updateReadbar(){
+  const bar=$("readbar"),story=document.querySelector(".story");
+  if(!bar||!story)return;
+  const r=story.getBoundingClientRect(),len=r.height-innerHeight;
+  bar.style.width=(len>0?Math.max(0,Math.min(1,-r.top/len))*100:100)+"%";
+}
+addEventListener("scroll",()=>requestAnimationFrame(updateReadbar),{passive:true});
 
 // ---------- start ----------
 const VIEWS=["today","library","progress"];
