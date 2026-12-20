@@ -28,6 +28,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .ctrl button,.big{font:inherit;font-weight:800;min-height:46px;padding:0 18px;border-radius:999px;border:0;cursor:pointer}
 .ctrl button{background:var(--panel);color:var(--ink);border:2px solid var(--line)}
 .ctrl button:disabled{opacity:.4;cursor:default}
+.big:disabled{opacity:.75;cursor:default}
 .dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--c);width:22px;border-radius:9px}

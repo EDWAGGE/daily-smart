@@ -44,15 +44,30 @@ function todaysLesson(){
   return save.review.lesson;
 }
 
+// The link in your WhatsApp message carries a private key. Keep it, then take it out of the address bar.
+function takeKey(){
+  const m=/^#key=([0-9a-f]{32})$/.exec(location.hash);
+  if(!m)return false;
+  save.key=m[1];store();
+  history.replaceState(null,"",location.pathname);
+  return true;
+}
+const linked=()=>!!(config.botUrl&&save.key);
+const askBot=(path,opts={})=>fetch(config.botUrl+path,{...opts,headers:{Authorization:"Bearer "+save.key,"Content-Type":"application/json"}});
+
 // Quiz scores live with the WhatsApp bot once it is connected
 async function syncProgress(){
-  if(!config.botUrl)return;
-  try{const p=await getJson(config.botUrl+"/progress");save.results=p.results;save.review=p.review;store()}catch(e){console.warn("Could not reach the bot, showing saved progress")}
+  if(!linked())return;
+  try{const r=await askBot("/progress");if(!r.ok)throw new Error(r.status);const p=await r.json();save.results=p.results;save.review=p.review;store()}catch(e){console.warn("Could not reach the bot, showing saved progress")}
 }
 
 // ---------- screens ----------
 function doneButton(n){
-  if(!config.botNumber)return `<button class="big" id="done-btn">I'm done for today</button>`;
+  if(!config.botNumber||linked())return `<button class="big" id="done-btn">I'm done for today</button><p class="note" id="done-note" role="status"></p>`;
+  return whatsappButton(n);
+}
+// Backup: used when the app wasn't opened from the bot's link, or the bot can't message first
+function whatsappButton(n){
   const text=n===todaysLesson()?"Done":"Done "+n;
   return `<a class="big" id="done-link" href="https://wa.me/${config.botNumber}?text=${encodeURIComponent(text)}">I'm done for today</a><p class="note">This opens WhatsApp. Press send and your quiz will arrive there.</p>`;
 }
@@ -152,11 +167,26 @@ function wireLesson(i){
   $("next").onclick=()=>step(1);
   t.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
   upd();
-  if(config.botNumber)return; // the quiz happens in WhatsApp
+  if(config.botNumber){ // the quiz happens in WhatsApp
+    if(linked())$("done-btn").onclick=()=>tellBot(i);
+    return;
+  }
   const showQuiz=()=>{$("quiz-box").innerHTML=quizView(i)};
   $("done-btn").onclick=()=>{ui.quiz=i;showQuiz();$("quiz-box").scrollIntoView({behavior:"smooth",block:"start"})};
   if(ui.quiz===i)showQuiz();
   $("quiz-box").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;ui.answers[+b.dataset.q]=+b.dataset.o;showQuiz()});
+}
+
+// "I'm done": tell the bot, which sends the quiz to WhatsApp
+async function tellBot(n){
+  const b=$("done-btn"),note=$("done-note");
+  b.disabled=true;b.textContent="Telling WhatsApp…";
+  let ok=false;
+  try{ok=(await askBot("/done",{method:"POST",body:JSON.stringify({lesson:n})})).ok}catch(e){console.warn("Could not reach the bot")}
+  if(!b.isConnected)return; // you moved to another screen
+  if(ok){b.textContent="Done! ✓";note.textContent="Your quiz is waiting in WhatsApp.";return}
+  note.remove();
+  b.outerHTML=`<p class="note">WhatsApp didn't get that. Tap once more to send it yourself.</p>`+whatsappButton(n);
 }
 
 // ---------- start ----------
@@ -164,7 +194,7 @@ const VIEWS=["today","library","progress"];
 const show=(view,lesson=null)=>{ui={view,lesson,quiz:null,answers:{}};return render()};
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+b.dataset.v);show(b.dataset.v)});
 $("view").addEventListener("click",async e=>{const b=e.target.closest("[data-open]");if(!b)return;await show("today",+b.dataset.open);window.scrollTo(0,0)});
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==ui.view)show(h)});
+addEventListener("hashchange",async()=>{if(takeKey()){await syncProgress();show("today");return}const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==ui.view)show(h)});
 // Coming back to the app: load the new day, or the score you just got in WhatsApp
 document.addEventListener("visibilitychange",async()=>{
   if(document.hidden)return;
@@ -175,6 +205,7 @@ document.addEventListener("visibilitychange",async()=>{
 });
 
 (async()=>{
+  takeKey();
   try{
     let index;
     [config,index]=await Promise.all([getJson("../config.json",{cache:"no-cache"}),getJson("../lessons/index.json",{cache:"no-cache"})]);

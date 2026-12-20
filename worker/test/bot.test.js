@@ -11,6 +11,7 @@ class FakeKV {
   m = new Map();
   async get(k) { return this.m.get(k)?.v ?? null; }
   async put(k, v, o = {}) { this.m.set(k, { v, metadata: o.metadata }); }
+  async delete(k) { this.m.delete(k); }
   async list({ prefix }) {
     const keys = [...this.m].filter(([k]) => k.startsWith(prefix)).sort().map(([name, x]) => ({ name, metadata: x.metadata }));
     return { keys, list_complete: true };
@@ -45,6 +46,8 @@ const post = (msg, { secret = SECRET, id } = {}) => {
 };
 const say = (t, o) => post({ type: "text", text: { body: t } }, o);
 const tap = (i) => post({ type: "interactive", interactive: { button_reply: { id: sent.at(-1).interactive.action.buttons[i].reply.id } } });
+const keyIn = (text) => /#key=([0-9a-f]{32})/.exec(text)[1];
+const fromApp = (path, key, data) => bot.fetch(new Request("https://bot.test" + path, { method: data ? "POST" : "GET", headers: { Authorization: "Bearer " + key }, body: data && JSON.stringify(data) }), env);
 const tickAt = (s) => { goTo(s); return tick(env, at(s)); };
 
 test("a full day: morning, reminders, Done, quiz, score", async () => {
@@ -59,8 +62,29 @@ test("a full day: morning, reminders, Done, quiz, score", async () => {
   await tap(0); assert.match(body(sent[4]), /Not quite. The answer is B[^]*Question 3/);
   await tap(2); assert.match(body(sent[5]), /2 out of 3/);
   await tickAt("2026-12-21T19:00"); assert.equal(sent.length, 6, "no evening reminder after Done");
-  const p = await (await bot.fetch(new Request("https://bot.test/progress"), env)).json();
+  const p = await (await fromApp("/progress", keyIn(body(sent[0])))).json();
   assert.deepEqual(p.results, [{ date: "2026-12-21", lesson: 1, score: 2, of: 3 }]);
+});
+
+test("tapping I'm done in the app sends the quiz, with no WhatsApp message from me", async () => {
+  await say("hi"); const key = keyIn(body(sent[0])); sent = [];
+  goTo("2026-12-21T10:00");
+  const r = await fromApp("/done", key, { lesson: 1 });
+  assert.equal(r.status, 200); assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://site.test");
+  assert.match(body(sent[0]), /Question 1/);
+  await fromApp("/done", key, { lesson: 1 }); assert.equal(sent.length, 1, "a double tap sends one quiz");
+  await tickAt("2026-12-21T12:00"); await tickAt("2026-12-21T19:00"); assert.equal(sent.length, 1, "no reminders after done");
+});
+
+test("the app's done is refused for strangers, future lessons and a closed window", async () => {
+  await say("hi"); const key = keyIn(body(sent[0])); sent = [];
+  assert.equal((await fromApp("/done", "wrong", { lesson: 1 })).status, 401);
+  assert.equal((await fromApp("/progress", "wrong")).status, 401);
+  assert.equal((await fromApp("/done", key, { lesson: 5 })).status, 400);
+  fail = true; assert.equal((await fromApp("/done", key, { lesson: 1 })).status, 502);
+  fail = false; assert.equal((await fromApp("/done", key, { lesson: 1 })).status, 200, "can try again after a failure");
+  goTo("2026-12-22T08:00"); assert.equal((await fromApp("/done", key, { lesson: 2 })).status, 409);
+  assert.equal(sent.length, 1);
 });
 
 test("never sends outside the 24-hour window", async () => {

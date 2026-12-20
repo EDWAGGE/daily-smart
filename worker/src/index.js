@@ -1,5 +1,6 @@
 // Daily Smart WhatsApp bot (Cloudflare Worker).
-// fetch():     receives your WhatsApp messages from Meta, and gives the app your quiz scores.
+// fetch():     receives your WhatsApp messages from Meta, and "I'm done" from the app.
+//              Also gives the app your quiz scores.
 // scheduled(): wakes every 15 minutes to send the morning message, reminders and keep-alive.
 
 const MIN = 60_000;
@@ -102,7 +103,7 @@ async function lessonText(env, today, greeting) {
   let text = today.review
     ? `${greeting}It's a review day. Let's go over this one again: *${title}*`
     : `${greeting}Today's lesson is ready: *${title}*`;
-  text += `\n\n${env.SITE_URL}/app/`;
+  text += `\n\n${await appLink(env)}`;
   if (today.review) text += "\n\nYou've read every lesson. Ask Claude Code to write the next batch.";
   else if (today.left < LOW_STOCK) text += `\n\nOnly ${today.left} new lesson${today.left === 1 ? "" : "s"} left after today. Ask Claude Code for the next batch.`;
   return text;
@@ -188,8 +189,8 @@ export async function tick(env, now) {
       const today = await getToday(env, now);
       if (today.lesson) {
         const text = slot.name === "morning" ? await lessonText(env, today, "Good morning! ")
-          : slot.name === "noon" ? `Your lesson is waiting whenever you have a few minutes. 📖\n\n${env.SITE_URL}/app/`
-          : `Still time for today's lesson. It only takes a few minutes. 🌙\n\n${env.SITE_URL}/app/`;
+          : slot.name === "noon" ? `Your lesson is waiting whenever you have a few minutes. 📖\n\n${await appLink(env)}`
+          : `Still time for today's lesson. It only takes a few minutes. 🌙\n\n${await appLink(env)}`;
         await sendText(env, text, now);
         await env.STORE.put(key, "1", { expirationTtl: 3 * 86400 });
       }
@@ -203,6 +204,15 @@ export async function tick(env, now) {
 }
 
 // ---------- security ----------
+// A private key inside your WhatsApp link proves to the bot that the app is yours.
+// It comes after the # in the link, which browsers never send to the website.
+async function appKey(env) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.APP_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode("daily-smart-app-key")));
+  return [...sig.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const appLink = async (env) => `${env.SITE_URL}/app/#key=${await appKey(env)}`;
+
 // Meta signs every message with your app secret, so nobody else can pretend to be WhatsApp
 async function signedByMeta(env, request, body) {
   const hex = /^sha256=([0-9a-f]{64})$/.exec(request.headers.get("X-Hub-Signature-256") || "")?.[1];
@@ -234,13 +244,55 @@ async function webhook(request, env) {
   return new Response("ok");
 }
 
-// Lets the app show your streak and scores. Holds lesson numbers, dates and scores only.
-async function progress(env) {
+// ---------- the app ----------
+// You tapped "I'm done" in the app: send the quiz to WhatsApp
+async function doneFromApp(request, env) {
+  const now = Date.now();
+  const { lesson: n } = await request.json().catch(() => ({}));
+  const today = await getToday(env, now);
+  if (!Number.isInteger(n) || n < 1 || !today.lesson || n > Math.min(today.day, today.count)) return Response.json({ status: "bad-lesson" }, { status: 400 });
+  const last = Number(await env.STORE.get("lastMessage")) || 0;
+  if (now - last >= WINDOW) return Response.json({ status: "window-closed" }, { status: 409 });
+  const asked = `asked:${n}`;
+  if (await env.STORE.get(asked)) return Response.json({ status: "sent" }); // a double tap
+  await env.STORE.put(asked, "1", { expirationTtl: 60 });
+  try {
+    await startQuiz(env, n, now, "Well done for reading! Quick quiz time.\n\n");
+  } catch (e) {
+    await env.STORE.delete(asked);
+    throw e;
+  }
+  if (n === today.lesson) await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
+  return Response.json({ status: "sent" });
+}
+
+async function fromApp(request, env, handler) {
+  const headers = {
+    "Access-Control-Allow-Origin": new URL(env.SITE_URL).origin,
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Access-Control-Allow-Methods": "GET, POST",
+    "Cache-Control": "no-store",
+  };
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+  let res;
+  if (!env.APP_SECRET || request.headers.get("Authorization") !== `Bearer ${await appKey(env)}`) {
+    res = Response.json({ status: "not-allowed" }, { status: 401 });
+  } else {
+    try {
+      res = await handler(request, env);
+    } catch (e) {
+      console.error("Could not answer the app:", e.message);
+      res = Response.json({ status: "error" }, { status: 502 });
+    }
+  }
+  return new Response(res.body, { status: res.status, headers: { ...headers, "Content-Type": "application/json" } });
+}
+
+// Your streak and scores
+async function progress(request, env) {
   const today = await getToday(env, Date.now());
   const review = today.review ? { date: today.date, lesson: today.lesson } : null;
-  return Response.json({ results: await listResults(env), review }, {
-    headers: { "Access-Control-Allow-Origin": new URL(env.SITE_URL).origin, "Cache-Control": "no-store" },
-  });
+  return Response.json({ results: await listResults(env), review });
 }
 
 export default {
@@ -252,7 +304,8 @@ export default {
       return ok ? new Response(p.get("hub.challenge")) : new Response("Not allowed", { status: 403 });
     }
     if (url.pathname === "/webhook" && request.method === "POST") return webhook(request, env);
-    if (url.pathname === "/progress" && request.method === "GET") return progress(env);
+    if (url.pathname === "/progress" && ["GET", "OPTIONS"].includes(request.method)) return fromApp(request, env, progress);
+    if (url.pathname === "/done" && ["POST", "OPTIONS"].includes(request.method)) return fromApp(request, env, doneFromApp);
     return new Response("Not found", { status: 404 });
   },
   async scheduled(event, env) {
