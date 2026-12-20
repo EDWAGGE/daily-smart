@@ -125,6 +125,8 @@ async function answerQuiz(env, id, today, now) {
   const m = /^quiz:(\d+):(\d{1,2}):(\d*):([0-2])$/.exec(id);
   if (!m || m[3].length !== Number(m[2])) return;
   const n = Number(m[1]), q = Number(m[2]), answers = m[3] + m[4];
+  // A quiz only works from its lesson's day on, even from an old button
+  if (n < 1 || n > Math.min(today.day, today.count)) return sendText(env, "That quiz isn't open yet. It's still a surprise! 🎁", now);
   const lesson = await getLesson(env, n);
   const item = lesson.quiz[q];
   if (!item) return; // an old button from before the lesson was changed

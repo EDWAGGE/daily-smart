@@ -12,6 +12,7 @@
 - **Examples only, not a limit:** malaria, microplastics, Lassa fever, lead poisoning, waste and dumpsites, gas flaring, climate change, safety at work, the Sun, black holes, the Big Bang, electricity, light, volcanoes, DNA, the heart, sleep, compound interest, the history of money, the Kingdom of Benin, Ancient Egypt, the Industrial Revolution, percentages, probability, the periodic table. Claude should go far beyond these.
 
 ### Anything at all
+- **You choose, and surprise the reader.** The reader does not pick topics; picking for them is the point. Mix areas widely and never use the same area twice in a row. About one lesson in five should touch the environment or health (the reader is an environmental health scientist), but never more than that.
 - Never hold back because a topic is far from the reader's field. Mathematics, wars and leaders, inventions, art, religion, sport, business, space and AI are all welcome. So are the big questions behind them: why people did it, why it mattered, and what it means now.
 - **In the news:** topics like a new AI or maths breakthrough are welcome. Search the web first and use at least 2 trusted sources, one of them not from the company making the claim. Say what was claimed, who has checked it, what is still argued about, and the month it was written.
 - **Requests first:** topics listed in `topics/requests.md` come before others. Remove each one when its lesson is written.

@@ -164,6 +164,17 @@ test("a failed morning message is tried again", async () => {
   fail = false; await tickAt("2026-12-21T08:15"); assert.match(body(sent[0]), /Good morning/);
 });
 
+test("an old quiz button can't open a lesson before its day", async () => {
+  goTo("2026-12-20T18:40"); sent = [];
+  await post({ type: "interactive", interactive: { button_reply: { id: "quiz:1:2:01:1" } } });
+  assert.equal(sent.length, 1); assert.match(body(sent[0]), /isn't open yet/);
+  goTo("2026-12-21T09:00"); sent = [];
+  await post({ type: "interactive", interactive: { button_reply: { id: "quiz:2:0::1" } } });
+  assert.match(body(sent[0]), /isn't open yet/);
+  await post({ type: "interactive", interactive: { button_reply: { id: "quiz:1:0::1" } } });
+  assert.match(body(sent[1]), /Question 2/);
+});
+
 test("the day before the start, it announces itself once and sends nothing else", async () => {
   goTo("2026-12-20T18:40"); await say("help"); sent = [];
   await tickAt("2026-12-20T18:45"); assert.equal(sent.length, 1); assert.match(body(sent[0]), /tomorrow at 8 AM/);
