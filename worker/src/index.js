@@ -109,31 +109,36 @@ async function lessonText(env, today, greeting) {
   return text;
 }
 
-// A button id holds the whole quiz so far: quiz:<lesson>:<question>:<earlier answers>:<this answer>
-function question(lesson, n, q, answers, before = "") {
+// A button id holds the whole quiz so far: quiz:<lesson>:<question>:<earlier answers>:<this answer>:<run>
+// <run> names one go at the quiz, so each question can be answered only once.
+function question(lesson, n, q, answers, run, before = "") {
   const item = lesson.quiz[q];
   const body = `${before}*Question ${q + 1} of ${lesson.quiz.length}*\n${item.question}\n\n${item.options.map((o, i) => `*${"ABC"[i]}.* ${o}`).join("\n")}`;
-  return [body, item.options.map((_, i) => [`quiz:${n}:${q}:${answers}:${i}`, "ABC"[i]])];
+  return [body, item.options.map((_, i) => [`quiz:${n}:${q}:${answers}:${i}:${run}`, "ABC"[i]])];
 }
 
 async function startQuiz(env, n, now, before) {
-  const [body, buttons] = question(await getLesson(env, n), n, 0, "", before);
+  const [body, buttons] = question(await getLesson(env, n), n, 0, "", now.toString(36), before);
   await sendButtons(env, body, buttons, now);
 }
 
 async function answerQuiz(env, id, today, now) {
-  const m = /^quiz:(\d+):(\d{1,2}):(\d*):([0-2])$/.exec(id);
-  if (!m || m[3].length !== Number(m[2])) return;
+  const m = /^quiz:(\d+):(\d{1,2}):(\d*):([0-2]):([0-9a-z]{1,12})$/.exec(id);
+  if (!m || m[3].length !== Number(m[2])) return; // also old buttons from before runs existed
   const n = Number(m[1]), q = Number(m[2]), answers = m[3] + m[4];
   // A quiz only works from its lesson's day on, even from an old button
   if (n < 1 || n > Math.min(today.day, today.count)) return sendText(env, "That quiz isn't open yet. It's still a surprise! 🎁", now);
+  // A question you've already answered does nothing if tapped again
+  const answered = `answered:${m[5]}:${q}`;
+  if (await env.STORE.get(answered)) return;
+  await env.STORE.put(answered, "1", { expirationTtl: 90 * 86400 });
   const lesson = await getLesson(env, n);
   const item = lesson.quiz[q];
   if (!item) return; // an old button from before the lesson was changed
   const feedback = `${Number(m[4]) === item.answer ? "✅ Correct!" : `❌ Not quite. The answer is ${"ABC"[item.answer]}.`} ${item.explanation}`;
 
   if (q + 1 < lesson.quiz.length) {
-    const [body, buttons] = question(lesson, n, q + 1, answers, `${feedback}\n\n`);
+    const [body, buttons] = question(lesson, n, q + 1, answers, m[5], `${feedback}\n\n`);
     await sendButtons(env, body, buttons, now);
     return;
   }
