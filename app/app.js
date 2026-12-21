@@ -82,7 +82,7 @@ const BLOCKS={
   art:(b,n)=>figure(n,b,"art"),
   big:b=>`<p class="bigline">${esc(b.text)}</p>`,
   number:b=>`<div class="number"><b>${esc(b.value)}</b><span>${esc(b.label)}</span></div>`,
-  fact:b=>`<aside class="fact"><h3>${esc(b.title)}</h3>${b.body}</aside>`,
+  fact:b=>`<aside class="fact"><span class="label">Fact file</span><h3>${esc(b.title)}</h3>${b.body}</aside>`,
   steps:(b,n)=>`<ol class="steps">${b.items.map((x,i)=>`<li>${x.src?`<img src="${media(n,x.src)}" alt="${esc(x.alt||"")}" loading="lazy">`:""}<div><i>${i+1}</i><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div></li>`).join("")}</ol>`,
   timeline:b=>`<ol class="timeline">${b.items.map(x=>`<li><b>${esc(x.when)}</b><span>${esc(x.what)}</span></li>`).join("")}</ol>`,
   compare:b=>{const max=Math.max(...b.items.map(x=>x.value));return `<div class="compare"><h3>${esc(b.title)}</h3>${b.items.map(x=>`<div class="cmp"><span>${esc(x.label)}</span><b>${esc(x.display)}</b><i style="width:${Math.max(3,x.value/max*100)}%"></i></div>`).join("")}</div>`},
@@ -94,21 +94,28 @@ const BLOCKS={
 const storyOf=l=>l.story||l.cards.flatMap(c=>[{type:"chapter",title:c.heading},{type:"text",body:c.body}]);
 
 function lessonView(n){
-  const l=L[n],d=result(n),review=day>count&&n===todaysLesson();
+  const l=L[n],d=result(n),review=day>count&&n===todaysLesson(),blocks=storyOf(l);
+  const total=blocks.filter(b=>b.type==="chapter").length;
   // a new coloured band starts at each chapter
-  const bands=[[]];let ch=0;
-  storyOf(l).forEach((b,k)=>{
-    if(b.type==="chapter"){ch++;bands.push([`<h2 class="chapter">${esc(b.title)}</h2>`])}
+  const bands=[[]];let ch=0,lead=false;
+  blocks.forEach((b,k)=>{
+    if(b.type==="chapter"){ch++;bands.push([`<p class="kicker"><i>${String(ch).padStart(2,"0")}</i><span>Chapter ${ch} of ${total}</span></p><h2 class="chapter">${esc(b.title)}</h2>`])}
     else if(b.type==="recap")bands.push([BLOCKS.recap(b)]);
+    else if(b.type==="text"&&!lead){lead=true;bands.at(-1).push(BLOCKS.text(b).replace('class="text"','class="text lead"'))}
     else bands.at(-1).push(BLOCKS[b.type](b,n,k));
   });
-  const pic=l.hero?`<img src="${media(n,l.hero.src)}" alt="${esc(l.hero.alt)}">`:ART[l.id]||"";
-  return `<div class="readbar" aria-hidden="true"><i id="readbar"></i></div>
-  <article class="story" style="--c:${l.color};--a:${l.accent||"#ffb703"}">
-  <header class="cover"><span class="tag">${esc(l.subject)}</span><h1>${esc(l.title)}</h1>${l.intro?`<p class="intro">${esc(l.intro)}</p>`:""}<div class="meta">${review?"Review day":"Day "+n} · ${l.minutes} minute read${d?" · finished":""}</div>
-  <div class="coverpic${l.hero?"":" drawn"}">${pic}</div>${l.hero?`<div class="covercredit">${credit(l.hero)}</div>`:""}</header>
+  const meta=`${review?"Review day":"Day "+n} · ${l.minutes} minute read${d?" · finished":""}`;
+  const top=`<span class="tag">${esc(l.subject)}</span><h1>${esc(l.title)}</h1>`;
+  // a real photo fills the first screen with the title on top; a drawn picture sits under the title
+  const cover=l.hero
+    ?`<header class="cover photo-cover"><div class="coverpic"><img src="${media(n,l.hero.src)}" alt="${esc(l.hero.alt)}"></div><div class="covertext">${top}<div class="meta">${meta}</div><span class="cue" aria-hidden="true">Scroll to start</span></div>${l.hero.credit?`<div class="covercredit">${credit(l.hero)}</div>`:""}</header>`
+    :`<header class="cover"><div class="covertext">${top}<div class="meta">${meta}</div></div><div class="coverpic drawn">${ART[l.id]||""}</div></header>`;
+  return `<article class="story" data-min="${+l.minutes||0}" style="--c:${l.color};--a:${l.accent||"#ffb703"}">
+  <div class="readbar" aria-hidden="true"><i id="readbar"></i></div><div class="readpill" id="readpill" aria-hidden="true"></div>
+  ${cover}
+  ${l.intro?`<div class="standfirst"><p>${esc(l.intro)}</p></div>`:""}
   ${bands.filter(x=>x.length).map((x,i)=>`<section class="band b${i%4}">${x.join("")}</section>`).join("")}
-  <section class="finish">${l.source?.name?`<p class="note">Main source: <a href="${esc(l.source.url)}" target="_blank" rel="noopener">${esc(l.source.name)}</a></p>`:""}${doneButton(n)}</section>
+  <section class="finish"><h2>You made it to the end</h2>${doneButton(n)}${l.source?.name?`<p class="note">Main source: <a href="${esc(l.source.url)}" target="_blank" rel="noopener">${esc(l.source.name)}</a></p>`:""}</section>
   <div id="quiz-box"></div></article>`;
 }
 
@@ -133,11 +140,12 @@ function quizView(n){
 function libraryView(){
   const open=unlockedList().reverse().map(n=>{
     const l=L[n],d=result(n);
-    return `<button class="tile" style="background:${l.color}" data-open="${n}"><span class="s">Day ${n} · ${l.subject}</span><span class="t">${l.title}</span><span class="d">${d?"Done · "+d.score+" of "+d.of:"Ready to read"}</span></button>`;
+    const pic=l.hero?`<img src="${media(n,l.hero.src)}" alt="" loading="lazy">`:ART[l.id]?`<span class="art">${ART[l.id]}</span>`:"";
+    return `<button class="tile" style="--c:${l.color};--a:${l.accent||"#ffb703"}" data-open="${n}">${pic}<span class="tb"><span class="s">Day ${n} · ${esc(l.subject)}</span><span class="t">${esc(l.title)}</span><span class="d">${d?"Done · "+d.score+" of "+d.of:"Ready to read"}</span></span></button>`;
   });
   const from=Math.max(1,day+1),locked=Array.from({length:Math.max(0,Math.min(6,count-from+1))},(_,k)=>from+k)
-    .map(n=>`<div class="tile locked"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">Unlocks in ${n-day} day${n-day>1?"s":""}</span></div>`);
-  return `<h3 style="margin-top:0">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
+    .map(n=>`<div class="tile locked"><span class="tb"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">Unlocks in ${n-day} day${n-day>1?"s":""}</span></span></div>`);
+  return `<h3 class="section">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
 }
 
 function streak(){
@@ -152,13 +160,16 @@ function progressView(){
   const right=done.reduce((a,x)=>a+x.score,0),of=done.reduce((a,x)=>a+x.of,0);
   const subs=[...new Set(open.map(n=>L[n].subject))].map(s=>{const ns=open.filter(n=>L[n].subject===s);return{s,c:L[ns[0]].color,n:ns.filter(result).length,t:ns.length}});
   return `<div class="stats"><div class="stat"><b>${streak()}</b><span>day streak</span></div><div class="stat"><b>${done.length}</b><span>lessons done</span></div><div class="stat"><b>${of?Math.round(right/of*100)+"%":"–"}</b><span>quiz score</span></div></div>
-  <div class="bars"><b style="font-size:18px">Subjects so far</b>${subs.map(x=>`<div class="bar"><div style="display:flex;justify-content:space-between;background:none;height:auto;margin-bottom:4px"><span>${x.s}</span><span>${x.n} of ${x.t}</span></div><div><i style="width:${x.n/x.t*100}%;background:${x.c}"></i></div></div>`).join("")}</div>
+  <div class="bars"><h3 class="section">Subjects so far</h3>${subs.map(x=>`<div class="bar"><div style="display:flex;justify-content:space-between;background:none;height:auto;margin-bottom:4px"><span>${x.s}</span><span>${x.n} of ${x.t}</span></div><div><i style="width:${x.n/x.t*100}%;background:${x.c}"></i></div></div>`).join("")}</div>
   <p class="note">${config.botUrl?"Your scores come from your WhatsApp quizzes.":"Your progress is saved on this phone."}</p>`;
 }
 
 const message=(title,text,button="")=>`<div class="empty"><svg width="90" height="90" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffb703"/><path d="M12 21l6 6 11-13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>${title}</h2><p>${text}</p>${button}</div>`;
 
+// The phone's top bar takes the lesson's colour while you read
+const paintBar=c=>document.querySelector('meta[name="theme-color"]').content=c||"#16110d";
 async function render(){
+  paintBar();
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.v===ui.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   const v=$("view"),view=ui.view,asked=ui.lesson;
   try{
@@ -176,6 +187,7 @@ async function render(){
       return;
     }
     v.innerHTML=lessonView(n);
+    paintBar(L[n].color);
     wireLesson(n);
   }catch(e){
     console.error(e);
@@ -214,12 +226,21 @@ async function tellBot(n){
   b.outerHTML=`<p class="note">WhatsApp didn't get that. Tap once more to send it yourself.</p>`+whatsappButton(n);
 }
 
-// The thin line at the top that fills as you read
+// The thin line at the top that fills as you read, and the little "chapter 2 of 6" label
 function updateReadbar(){
   const bar=$("readbar"),story=document.querySelector(".story");
   if(!bar||!story)return;
   const r=story.getBoundingClientRect(),len=r.height-innerHeight;
-  bar.style.width=(len>0?Math.max(0,Math.min(1,-r.top/len))*100:100)+"%";
+  const done=len>0?Math.max(0,Math.min(1,-r.top/len)):1;
+  bar.style.width=done*100+"%";
+  const pill=$("readpill"),cover=story.querySelector(".cover"),fin=story.querySelector(".finish");
+  if(!pill||!cover||!fin)return;
+  const on=cover.getBoundingClientRect().bottom<0&&fin.getBoundingClientRect().top>innerHeight*.6;
+  pill.classList.toggle("on",on);
+  if(!on)return;
+  const ks=[...story.querySelectorAll(".kicker")],now=ks.filter(k=>k.getBoundingClientRect().top<innerHeight*.4).length;
+  const left=Math.max(1,Math.ceil((+story.dataset.min||1)*(1-done)));
+  pill.textContent=(now?`Chapter ${now} of ${ks.length} · `:"")+`${left} min left`;
 }
 addEventListener("scroll",()=>requestAnimationFrame(updateReadbar),{passive:true});
 
