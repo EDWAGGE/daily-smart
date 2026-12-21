@@ -118,11 +118,12 @@ function lessonView(n){
   const cover=l.hero
     ?`<header class="cover photo-cover"><div class="coverpic"><img src="${media(n,l.hero.src)}" alt="${esc(l.hero.alt)}"></div><div class="covertext">${top}<div class="meta">${meta}</div><span class="cue" aria-hidden="true">Scroll to start</span></div>${l.hero.credit?`<div class="covercredit">${credit(l.hero)}</div>`:""}</header>`
     :`<header class="cover"><div class="covertext">${top}<div class="meta">${meta}</div></div><div class="coverpic drawn">${ART[l.id]||""}</div></header>`;
-  return `<article class="story" data-min="${+l.minutes||0}" style="--c:${l.color};--a:${l.accent||"#ffb703"}">
+  return `<article class="story" data-n="${n}" data-min="${+l.minutes||0}" style="--c:${l.color};--a:${l.accent||"#ffb703"}">
   <div class="readbar" aria-hidden="true"><i id="readbar"></i></div><div class="readpill" id="readpill" aria-hidden="true"></div>
   ${cover}
   ${l.intro?`<div class="standfirst"><p>${esc(l.intro)}</p></div>`:""}
   ${bands.filter(x=>x.length).map((x,i)=>`<section class="band b${i%4}">${x.join("")}</section>`).join("")}
+  <div id="marks-box" class="marksband">${marksGroup(n,true)}</div>
   <section class="finish"><h2>You made it to the end</h2>${doneButton(n)}${l.source?.name?`<p class="note">Main source: <a href="${esc(l.source.url)}" target="_blank" rel="noopener">${esc(l.source.name)}</a></p>`:""}</section>
   <div id="quiz-box"></div></article>`;
 }
@@ -159,8 +160,136 @@ function libraryView(){
   });
   const from=Math.max(1,day+1),locked=Array.from({length:Math.max(0,Math.min(6,count-from+1))},(_,k)=>from+k)
     .map(n=>`<div class="tile locked"><span class="tb"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">${unlocks(n)}</span></span></div>`);
-  return `<h3 class="section">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
+  return `${bookmarksView()}<h3 class="section">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>
+  ${markedLessons().length?"":`<p class="note">Tip: while you read, select any words and tap <b>Save bookmark</b>. They'll be kept here under the lesson's title.</p>`}`;
 }
+
+// ---------- bookmarks: words you highlight in a lesson and keep ----------
+// They are kept by the WhatsApp bot, so every phone or computer opened from your link sees them.
+// This phone keeps a copy too, for reading offline. A bookmark marked "pending" hasn't reached the bot yet.
+const MK="dailysmart.marks",MKG="dailysmart.marks.gone",MAXLEN=1200;
+let marks={}; // {lesson number: {title, items:[{id,text,at,pending}]}}
+let gone=[];  // deleted here, still to be deleted at the bot: [{lesson,id}]
+try{const m=JSON.parse(localStorage.getItem(MK)||"null");if(m&&typeof m==="object")marks=m}catch(e){}
+try{const g=JSON.parse(localStorage.getItem(MKG)||"null");if(Array.isArray(g))gone=g}catch(e){}
+const storeMarks=()=>{try{localStorage.setItem(MK,JSON.stringify(marks));localStorage.setItem(MKG,JSON.stringify(gone.slice(-500)));return true}catch(e){return false}};
+const marksOf=n=>marks[n]?.items||[];
+// only lessons that are already open, newest first
+const markedLessons=()=>Object.keys(marks).map(Number).filter(n=>n>=1&&n<=day&&marksOf(n).length).sort((a,b)=>b-a);
+async function sendMark(n,x){
+  const r=await askBot("/marks",{method:"POST",body:JSON.stringify({lesson:n,title:marks[n]?.title||"",id:x.id,text:x.text,at:x.at})});
+  if(r.ok){delete x.pending;storeMarks()}
+  return r.ok;
+}
+function addMark(n,text){
+  text=text.replace(/[ \t\u00a0]+/g," ").replace(/\s*\n\s*/g,"\n").trim();
+  if(text.length<2)return "short";
+  let cut=false;if(text.length>MAXLEN){text=text.slice(0,MAXLEN).trimEnd()+"…";cut=true}
+  const g=marks[n]??={title:"",items:[]};
+  if(L[n])g.title=L[n].title;
+  if(g.items.some(x=>x.text===text))return "dup";
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,at:new Date().toISOString(),pending:true};
+  g.items.push(item);
+  if(!storeMarks()){g.items.pop();if(!g.items.length)delete marks[n];return "fail"}
+  if(linked())sendMark(n,item).catch(()=>console.warn("Could not reach the bot, the bookmark will be sent later"));
+  return cut?"cut":"ok";
+}
+function removeMark(n,id){
+  if(!marks[n])return;
+  marks[n].items=marks[n].items.filter(x=>x.id!==id);
+  if(!marks[n].items.length)delete marks[n];
+  gone.push({lesson:n,id});storeMarks();
+  if(linked())syncMarks();
+}
+// Send what's waiting, then take the bot's list (keeping anything added here meanwhile)
+let syncing=null;
+function syncMarks(){
+  if(!linked())return Promise.resolve(false);
+  return syncing??=(async()=>{
+    try{
+      for(const [n,g] of Object.entries(marks))for(const x of g.items.filter(x=>x.pending))await sendMark(+n,x);
+      for(const d of gone.slice()){const r=await askBot("/marks/delete",{method:"POST",body:JSON.stringify(d)});if(r.ok)gone=gone.filter(x=>x!==d)}
+      const r=await askBot("/marks");if(!r.ok)throw new Error(r.status);
+      const server=(await r.json()).marks||{},dead=new Set(gone.map(x=>x.id));
+      for(const [n,g] of Object.entries(marks))for(const x of g.items.filter(x=>x.pending)){
+        const s=server[n]??={title:g.title,items:[]};
+        if(!s.items.some(y=>y.id===x.id))s.items.push(x);
+      }
+      for(const n of Object.keys(server)){server[n].items=server[n].items.filter(x=>!dead.has(x.id));if(!server[n].items.length)delete server[n]}
+      marks=server;storeMarks();return true;
+    }catch(e){console.warn("Could not reach the bot, showing saved bookmarks");return false}
+    finally{syncing=null}
+  })();
+}
+const when=s=>new Date(s).toLocaleDateString(undefined,{day:"numeric",month:"short",timeZone:"Africa/Lagos"});
+const marksList=n=>`<ol class="mlist">${marksOf(n).map(x=>`<li><p class="mtext">${esc(x.text)}</p><div class="mrow"><span>Saved ${when(x.at)}</span><button data-mcopy="${n}" data-id="${x.id}">Copy</button><button data-mdel="${n}" data-id="${x.id}">Delete</button></div></li>`).join("")}</ol>`;
+// One lesson's bookmarks, folded away under its title until you tap it
+function marksGroup(n,inLesson,open=false){
+  const k=marksOf(n).length;if(!k)return "";
+  if(inLesson)return `<details class="marks" data-marks="${n}" data-in="1"${open?" open":""}><summary>My bookmarks <b>${k}</b></summary>${marksList(n)}</details>`;
+  const l=L[n],title=l?.title||marks[n].title;
+  return `<details class="mgroup" data-marks="${n}"${open?" open":""}${l?` style="--c:${l.color};--a:${l.accent||"#ffb703"}"`:""}><summary><span class="s">Day ${n}</span><span class="t">${esc(title)}</span><span class="k">${k} saved</span></summary>${marksList(n)}<button class="mopen" data-open="${n}">Open the lesson</button></details>`;
+}
+function bookmarksView(){
+  const ns=markedLessons();
+  const here=config.botUrl&&!linked()?` These are only on this device for now. Open the app from your WhatsApp link to keep them on all your devices.`:"";
+  return ns.length?`<h3 class="section">My bookmarks</h3><p class="note mhint">Tap a title to see what you saved.${here}</p><div class="mgroups">${ns.map(n=>marksGroup(n,false)).join("")}</div>`:"";
+}
+// Redraw one lesson's bookmarks wherever they are on screen, keeping them open if they were
+function refreshMarks(n){
+  const box=$("marks-box"),story=document.querySelector(".story");
+  if(box&&story&&+story.dataset.n===n){const was=box.querySelector("details")?.open;box.innerHTML=marksGroup(n,true,was)}
+  document.querySelectorAll(`.mgroup[data-marks="${n}"]`).forEach(d=>{
+    if(marksOf(n).length){d.outerHTML=marksGroup(n,false,d.open);return}
+    d.remove();
+    if(!document.querySelector(".mgroup")&&ui.view==="library")render();
+  });
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;opacity:0";
+  document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok;
+}
+
+// The bar that slides up when you select words in a lesson
+const selbar=document.createElement("div");
+selbar.className="selbar";selbar.hidden=true;
+selbar.innerHTML=`<span id="sel-msg" role="status">Keep this for later?</span><button id="sel-save" type="button">Save bookmark</button>`;
+document.body.append(selbar);
+selbar.addEventListener("mousedown",e=>e.preventDefault()); // a computer mouse would clear the selection
+let pick=null,selTimer;
+const hideSelbar=()=>{clearTimeout(selTimer);selbar.hidden=true;selbar.classList.remove("done");pick=null};
+document.addEventListener("selectionchange",()=>{
+  if(selbar.classList.contains("done"))return; // showing "Saved"
+  const s=getSelection(),story=document.querySelector(".story");
+  const text=s&&!s.isCollapsed?s.toString().trim():"";
+  const okNode=nd=>{if(!nd||!story?.contains(nd))return false;const el=nd.nodeType===1?nd:nd.parentElement;return !el.closest("#quiz-box,#marks-box")};
+  clearTimeout(selTimer);
+  if(text.length>=2&&okNode(s.anchorNode)&&okNode(s.focusNode)){
+    pick={n:+story.dataset.n,text};
+    $("sel-msg").textContent="Keep this for later?";
+    selbar.hidden=false;
+  }else if(!selbar.hidden){
+    // on a phone, tapping the bar can clear the selection just before the tap lands, so wait a moment
+    selTimer=setTimeout(hideSelbar,700);
+  }
+});
+$("sel-save").addEventListener("click",()=>{
+  if(!pick)return;
+  const n=pick.n,r=addMark(n,pick.text);
+  clearTimeout(selTimer);selbar.classList.add("done");
+  $("sel-msg").textContent={ok:"Saved to My bookmarks ✓",cut:"Saved (shortened, it was very long) ✓",dup:"You already saved that",short:"Select a few more words",fail:"Couldn't save. This phone's storage may be full."}[r];
+  try{getSelection().removeAllRanges()}catch(e){}
+  refreshMarks(n);
+  selTimer=setTimeout(hideSelbar,1800);
+});
+
+// Copy and delete buttons on a bookmark
+document.addEventListener("click",async e=>{
+  const c=e.target.closest("[data-mcopy]"),d=e.target.closest("[data-mdel]");
+  if(c){const ok=await copyText(marksOf(+c.dataset.mcopy).find(x=>x.id===c.dataset.id)?.text||"");c.textContent=ok?"Copied ✓":"Couldn't copy";setTimeout(()=>{if(c.isConnected)c.textContent="Copy"},1500);return}
+  if(d&&confirm("Delete this bookmark?")){const n=+d.dataset.mdel;removeMark(n,d.dataset.id);refreshMarks(n)}
+});
 
 function streak(){
   const days=new Set(save.results.map(r=>r.date));
@@ -183,7 +312,7 @@ const message=(title,text,button="")=>`<div class="empty"><svg width="90" height
 // The phone's top bar takes the lesson's colour while you read
 const paintBar=c=>document.querySelector('meta[name="theme-color"]').content=c||"#16110d";
 async function render(){
-  paintBar();
+  paintBar();hideSelbar();
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.v===ui.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   const v=$("view"),view=ui.view,asked=ui.lesson;
   try{
@@ -264,7 +393,7 @@ const VIEWS=["today","library","progress"];
 const show=(view,lesson=null)=>{ui={view,lesson,quiz:null,answers:{}};return render()};
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+b.dataset.v);show(b.dataset.v)});
 $("view").addEventListener("click",async e=>{const b=e.target.closest("[data-open]");if(!b)return;await show("today",+b.dataset.open);window.scrollTo(0,0)});
-addEventListener("hashchange",async()=>{if(takeKey()){await syncProgress();show("today");return}const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==ui.view)show(h)});
+addEventListener("hashchange",async()=>{if(takeKey()){await Promise.all([syncProgress(),syncMarks()]);show("today");return}const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==ui.view)show(h)});
 // 7:50 has passed while the app was open: start again, which opens the new lesson
 function openNewLesson(){
   if(lessonDate()===released)return false;
@@ -278,9 +407,11 @@ document.addEventListener("visibilitychange",async()=>{
   if(document.hidden)return;
   if(openNewLesson())return;
   if(ymd(new Date())!==today){location.reload();return}
-  const before=JSON.stringify(save.results);
-  await syncProgress();
-  if(JSON.stringify(save.results)!==before)show(ui.view,ui.lesson);
+  const before=JSON.stringify(save.results),marksBefore=JSON.stringify(marks);
+  await Promise.all([syncProgress(),syncMarks()]);
+  if(JSON.stringify(save.results)!==before){show(ui.view,ui.lesson);return}
+  // bookmarks saved or deleted on another device
+  if(JSON.stringify(marks)!==marksBefore){if(ui.view==="library")show("library");else{const n=+document.querySelector(".story")?.dataset.n;if(n)refreshMarks(n)}}
 });
 
 (async()=>{
@@ -296,7 +427,7 @@ document.addEventListener("visibilitychange",async()=>{
   }
   day=Math.round((Date.parse(released)-Date.parse(config.startDate||save.start))/864e5)+1;
   $("today-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Lagos"})+(day>0?" · Day "+day:"");
-  await syncProgress();
+  await Promise.all([syncProgress(),syncMarks()]);
   const h=location.hash.slice(1);
   show(VIEWS.includes(h)?h:"today");
 })();

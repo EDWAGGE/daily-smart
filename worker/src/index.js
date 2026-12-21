@@ -412,6 +412,47 @@ async function progress(request, env) {
   return Response.json({ results: await listResults(env), review });
 }
 
+// ---------- bookmarks ----------
+// Words you saved while reading, kept here so every phone or computer with your link sees them.
+// All of them live in one "marks" entry: { "<lesson>": { title, items: [{ id, text, at }] } }
+const MARK_LEN = 1201; // the app keeps 1,200 letters, plus "…" when it had to shorten
+const MARKS_MAX = 2000;
+const readMarks = async (env) => JSON.parse((await env.STORE.get("marks")) || "{}");
+const badMark = () => Response.json({ status: "bad-bookmark" }, { status: 400 });
+
+async function listMarks(request, env) {
+  return Response.json({ marks: await readMarks(env) });
+}
+
+async function saveMark(request, env) {
+  const b = await request.json().catch(() => ({}));
+  const n = b.lesson, text = typeof b.text === "string" ? b.text.trim() : "";
+  if (!Number.isInteger(n) || n < 1 || !/^[0-9a-z]{4,24}$/.test(b.id || "") || !text || text.length > MARK_LEN || Number.isNaN(Date.parse(b.at))) return badMark();
+  // Only lessons that are already open
+  const today = await getToday(env, Date.now());
+  if (n > Math.min(today.day || 0, today.count || 0)) return badMark();
+  const marks = await readMarks(env);
+  const g = (marks[n] ??= { title: "", items: [] });
+  if (typeof b.title === "string" && b.title) g.title = b.title.slice(0, 200);
+  if (g.items.some((x) => x.id === b.id || x.text === text)) return Response.json({ status: "saved" }); // sent twice
+  if (Object.values(marks).reduce((a, x) => a + x.items.length, 0) >= MARKS_MAX) return Response.json({ status: "full" }, { status: 413 });
+  g.items.push({ id: b.id, text, at: new Date(Date.parse(b.at)).toISOString() });
+  await env.STORE.put("marks", JSON.stringify(marks));
+  return Response.json({ status: "saved" });
+}
+
+async function deleteMark(request, env) {
+  const b = await request.json().catch(() => ({}));
+  if (!Number.isInteger(b.lesson) || typeof b.id !== "string") return badMark();
+  const marks = await readMarks(env), g = marks[b.lesson];
+  if (g?.items.some((x) => x.id === b.id)) {
+    g.items = g.items.filter((x) => x.id !== b.id);
+    if (!g.items.length) delete marks[b.lesson];
+    await env.STORE.put("marks", JSON.stringify(marks));
+  }
+  return Response.json({ status: "deleted" });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -423,6 +464,9 @@ export default {
     if (url.pathname === "/webhook" && request.method === "POST") return webhook(request, env);
     if (url.pathname === "/progress" && ["GET", "OPTIONS"].includes(request.method)) return fromApp(request, env, progress);
     if (url.pathname === "/done" && ["POST", "OPTIONS"].includes(request.method)) return fromApp(request, env, doneFromApp);
+    if (url.pathname === "/marks" && ["GET", "OPTIONS"].includes(request.method)) return fromApp(request, env, listMarks);
+    if (url.pathname === "/marks" && request.method === "POST") return fromApp(request, env, saveMark);
+    if (url.pathname === "/marks/delete" && ["POST", "OPTIONS"].includes(request.method)) return fromApp(request, env, deleteMark);
     return new Response("Not found", { status: 404 });
   },
   async scheduled(event, env) {

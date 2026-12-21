@@ -344,3 +344,38 @@ test("today's real timeline: last message 23:18 the night before", async () => {
   goTo("2026-12-22T09:30"); await tap(0); assert.match(body(sent[4]), /Got it/);
   await tickAt("2026-12-22T09:45"); assert.match(body(sent[5]), /Good morning.*Lesson 2/, "a late tap still brings the morning message before 11");
 });
+
+test("bookmarks: save, list on another device, delete, and strangers are refused", async () => {
+  await say("hi"); const key = keyIn(body(sent[0]));
+  const mark = { lesson: 1, title: "Lesson 1", id: "abc123", text: "A line worth keeping", at: "2026-12-21T08:30:00.000Z" };
+  assert.equal((await fromApp("/marks", key, mark)).status, 200);
+  assert.equal((await fromApp("/marks", key, mark)).status, 200, "sending the same bookmark twice is fine");
+  assert.equal((await fromApp("/marks", key, { ...mark, id: "def456", text: "Another line" })).status, 200);
+  const list = await (await fromApp("/marks", key)).json();
+  assert.deepEqual(list.marks["1"].items.map((x) => x.text), ["A line worth keeping", "Another line"], "no duplicate");
+  assert.equal(list.marks["1"].title, "Lesson 1");
+  assert.equal((await fromApp("/marks/delete", key, { lesson: 1, id: "abc123" })).status, 200);
+  const after = await (await fromApp("/marks", key)).json();
+  assert.deepEqual(after.marks["1"].items.map((x) => x.id), ["def456"]);
+  await fromApp("/marks/delete", key, { lesson: 1, id: "def456" });
+  assert.deepEqual((await (await fromApp("/marks", key)).json()).marks, {}, "an empty lesson disappears");
+  // a wrong key can't read, save or delete
+  await fromApp("/marks", key, mark);
+  for (const r of [await fromApp("/marks", "wrong"), await fromApp("/marks", "wrong", mark), await fromApp("/marks/delete", "wrong", { lesson: 1, id: "abc123" })]) {
+    assert.equal(r.status, 401); assert.equal((await r.json()).marks, undefined);
+  }
+  assert.equal((await (await fromApp("/marks", key)).json()).marks["1"].items.length, 1, "the stranger deleted nothing");
+});
+
+test("bookmarks: locked lessons, very long text and bad data are refused", async () => {
+  await say("hi"); const key = keyIn(body(sent[0]));
+  const mark = { lesson: 1, id: "abc123", text: "Fine", at: "2026-12-21T08:30:00.000Z" };
+  assert.equal((await fromApp("/marks", key, { ...mark, lesson: 2 })).status, 400, "lesson 2 isn't open yet");
+  assert.equal((await fromApp("/marks", key, { ...mark, text: "x".repeat(1202) })).status, 400);
+  assert.equal((await fromApp("/marks", key, { ...mark, text: "x".repeat(1201) })).status, 200);
+  assert.equal((await fromApp("/marks", key, { ...mark, id: "bad id!" })).status, 400);
+  assert.equal((await fromApp("/marks", key, { ...mark, text: "  " })).status, 400);
+  assert.equal((await fromApp("/marks", key, { ...mark, at: "never" })).status, 400);
+  const r = await bot.fetch(new Request("https://bot.test/marks", { method: "OPTIONS" }), env);
+  assert.equal(r.status, 204);
+});
