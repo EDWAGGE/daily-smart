@@ -160,8 +160,7 @@ function libraryView(){
   });
   const from=Math.max(1,day+1),locked=Array.from({length:Math.max(0,Math.min(6,count-from+1))},(_,k)=>from+k)
     .map(n=>`<div class="tile locked"><span class="tb"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">${unlocks(n)}</span></span></div>`);
-  return `${bookmarksView()}<h3 class="section">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>
-  ${markedLessons().length?"":`<p class="note">Tip: while you read, select any words and tap <b>Save bookmark</b>. They'll be kept here under the lesson's title.</p>`}`;
+  return `<h3 class="section">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
 }
 
 // ---------- bookmarks: words you highlight in a lesson and keep ----------
@@ -228,22 +227,27 @@ function marksGroup(n,inLesson,open=false){
   const k=marksOf(n).length;if(!k)return "";
   if(inLesson)return `<details class="marks" data-marks="${n}" data-in="1"${open?" open":""}><summary>My bookmarks <b>${k}</b></summary>${marksList(n)}</details>`;
   const l=L[n],title=l?.title||marks[n].title;
-  return `<details class="mgroup" data-marks="${n}"${open?" open":""}${l?` style="--c:${l.color};--a:${l.accent||"#ffb703"}"`:""}><summary><span class="s">Day ${n}</span><span class="t">${esc(title)}</span><span class="k">${k} saved</span></summary>${marksList(n)}<button class="mopen" data-open="${n}">Open the lesson</button></details>`;
+  // name="mg": opening one title folds the others, so a long list stays short
+  return `<details class="mgroup" name="mg" data-marks="${n}"${open?" open":""}${l?` style="--c:${l.color};--a:${l.accent||"#ffb703"}"`:""}><summary><span class="s">Day ${n}</span><span class="t">${esc(title)}</span><span class="k">${k} saved</span></summary>${marksList(n)}<button class="mopen" data-open="${n}">Open the lesson</button></details>`;
 }
+// The Bookmarks tab: one folded title per lesson, newest lesson first
 function bookmarksView(){
-  const ns=markedLessons();
+  const ns=markedLessons(),total=ns.reduce((a,n)=>a+marksOf(n).length,0);
   const here=config.botUrl&&!linked()?` These are only on this device for now. Open the app from your WhatsApp link to keep them on all your devices.`:"";
-  return ns.length?`<h3 class="section">My bookmarks</h3><p class="note mhint">Tap a title to see what you saved.${here}</p><div class="mgroups">${ns.map(n=>marksGroup(n,false)).join("")}</div>`:"";
+  if(!ns.length)return `<div class="empty mempty"><svg width="80" height="80" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#12a150"/><path d="M14 10h12v20l-6-5-6 5z" fill="#fff"/></svg><h2>No bookmarks yet</h2><p>Keep the bits you want to remember.</p><ol><li>While you read a lesson, select any words.</li><li>Tap <b>Save bookmark</b>.</li><li>Find them here, under the lesson's title.</li></ol></div>`;
+  return `<h3 class="mhead">Bookmarks</h3><p class="note mhint">${total} saved from ${ns.length} lesson${ns.length>1?"s":""}. Tap a title to see what you saved.${here}</p><div class="mgroups">${ns.map(n=>marksGroup(n,false)).join("")}</div>`;
 }
 // Redraw one lesson's bookmarks wherever they are on screen, keeping them open if they were
 function refreshMarks(n){
   const box=$("marks-box"),story=document.querySelector(".story");
   if(box&&story&&+story.dataset.n===n){const was=box.querySelector("details")?.open;box.innerHTML=marksGroup(n,true,was)}
-  document.querySelectorAll(`.mgroup[data-marks="${n}"]`).forEach(d=>{
-    if(marksOf(n).length){d.outerHTML=marksGroup(n,false,d.open);return}
-    d.remove();
-    if(!document.querySelector(".mgroup")&&ui.view==="library")render();
-  });
+  // the Bookmarks tab: redraw it all (counts at the top, or the empty-page tip once the last one is gone)
+  if(ui.view==="bookmarks"&&!story){
+    const y=scrollY,open=document.querySelector(".mgroup[open]")?.dataset.marks;
+    $("view").innerHTML=bookmarksView();
+    if(open)document.querySelector(`.mgroup[data-marks="${open}"]`)?.setAttribute("open","");
+    scrollTo(0,y);
+  }
 }
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
@@ -278,7 +282,7 @@ $("sel-save").addEventListener("click",()=>{
   if(!pick)return;
   const n=pick.n,r=addMark(n,pick.text);
   clearTimeout(selTimer);selbar.classList.add("done");
-  $("sel-msg").textContent={ok:"Saved to My bookmarks ✓",cut:"Saved (shortened, it was very long) ✓",dup:"You already saved that",short:"Select a few more words",fail:"Couldn't save. This phone's storage may be full."}[r];
+  $("sel-msg").textContent={ok:"Saved to Bookmarks ✓",cut:"Saved (shortened, it was very long) ✓",dup:"You already saved that",short:"Select a few more words",fail:"Couldn't save. This phone's storage may be full."}[r];
   try{getSelection().removeAllRanges()}catch(e){}
   refreshMarks(n);
   selTimer=setTimeout(hideSelbar,1800);
@@ -290,6 +294,11 @@ document.addEventListener("click",async e=>{
   if(c){const ok=await copyText(marksOf(+c.dataset.mcopy).find(x=>x.id===c.dataset.id)?.text||"");c.textContent=ok?"Copied ✓":"Couldn't copy";setTimeout(()=>{if(c.isConnected)c.textContent="Copy"},1500);return}
   if(d&&confirm("Delete this bookmark?")){const n=+d.dataset.mdel;removeMark(n,d.dataset.id);refreshMarks(n)}
 });
+// Opening a title folds the one above it, which can push the new one off the top: bring it back into view
+document.addEventListener("toggle",e=>{
+  const d=e.target;
+  if(d.classList?.contains("mgroup")&&d.open&&d.getBoundingClientRect().top<0)d.querySelector("summary").scrollIntoView({block:"start"});
+},true);
 
 function streak(){
   const days=new Set(save.results.map(r=>r.date));
@@ -316,6 +325,12 @@ async function render(){
   document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.v===ui.view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   const v=$("view"),view=ui.view,asked=ui.lesson;
   try{
+    if(view==="bookmarks"){
+      // only the lessons you saved from, for their colours and titles (a missing one keeps its saved title)
+      await Promise.all(markedLessons().map(n=>loadLesson(n).catch(()=>{})));
+      if(ui.view===view)v.innerHTML=bookmarksView();
+      return;
+    }
     if(view!=="today"){
       await Promise.all(unlockedList().map(loadLesson));
       if(ui.view===view)v.innerHTML=view==="library"?libraryView():progressView();
@@ -389,7 +404,7 @@ function updateReadbar(){
 addEventListener("scroll",()=>requestAnimationFrame(updateReadbar),{passive:true});
 
 // ---------- start ----------
-const VIEWS=["today","library","progress"];
+const VIEWS=["today","library","bookmarks","progress"];
 const show=(view,lesson=null)=>{ui={view,lesson,quiz:null,answers:{}};return render()};
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+b.dataset.v);show(b.dataset.v)});
 $("view").addEventListener("click",async e=>{const b=e.target.closest("[data-open]");if(!b)return;await show("today",+b.dataset.open);window.scrollTo(0,0)});
@@ -411,7 +426,7 @@ document.addEventListener("visibilitychange",async()=>{
   await Promise.all([syncProgress(),syncMarks()]);
   if(JSON.stringify(save.results)!==before){show(ui.view,ui.lesson);return}
   // bookmarks saved or deleted on another device
-  if(JSON.stringify(marks)!==marksBefore){if(ui.view==="library")show("library");else{const n=+document.querySelector(".story")?.dataset.n;if(n)refreshMarks(n)}}
+  if(JSON.stringify(marks)!==marksBefore){if(ui.view==="bookmarks"){await Promise.all(markedLessons().map(n=>loadLesson(n).catch(()=>{})));refreshMarks(0)}else{const n=+document.querySelector(".story")?.dataset.n;if(n)refreshMarks(n)}}
 });
 
 (async()=>{
