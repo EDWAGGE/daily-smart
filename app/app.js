@@ -16,6 +16,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ymd=d=>d.toLocaleDateString("en-CA",{timeZone:"Africa/Lagos"}); // 2026-12-20
 const addDays=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
 const today=ymd(new Date());
+// A new lesson opens at 7:50 AM Lagos time. Until then, we are still on yesterday's lesson day.
+const RELEASE=(7*60+50)*6e4;
+const lessonDate=()=>ymd(new Date(Date.now()-RELEASE));
+const released=lessonDate(); // the date of the newest lesson that has opened
+const early=released<today; // after midnight, before 7:50
 let save={start:today,results:[],review:null};
 try{const s=JSON.parse(localStorage.getItem(K)||"null");if(s&&s.start)save=s}catch(e){}
 const store=()=>{try{localStorage.setItem(K,JSON.stringify(save))}catch(e){}};
@@ -30,7 +35,7 @@ const getJson=async(url,opts)=>{const r=await fetch(url,opts);if(!r.ok)throw new
 const loadLesson=async n=>L[n]??=await getJson(`../lessons/${String(n).padStart(4,"0")}.json`);
 const unlockedList=()=>Array.from({length:Math.max(0,Math.min(day,count))},(_,i)=>i+1);
 const result=n=>save.results.filter(r=>r.lesson===n).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
-const doneToday=n=>save.results.some(r=>r.lesson===n&&r.date===today);
+const doneToday=n=>save.results.some(r=>r.lesson===n&&r.date>=released);
 
 // Today's lesson number, an old one on a review day, or null
 function todaysLesson(){
@@ -49,7 +54,9 @@ function takeKey(){
   const m=/^#key=([0-9a-f]{32})$/.exec(location.hash);
   if(!m)return false;
   save.key=m[1];store();
-  history.replaceState(null,"",location.pathname);
+  // keep it in the address if the phone couldn't save it, so a reload doesn't lose it
+  let kept=false;try{kept=localStorage.getItem(K).includes(m[1])}catch(e){}
+  if(kept)history.replaceState(null,"",location.pathname);
   return true;
 }
 const linked=()=>!!(config.botUrl&&save.key);
@@ -68,7 +75,8 @@ function doneButton(n){
 }
 // Backup: used when the app wasn't opened from the bot's link, or the bot can't message first
 function whatsappButton(n){
-  const text=n===todaysLesson()?"Done":"Done "+n;
+  // before 7:50 a plain "Done" would mean the lesson that isn't open yet, so send the number
+  const text=n===todaysLesson()&&!early?"Done":"Done "+n;
   return `<a class="big" id="done-link" href="https://wa.me/${config.botNumber}?text=${encodeURIComponent(text)}">I'm done for today</a><p class="note">This opens WhatsApp. Press send and your quiz will arrive there.</p>`;
 }
 
@@ -137,6 +145,12 @@ function quizView(n){
   return `<div class="quiz"><h2>Quick quiz</h2><div style="color:var(--soft)">${l.quiz.length} questions to think about.</div>${qs}${end}</div>`;
 }
 
+// How long until a locked lesson opens
+function unlocks(n){
+  const days=n-day-(early?1:0);
+  return days>0?`Unlocks in ${days} day${days>1?"s":""}`:"Unlocks at 7:50 AM";
+}
+
 function libraryView(){
   const open=unlockedList().reverse().map(n=>{
     const l=L[n],d=result(n);
@@ -144,7 +158,7 @@ function libraryView(){
     return `<button class="tile" style="--c:${l.color};--a:${l.accent||"#ffb703"}" data-open="${n}">${pic}<span class="tb"><span class="s">Day ${n} · ${esc(l.subject)}</span><span class="t">${esc(l.title)}</span><span class="d">${d?"Done · "+d.score+" of "+d.of:"Ready to read"}</span></span></button>`;
   });
   const from=Math.max(1,day+1),locked=Array.from({length:Math.max(0,Math.min(6,count-from+1))},(_,k)=>from+k)
-    .map(n=>`<div class="tile locked"><span class="tb"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">Unlocks in ${n-day} day${n-day>1?"s":""}</span></span></div>`);
+    .map(n=>`<div class="tile locked"><span class="tb"><span class="s">Day ${n}</span><span class="t">A surprise</span><span class="d">${unlocks(n)}</span></span></div>`);
   return `<h3 class="section">Your lessons</h3><div class="grid">${[...open,...locked].join("")}</div><p class="note">A new lesson unlocks each morning. More lessons get added in batches.</p>`;
 }
 
@@ -179,11 +193,11 @@ async function render(){
       return;
     }
     const n=asked??todaysLesson();
-    if(n==null){v.innerHTML=day<1?message("Almost time","Your first lesson unlocks soon."):message("You're all caught up","New lessons are on the way.");return}
+    if(n==null){v.innerHTML=day<1?(day===0&&early?message("Almost time","Your lesson arrives at 7:50 AM."):message("Almost time","Your first lesson unlocks soon.")):message("You're all caught up","New lessons are on the way.");return}
     await loadLesson(n);
     if(ui.view!==view||ui.lesson!==asked)return; // you moved on while it was loading
     if(asked==null&&doneToday(n)&&ui.quiz!==n){
-      v.innerHTML=message("You're done for today","Your next surprise lesson unlocks tomorrow morning.",`<button class="big" style="background:${L[n].color}" data-open="${n}">Read today's lesson again</button>`);
+      v.innerHTML=message("You're done for today",`Your next surprise lesson unlocks ${early?"at 7:50 AM":"tomorrow morning"}.`,`<button class="big" style="background:${L[n].color}" data-open="${n}">Read today's lesson again</button>`);
       return;
     }
     v.innerHTML=lessonView(n);
@@ -250,9 +264,18 @@ const show=(view,lesson=null)=>{ui={view,lesson,quiz:null,answers:{}};return ren
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;history.replaceState(null,"","#"+b.dataset.v);show(b.dataset.v)});
 $("view").addEventListener("click",async e=>{const b=e.target.closest("[data-open]");if(!b)return;await show("today",+b.dataset.open);window.scrollTo(0,0)});
 addEventListener("hashchange",async()=>{if(takeKey()){await syncProgress();show("today");return}const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==ui.view)show(h)});
+// 7:50 has passed while the app was open: start again, which opens the new lesson
+function openNewLesson(){
+  if(lessonDate()===released)return false;
+  if(!location.hash.startsWith("#key="))history.replaceState(null,"",location.pathname);
+  location.reload();
+  return true;
+}
+setInterval(()=>{if(!document.hidden)openNewLesson()},5000);
 // Coming back to the app: load the new day, or the score you just got in WhatsApp
 document.addEventListener("visibilitychange",async()=>{
   if(document.hidden)return;
+  if(openNewLesson())return;
   if(ymd(new Date())!==today){location.reload();return}
   const before=JSON.stringify(save.results);
   await syncProgress();
@@ -270,7 +293,7 @@ document.addEventListener("visibilitychange",async()=>{
     $("view").innerHTML=message("Couldn't load this","Check your internet connection, then open the app again.");
     return;
   }
-  day=Math.round((Date.parse(today)-Date.parse(config.startDate||save.start))/864e5)+1;
+  day=Math.round((Date.parse(released)-Date.parse(config.startDate||save.start))/864e5)+1;
   $("today-date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",timeZone:"Africa/Lagos"})+(day>0?" · Day "+day:"");
   await syncProgress();
   const h=location.hash.slice(1);
