@@ -9,6 +9,27 @@ immune:`<svg viewBox="0 0 300 180"><path d="M150 14l70 26v46c0 44-30 70-70 84-40
 water:`<svg viewBox="0 0 300 180"><circle cx="50" cy="38" r="22" fill="#ffd166"/><path d="M180 40a22 22 0 0 1 40-8 18 18 0 0 1 30 14 16 16 0 0 1-6 30h-70a18 18 0 0 1 6-36z" fill="#fff"/><g stroke="#bae6fd" stroke-width="4" stroke-linecap="round"><path d="M196 86l-6 14M214 86l-6 14M232 86l-6 14"/></g><path d="M0 150q40-14 80 0t80 0 80 0 60 0v30H0z" fill="#0ea5e9"/><path d="M180 150l30-44 26 30 18-16 46 30z" fill="#4ade80"/><g fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="5 6"><path d="M70 138q-10-50 40-70"/></g><path d="M104 64l10 4-6 9" fill="none" stroke="#fff" stroke-width="3"/><text x="40" y="118" font-size="12" fill="#fff" font-family="Nunito" font-weight="800">evaporation</text><text x="196" y="122" font-size="12" fill="#fff" font-family="Nunito" font-weight="800">rain</text></svg>`
 };
 
+// ---------- phones showing the "desktop site" ----------
+// Some phone browsers (and some in-app browsers) lay the page out about 980px wide and
+// shrink it to fit, so the words look tiny and the tabs sit at the top. Spot that and
+// scale the page back up to the phone's real width. --vw/--vh stand in for vw/vh units,
+// which would otherwise be scaled up too.
+function fitPhone(){
+  const html=document.documentElement,touch=matchMedia("(hover:none) and (pointer:coarse)").matches;
+  const land=matchMedia("(orientation:landscape)").matches;
+  const real=land?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+  const z=touch&&real>0?html.clientWidth/real:1;
+  if(z>1.25){
+    html.style.zoom=z;html.classList.add("fit");
+    html.style.setProperty("--vw",html.clientWidth/z/100+"px");
+    html.style.setProperty("--vh",innerHeight/z/100+"px");html.style.setProperty("--svh",innerHeight/z/100+"px");
+  }else if(html.classList.contains("fit")){
+    html.style.zoom="";html.classList.remove("fit");
+    for(const p of ["--vw","--vh","--svh"])html.style.removeProperty(p);
+  }
+}
+fitPhone();addEventListener("resize",fitPhone);
+
 // ---------- saved progress ----------
 const K="dailysmart.v2";
 const $=id=>document.getElementById(id);
