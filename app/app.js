@@ -41,10 +41,10 @@ const doneToday=n=>save.results.some(r=>r.lesson===n&&r.date>=released);
 function todaysLesson(){
   if(day<1)return null;
   if(day<=count)return day;
-  if(config.botUrl)return save.review?.date===today?save.review.lesson:null;
-  if(save.review?.date!==today){
+  if(config.botUrl)return save.review?.date===released?save.review.lesson:null;
+  if(save.review?.date!==released){
     const worst=unlockedList().map(result).filter(Boolean).sort((a,b)=>a.score/a.of-b.score/b.of||a.date.localeCompare(b.date))[0];
-    save.review={date:today,lesson:worst?worst.lesson:1};store();
+    save.review={date:released,lesson:worst?worst.lesson:1};store();
   }
   return save.review.lesson;
 }
@@ -232,10 +232,11 @@ function wireLesson(i){
 async function tellBot(n){
   const b=$("done-btn"),note=$("done-note");
   b.disabled=true;b.textContent="Telling WhatsApp…";
-  let ok=false;
-  try{ok=(await askBot("/done",{method:"POST",body:JSON.stringify({lesson:n})})).ok}catch(e){console.warn("Could not reach the bot")}
+  let ok=false,early8=false;
+  try{const r=await askBot("/done",{method:"POST",body:JSON.stringify({lesson:n})});ok=r.ok;early8=r.status===425}catch(e){console.warn("Could not reach the bot")}
   if(!b.isConnected)return; // you moved to another screen
   if(ok){b.textContent="Done! ✓";note.textContent="Your quiz is waiting in WhatsApp.";return}
+  if(early8){b.disabled=false;b.textContent="I'm done for today";note.textContent="Your quiz opens at 8 AM. Tap I'm done again then.";return}
   note.remove();
   b.outerHTML=`<p class="note">WhatsApp didn't get that. Tap once more to send it yourself.</p>`+whatsappButton(n);
 }
