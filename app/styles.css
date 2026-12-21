@@ -246,7 +246,7 @@ nav button{border-radius:0;font-weight:700;color:var(--soft);border-bottom:3px s
 nav button[aria-current=page],#nav-today[aria-current=page],#nav-library[aria-current=page],#nav-progress[aria-current=page],#nav-bookmarks[aria-current=page]{background:none;color:var(--ink);border-bottom-color:var(--accent)}
 
 /* 4. tabs move to a bottom bar on phones */
-@media(max-width:600px){
+@media(max-width:820px){
   nav{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;background:var(--panel);border-top:1px solid var(--line);border-bottom:0;padding:0 0 env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.06)}
   nav button{font-size:13px;min-height:56px;padding:0 4px;border-bottom:0;border-top:3px solid transparent}
   nav button[aria-current=page],#nav-today[aria-current=page],#nav-library[aria-current=page],#nav-progress[aria-current=page],#nav-bookmarks[aria-current=page]{border-top-color:var(--accent);color:var(--accent)}
