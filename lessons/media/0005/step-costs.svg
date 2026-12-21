@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#ffedd5"/>
+<rect y="430" width="800" height="130" fill="#475569"/>
+<rect x="60" y="430" width="680" height="10" fill="#fde68a"/>
+<rect x="180" y="250" width="300" height="140" rx="14" fill="#2563eb"/>
+<rect x="480" y="300" width="130" height="90" rx="14" fill="#1d4ed8"/>
+<rect x="500" y="315" width="70" height="40" rx="8" fill="#bae6fd"/>
+<circle cx="260" cy="400" r="36" fill="#0f172a"/><circle cx="260" cy="400" r="14" fill="#94a3b8"/>
+<circle cx="420" cy="400" r="36" fill="#0f172a"/><circle cx="420" cy="400" r="14" fill="#94a3b8"/>
+<circle cx="560" cy="400" r="36" fill="#0f172a"/><circle cx="560" cy="400" r="14" fill="#94a3b8"/>
+<rect x="215" y="290" width="70" height="70" rx="8" fill="#fbbf24"/><rect x="300" y="290" width="70" height="70" rx="8" fill="#fbbf24"/><rect x="385" y="290" width="70" height="70" rx="8" fill="#fbbf24"/>
+<polygon points="680,260 740,260 710,200" fill="#dc2626"/>
+<rect x="695" y="260" width="30" height="60" fill="#dc2626"/>
+<text x="400" y="100" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#7c2d12">Fuel and transport cost more</text>
+<text x="400" y="510" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#ffffff">So food costs more</text>
+</svg>

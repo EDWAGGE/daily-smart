@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#1e3a8a"/>
+<circle cx="400" cy="300" r="190" fill="none" stroke="#93c5fd" stroke-width="5" stroke-dasharray="10 16"/>
+<circle cx="400" cy="300" r="70" fill="#3b82f6"/>
+<path d="M360 280 q20 -25 45 -5 q-5 25 -30 30 q-18 -8 -15 -25z" fill="#22c55e"/>
+<path d="M410 330 q20 -10 30 5 q-10 20 -28 12z" fill="#22c55e"/>
+<circle cx="378" cy="300" r="6" fill="#0f172a"/><circle cx="420" cy="300" r="6" fill="#0f172a"/>
+<path d="M382 325 Q400 338 418 325" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="590" cy="300" r="34" fill="#e5e7eb"/>
+<circle cx="580" cy="292" r="5" fill="#475569"/><circle cx="602" cy="292" r="5" fill="#475569"/>
+<path d="M580 312 Q591 320 602 312" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+<path d="M590 255 L590 175" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+<polygon points="590,150 568,185 612,185" fill="#fbbf24"/>
+<path d="M552 300 L480 300" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
+<polygon points="458,300 492,282 492,318" fill="#f87171"/>
+<text x="400" y="62" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#ffffff">The Moon never stops falling</text>
+<text x="650" y="125" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#fde68a">Sideways speed</text>
+<text x="400" y="535" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#fca5a5">Gravity pulls it towards Earth</text>
+</svg>

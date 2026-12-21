@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#0c4a6e"/>
+<circle cx="300" cy="260" r="200" fill="#f1f5f9"/>
+<circle cx="300" cy="260" r="165" fill="#0ea5e9"/>
+<circle cx="300" cy="260" r="105" fill="#92400e"/>
+<circle cx="270" cy="245" r="9" fill="#0f172a"/><circle cx="330" cy="245" r="9" fill="#0f172a"/>
+<path d="M268 285 Q300 310 332 285" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+<path d="M255 440 L240 520 M300 450 L300 535 M345 440 L362 520" stroke="#e0f2fe" stroke-width="16" stroke-linecap="round"/>
+<g fill="#e0f2fe"><circle cx="225" cy="530" r="9"/><circle cx="378" cy="530" r="9"/><circle cx="300" cy="548" r="7"/></g>
+<path d="M500 90 L420 110" stroke="#fde68a" stroke-width="5"/>
+<path d="M500 250 L430 250" stroke="#fde68a" stroke-width="5"/>
+<path d="M500 410 L305 330" stroke="#fde68a" stroke-width="5"/>
+<text x="510" y="100" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Ice shell</text>
+<text x="510" y="260" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Ocean</text>
+<text x="510" y="425" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Rocky core</text>
+<text x="510" y="520" font-family="Arial, sans-serif" font-size="34" fill="#bae6fd">Jets at the south</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#fef9c3"/>
+<text x="400" y="66" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#713f12">Your body remembers</text>
+<text x="100" y="190" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#713f12">First meeting</text>
+<rect x="100" y="215" width="600" height="60" rx="30" fill="#e11d48"/>
+<text x="100" y="360" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#713f12">Second meeting</text>
+<rect x="100" y="385" width="170" height="60" rx="30" fill="#16a34a"/>
+<text x="100" y="505" font-family="Arial, sans-serif" font-size="32" fill="#713f12">Time before the defence is ready</text>
+</svg>

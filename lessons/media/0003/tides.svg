@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#164e63"/>
+<ellipse cx="300" cy="290" rx="235" ry="170" fill="#38bdf8"/>
+<circle cx="300" cy="290" r="140" fill="#16a34a"/>
+<path d="M230 250 q30 -40 70 -10 q10 30 -25 45 q-40 5 -45 -35z" fill="#15803d"/>
+<circle cx="265" cy="280" r="8" fill="#0f172a"/><circle cx="335" cy="280" r="8" fill="#0f172a"/>
+<path d="M268 320 Q300 345 332 320" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="720" cy="290" r="45" fill="#e5e7eb"/>
+<circle cx="705" cy="280" r="6" fill="#475569"/><circle cx="735" cy="280" r="6" fill="#475569"/>
+<path d="M705 305 Q720 316 735 305" fill="none" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+<path d="M650 290 L575 290" stroke="#fde68a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 14"/>
+<text x="400" y="70" font-family="Arial, sans-serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#ffffff">Two bulges of sea</text>
+<text x="720" y="385" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fde68a">Moon</text>
+<text x="400" y="520" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#bae6fd">High tide here, and here</text>
+</svg>

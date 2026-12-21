@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#bae6fd"/>
+<circle cx="700" cy="90" r="50" fill="#fde047"/>
+<g stroke="#fde047" stroke-width="10" stroke-linecap="round"><path d="M700 20 L700 5 M630 90 L615 90 M640 40 L630 30 M640 140 L630 150"/></g>
+<ellipse cx="300" cy="110" rx="110" ry="50" fill="#ffffff"/><ellipse cx="380" cy="130" rx="90" ry="40" fill="#ffffff"/><ellipse cx="230" cy="130" rx="80" ry="38" fill="#ffffff"/>
+<path d="M290 175 L280 215 M330 175 L320 215 M370 175 L360 215" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+<polygon points="0,420 0,260 150,330 260,420" fill="#16a34a"/>
+<polygon points="60,420 220,300 330,420" fill="#15803d"/>
+<rect x="0" y="420" width="800" height="140" fill="#0369a1"/>
+<path d="M520 410 L520 250 M500 270 L520 250 L540 270" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="1 0"/>
+<path d="M600 410 L600 300 M580 320 L600 300 L620 320" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M300 330 Q330 390 420 440" stroke="#7dd3fc" stroke-width="14" stroke-linecap="round" fill="none"/>
+<text font-family="Arial, sans-serif" x="560" y="480" font-size="36" font-weight="bold" text-anchor="middle" fill="#ffffff">Evaporation</text>
+<text font-family="Arial, sans-serif" x="300" y="60"  font-size="36" font-weight="bold" text-anchor="middle" fill="#0c4a6e">Clouds and rain</text>
+<text font-family="Arial, sans-serif" x="400" y="535"  font-size="32" font-weight="bold" text-anchor="middle" fill="#ffffff">Runoff back to the sea</text>
+</svg>

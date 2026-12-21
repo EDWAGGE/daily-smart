@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#ede9fe"/>
+<circle cx="250" cy="300" r="85" fill="#fdba74"/>
+<circle cx="220" cy="285" r="9" fill="#0f172a"/><circle cx="280" cy="285" r="9" fill="#0f172a"/>
+<path d="M215 335 Q250 310 285 335" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+<circle cx="360" cy="190" r="14" fill="#ffffff"/><circle cx="410" cy="150" r="22" fill="#ffffff"/>
+<rect x="420" y="70" width="340" height="140" rx="40" fill="#ffffff"/>
+<text x="580" y="155" font-family="Arial, sans-serif" font-size="40" font-weight="bold" text-anchor="middle" fill="#5b21b6">Prices will rise!</text>
+<rect x="450" y="320" width="260" height="130" rx="20" fill="#7c3aed"/>
+<text x="580" y="375" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#ffffff">Sellers charge</text>
+<text x="580" y="420" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#fde68a">more today</text>
+<text x="400" y="520" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#5b21b6">Expecting it helps cause it</text>
+</svg>

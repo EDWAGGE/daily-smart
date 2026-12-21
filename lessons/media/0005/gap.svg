@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#fffbeb"/>
+<text x="400" y="62" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#78350f">When pay stands still</text>
+<path d="M100 470 L100 130 M100 470 L720 470" stroke="#78350f" stroke-width="8" stroke-linecap="round" fill="none"/>
+<polygon points="160,330 400,290 520,245 650,160 650,330" fill="#fecaca"/>
+<path d="M160 330 L650 330" stroke="#2563eb" stroke-width="14" stroke-linecap="round"/>
+<path d="M160 330 L400 290 L520 245 L650 160" stroke="#dc2626" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="650" cy="330" r="14" fill="#2563eb"/><circle cx="650" cy="160" r="14" fill="#dc2626"/>
+<text x="660" y="420" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="end" fill="#2563eb">Pay</text>
+<text x="440" y="130" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="end" fill="#dc2626">Prices</text>
+<text x="575" y="295" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#7f1d1d">The gap</text>
+</svg>

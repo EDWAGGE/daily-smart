@@ -3,77 +3,354 @@
   "number": 4,
   "subject": "Environmental health",
   "color": "#c2410c",
-  "title": "Typhoid fever",
-  "minutes": 7,
+  "accent": "#fde047",
+  "title": "The Cook Who Never Felt Sick",
+  "intro": "In 1906, a rich family's house was struck by a deadly fever. The clue was the one person who felt perfectly well.",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "World Health Organization: Typhoid fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid"
   },
   "series": null,
-  "cards": [
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A torn old newspaper page headed Typhoid Mary, with a drawing of a woman in an apron dropping skulls into a frying pan.",
+    "credit": "Unknown newspaper artist",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Mallon-Mary_01.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
     {
-      "heading": "The big idea",
-      "body": "<p>Typhoid fever is caused by a bacterium called <b>Salmonella Typhi</b>. Only humans carry it.</p><p>It spreads when food or water gets contaminated with the stool, or sometimes urine, of an infected person. Then someone else swallows it.</p>"
+      "type": "chapter",
+      "title": "Who made a family sick without feeling ill?"
     },
     {
-      "heading": "What it feels like",
-      "body": "<ul><li>A fever that climbs higher day by day and lasts</li><li>Weakness, headache and stomach pain</li><li>Constipation or diarrhoea</li></ul><p>Without treatment, it can make a hole in the intestine, which is an emergency.</p>"
+      "type": "text",
+      "body": "<p>Summer, 1906. A wealthy family is renting a big house at Oyster Bay, on Long Island near New York. Then a daughter falls ill with a high fever on 27 August.</p><p>Soon five other people in the house are sick too. All of them have <b>typhoid fever</b>.</p><p>The owner of the house hires a health investigator, George Soper, to find the source.</p><p>Soper looks closely at the cook, Mary Mallon. She seems perfectly healthy.</p>"
     },
     {
-      "heading": "Carriers and Typhoid Mary",
-      "body": "<p>Some people recover but keep the germ in their body, often in the gallbladder. They feel fine, but they can still spread it. They're called <b>carriers</b>.</p><p>The most famous was <b>Mary Mallon</b>, a cook in New York in the early 1900s. She infected many people through the food she made and became known as \"Typhoid Mary\".</p>"
+      "type": "guess",
+      "question": "Everyone in the house is sick except the cook, who feels fine. Could she still be the source?",
+      "options": [
+        "Yes, a person can carry germs without feeling ill",
+        "No, only sick people can spread typhoid",
+        "Only if she had a fever"
+      ],
+      "answer": 0,
+      "reveal": "Yes. Soper traced her as the likely source. Mary was healthy, but she was carrying the germs."
     },
     {
-      "heading": "The testing problem in Nigeria",
-      "body": "<p>Many people are told \"you have typhoid\" after a <b>Widal test</b>. But the Widal test is unreliable. It can come back positive because of an old infection, a vaccine or another illness.</p><p>A <b>blood culture</b> is the better test. Because of this, typhoid is often diagnosed when it isn't there, and antibiotics get overused.</p>"
+      "type": "big",
+      "text": "How can a healthy person spread a deadly illness?"
     },
     {
-      "heading": "Germs that fight back",
-      "body": "<p>Every time antibiotics are used when they're not needed, the germs that survive get stronger.</p><p>In 2016, a strain of typhoid that resists most common antibiotics, called <b>XDR typhoid</b>, spread in Pakistan. It's a warning to the whole world.</p>"
+      "type": "chapter",
+      "title": "What is typhoid fever?"
     },
     {
-      "heading": "How engineering beat it",
-      "body": "<p>In the early 1900s, cities in Europe and America saw typhoid fall sharply after they built clean piped water, filtered it and added chlorine.</p><p>Safe water defeated typhoid in those cities before antibiotics even existed. That's environmental health at work.</p>"
+      "type": "photo",
+      "src": "germ.jpg",
+      "alt": "A round view through a microscope, showing red rod-shaped germs, many with long thin curly tails.",
+      "caption": "The culprit, Salmonella Typhi, under a microscope. The thin tails help it swim.",
+      "credit": "CDC",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Salmonella_typhi_bacteria_using_a_Gram-stain_technique.tif",
+      "licence": "Public domain"
     },
     {
-      "heading": "How to prevent it",
-      "body": "<ul><li>Drink safe water and use proper toilets</li><li>Wash hands with soap, especially before eating and cooking</li><li>Eat food that's well cooked and still hot</li><li>Get vaccinated: the newer typhoid conjugate vaccine protects for years</li></ul>"
+      "type": "text",
+      "body": "<p>The cause is a <b>bacterium</b>, a living cell far too small to see, called Salmonella Typhi. WHO says it lives only in humans.</p><p>It spreads when people swallow food or water that has been contaminated with the waste of an infected person.</p>"
     },
     {
-      "heading": "Remember this",
-      "body": "<ul><li>Typhoid spreads through contaminated food and water.</li><li>Healthy-looking carriers can spread it.</li><li>The Widal test is unreliable; blood culture is better.</li><li>Clean water beat typhoid before antibiotics did.</li></ul>"
+      "type": "art",
+      "src": "loop.svg",
+      "alt": "Three cartoon items joined by arrows in a circle: a worried brown blob labelled waste, a blue glass with green germs labelled water and food, and a surprised face labelled mouth.",
+      "caption": "Typhoid travels in a loop. Break any link and it stops."
+    },
+    {
+      "type": "text",
+      "body": "<p>Inside the body, the germs multiply and enter the blood. The signs are a high fever that will not go away, tiredness, headache, belly pain, and either constipation or diarrhoea.</p><p>Without treatment, severe cases can cause serious harm or death.</p>"
+    },
+    {
+      "type": "number",
+      "value": "9 million",
+      "label": "people catch typhoid every year, WHO estimated for 2019. About 110,000 die."
+    },
+    {
+      "type": "fact",
+      "title": "Rose spots",
+      "body": "<p>Some patients get a rash of small pink spots on the chest and belly. They are one clue that doctors look for.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "spots.jpg",
+      "alt": "A person's bare chest and shoulders, face hidden behind a blue mask, with faint pink spots on the skin.",
+      "caption": "Rose spots on a typhoid patient.",
+      "credit": "CDC",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Salmonella_typhi_typhoid_fever_PHIL_2215_lores.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "big",
+      "text": "Yet Mary had no fever and no spots."
+    },
+    {
+      "type": "chapter",
+      "title": "How can a healthy cook spread it?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Some people stop being ill, yet the germs stay in their bodies. WHO says that even after symptoms end, such people can still pass the germs out in their waste.</p><p>Mary seems to have been one who never felt ill at all. Doctors call that an <b>asymptomatic carrier</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "carrier.svg",
+      "alt": "A smiling cartoon cook in a white hat stirs a pan of food that has green germs floating in it.",
+      "caption": "A carrier can look and feel well. The danger is invisible."
+    },
+    {
+      "type": "text",
+      "body": "<p>The germs get from her to the food on unwashed hands. CDC warns that food handled by someone who did not wash after using the toilet can spread them.</p><p>That is why a cook, who touches a meal that many people eat, matters so much.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "poster.jpg",
+      "alt": "An old ink drawing of a smiling cook in a tall hat holding a bowl. An arrow labelled typhoid carrier points at her, and another points to the food.",
+      "caption": "A health poster from the early 1900s. It uses Mary's story to show how a carrier can infect family after family.",
+      "credit": "Otis Historical Archives, National Museum of Health and Medicine",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Typhoid_carrier_polluting_food_-_a_poster.jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "myth",
+      "myth": "You can always tell who is dangerous, because they look sick.",
+      "truth": "Carriers can look and feel completely well. Handwashing is for everyone."
+    },
+    {
+      "type": "chapter",
+      "title": "Was it fair to lock her away?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Officials seized Mary in March 1907 and kept her in a hospital on a small island in New York's East River. She was never accused of a crime, and she believed she was healthy.</p><p>She insisted she was not a danger. Doctors wanted to remove an organ called the gallbladder, where the germs may hide. She refused.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "1906",
+          "what": "Six people in one house at Oyster Bay catch typhoid."
+        },
+        {
+          "when": "1907",
+          "what": "Mary is taken to hospital by officials, and held on North Brother Island."
+        },
+        {
+          "when": "1910",
+          "what": "She is freed after promising to report regularly and not to cook."
+        },
+        {
+          "when": "1915",
+          "what": "Working as a cook under another name, she is linked to an outbreak at a maternity hospital. She is sent back to the island."
+        },
+        {
+          "when": "1938",
+          "what": "Mary dies on the island, at about 69 years old."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>Records say she infected as many as 57 people, and three of them died, though sources differ on the count.</p><p>Her case still starts arguments. How far should a city go to protect the public, when it means taking one person's freedom?</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Mary felt healthy, so she refused to stop cooking. What was wrong with her reasoning?",
+      "options": [
+        "Feeling well proves you carry no germs",
+        "A person can feel well and still spread germs",
+        "Cooks cannot catch typhoid"
+      ],
+      "answer": 1,
+      "reveal": "Feeling fine says little about what is in your gut. Only tests can tell, and Mary could not see that yet."
+    },
+    {
+      "type": "big",
+      "text": "That was over a century ago. So is typhoid still a problem?"
+    },
+    {
+      "type": "chapter",
+      "title": "Is typhoid still around us?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Yes. WHO says children are at the highest risk, especially where water and toilets are not good enough.</p><p>In Nigerian cities, sachet \"pure water\" is sold on almost every road. Safe water, wherever it comes from, is typhoid's biggest enemy.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "sachets.jpg",
+      "alt": "A person in a red shirt walks away along a busy Nigerian road with a large bowl of water sachets balanced on their head.",
+      "caption": "A seller carries sachets of drinking water on a busy road. Whether water is safe depends on where it comes from and how it is treated and stored.",
+      "credit": "Johnnybam",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Young_Lady_Selling_Pure_Water.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>You may hear \"malaria and typhoid\" in the same breath after a fever. It is often decided with a blood test called the <b>Widal test</b>.</p><p>But Nigerian studies show that this test can mislead.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "If the Widal test says typhoid, you have typhoid.",
+      "truth": "In one Nigerian hospital study, about half of malaria patients tested positive on Widal, yet only about 3 in 100 had typhoid confirmed by a blood culture."
+    },
+    {
+      "type": "big",
+      "text": "So what is the best way to fight it?"
+    },
+    {
+      "type": "chapter",
+      "title": "How do we stop typhoid?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Doctors treat typhoid with antibiotics. But WHO warns that many germs now resist them, which makes treatment harder and more expensive.</p><p>Resistance makes the other defences even more valuable.</p>"
+    },
+    {
+      "type": "art",
+      "src": "resistance.svg",
+      "alt": "A red and white pill bounces off a green cartoon germ that wears silver armour with a frowning face.",
+      "caption": "A resistant germ shrugs off the medicine meant to kill it."
+    },
+    {
+      "type": "text",
+      "body": "<p>There is also a vaccine. The typhoid conjugate vaccine is a single injection, which can be given from the age of 6 months.</p><p>But the strongest tools are older: safe water, proper toilets, and food handlers who wash their hands.</p>"
+    },
+    {
+      "type": "art",
+      "src": "boil.svg",
+      "alt": "A cooking pot of blue water on a flame, with three green cartoon germs inside, each with crossed-out eyes.",
+      "caption": "When you cannot be sure the water is safe, boiling is one cheap safety net."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Typhoid is caused by Salmonella Typhi, swallowed in food or water contaminated by human waste.",
+        "Some carriers feel perfectly well, yet can still spread the germs, so a cook's hands matter.",
+        "Mary Mallon's story shows the hard balance between public safety and personal freedom.",
+        "Safe water, toilets, handwashing and vaccines stop typhoid, and tests like Widal can mislead."
+      ]
     }
   ],
   "quiz": [
     {
-      "question": "How does typhoid mainly spread?",
+      "question": "Why was it sensible for Soper to look at the cook, and not only at the water?",
       "options": [
-        "Mosquito bites",
-        "Contaminated food and water",
-        "Coughing"
+        "Cooks are usually careless",
+        "A person who prepares food can pass germs to everyone who eats it",
+        "Water never carries typhoid"
       ],
       "answer": 1,
-      "explanation": "Germs from stool or urine get into food or water."
+      "explanation": "A good investigator follows what could reach everyone who got sick. A cook's hands touch every plate."
     },
     {
-      "question": "Which test is more reliable for typhoid?",
+      "question": "How does Salmonella Typhi mostly reach a new person?",
       "options": [
-        "Widal test",
-        "Blood culture",
-        "Looking at the tongue"
-      ],
-      "answer": 1,
-      "explanation": "The Widal test gives many false positives."
-    },
-    {
-      "question": "A person who looks healthy but spreads typhoid is called a…",
-      "options": [
-        "Carrier",
-        "Vector",
-        "Patient zero"
+        "By being swallowed in food or water contaminated with an infected person's waste",
+        "By mosquito bites",
+        "By breathing in dust"
       ],
       "answer": 0,
-      "explanation": "Like Typhoid Mary, carriers spread germs without feeling sick."
+      "explanation": "The germ takes the waste-to-mouth route. That is why toilets and handwashing matter so much."
+    },
+    {
+      "question": "WHO says the typhoid germ lives only in humans. What does that suggest about stopping it?",
+      "options": [
+        "We must kill all animals",
+        "It cannot be controlled",
+        "Every case comes from another person, so cutting the person-to-person route can wipe it out"
+      ],
+      "answer": 2,
+      "explanation": "Germs with no animal hiding place are easier targets. That is one reason smallpox was ended."
+    },
+    {
+      "question": "Why are healthy carriers so hard to stop?",
+      "options": [
+        "They are always hiding on purpose",
+        "Nobody looks for them, and they have no symptoms to warn them",
+        "Carriers cannot pass the germ on"
+      ],
+      "answer": 1,
+      "explanation": "You cannot stop what you cannot see. That is why general rules, such as handwashing, protect people more than waiting for symptoms."
+    },
+    {
+      "question": "You are helping to cook for a big family gathering. Which habit protects guests most?",
+      "options": [
+        "Washing your hands with soap after using the toilet and before touching food",
+        "Tasting the food to see if it is safe",
+        "Wearing a clean apron"
+      ],
+      "answer": 0,
+      "explanation": "Germs ride on hands. Soap and water break the loop, whether you feel well or not."
+    },
+    {
+      "question": "What is the hardest question raised by Mary Mallon's story?",
+      "options": [
+        "Whether cooks are clean",
+        "Whether typhoid is real",
+        "How to protect the public without unfairly taking one person's freedom"
+      ],
+      "answer": 2,
+      "explanation": "Public health often means weighing people's rights against other people's safety. Good rules aim to do both."
+    },
+    {
+      "question": "Mary insisted she was healthy, and refused surgery. If you could tell her one thing, what is the best argument?",
+      "options": [
+        "You may be well and still carry germs that can kill other people",
+        "You must be punished",
+        "Your cooking is bad"
+      ],
+      "answer": 0,
+      "explanation": "Respectful, clear explanations work better than fear. People change their habits when they understand the reason."
+    },
+    {
+      "question": "A friend has a fever. A Widal test says typhoid, but they also have malaria. What is the wisest next step?",
+      "options": [
+        "Treat for typhoid at once, because Widal is always right",
+        "Ask the health worker whether a blood culture can confirm it",
+        "Ignore the fever"
+      ],
+      "answer": 1,
+      "explanation": "In one study the Widal test said typhoid far more often than culture did. Using the wrong medicine also fuels resistance."
+    },
+    {
+      "question": "Children are most at risk where water and toilets are poor. What does that tell you about the cure?",
+      "options": [
+        "Only hospitals can help",
+        "Children should stay at home",
+        "Better water and sanitation will protect children, in addition to medicines"
+      ],
+      "answer": 2,
+      "explanation": "Fixing the environment protects everyone at once. A hospital treats one patient at a time."
+    },
+    {
+      "question": "Why does antibiotic resistance matter more where there is no safe water?",
+      "options": [
+        "Water makes antibiotics stronger",
+        "Resistant germs spread more easily when people keep swallowing contaminated water",
+        "Antibiotics do not work in hot places"
+      ],
+      "answer": 1,
+      "explanation": "If germs keep circulating, resistant ones keep finding new people. Clean water cuts the chain before medicine is needed."
+    },
+    {
+      "question": "A vaccine can protect from 6 months of age. Why is it still not enough on its own?",
+      "options": [
+        "Safe water and toilets also block many other germs, so they give broader protection",
+        "Typhoid is the only disease that matters",
+        "Vaccines never work"
+      ],
+      "answer": 0,
+      "explanation": "Vaccines and clean environments work as a team. The same toilets and water that stop typhoid also stop cholera."
     }
   ]
 }

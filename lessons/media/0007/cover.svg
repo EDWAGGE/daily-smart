@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#dcfce7"/>
+<rect x="270" y="190" width="260" height="260" rx="30" fill="#2563eb"/>
+<rect x="300" y="150" width="200" height="50" rx="16" fill="#1e3a8a"/>
+<rect x="320" y="120" width="160" height="40" rx="12" fill="#1e40af"/>
+<circle cx="360" cy="300" r="12" fill="#ffffff"/><circle cx="440" cy="300" r="12" fill="#ffffff"/>
+<path d="M350 350 Q400 395 450 350" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<text x="400" y="510" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#14532d">Clean, covered container</text>
+</svg>

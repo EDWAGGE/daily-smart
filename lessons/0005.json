@@ -3,77 +3,350 @@
   "number": 5,
   "subject": "Money",
   "color": "#b45309",
-  "title": "Inflation",
-  "minutes": 6,
+  "accent": "#fde047",
+  "title": "The Loaf of Bread That Cost 200 Billion",
+  "intro": "In Berlin in 1923, a loaf of bread cost 200 billion marks. How does money lose its power so fast?",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "IMF Finance & Development: Back to Basics, Inflation",
+    "url": "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Inflation"
   },
   "series": null,
-  "cards": [
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A German banknote in old black lettering that reads Zweihundert Milliarden Mark, two hundred billion marks, dated 15 October 1923.",
+    "credit": "Reichsbankdirektorium Berlin (image by Godot13)",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:GER-121-Reichsbanknote-200_Billion_Mark_(1923).jpg",
+    "licence": "Public domain"
+  },
+  "story": [
     {
-      "heading": "The big idea",
-      "body": "<p><b>Inflation</b> means the prices of most things go up over time. So the same amount of money buys <b>less</b> than before.</p><p>Your ₦5,000 note doesn't change, but what it can buy shrinks.</p>"
+      "type": "chapter",
+      "title": "What was a loaf of bread worth in 1923?"
     },
     {
-      "heading": "A simple example",
-      "body": "<p>Say a loaf of bread costs ₦1,000 this year and ₦1,200 next year. The price went up by ₦200, which is <b>20%</b>.</p><p>Official inflation does this for a big \"basket\" of things people buy: food, transport, rent and more. In Nigeria, the National Bureau of Statistics publishes it.</p>"
+      "type": "text",
+      "body": "<p>At the end of 1922, a loaf of bread in Berlin cost about 160 marks. A year later, it cost around 200 billion marks.</p><p>That is the note you see at the top. By late 1923, it was about the price of one loaf.</p>"
     },
     {
-      "heading": "What causes it",
-      "body": "<ul><li><b>Too much money chasing too few goods:</b> if people have more money but there isn't more to buy, sellers raise prices.</li><li><b>Rising costs:</b> when fuel, transport or imported goods get dearer, sellers pass it on.</li><li><b>A weaker currency:</b> imports cost more naira.</li></ul>"
+      "type": "guess",
+      "question": "Prices rose that fast in Germany. What do you think workers did when they were paid?",
+      "options": [
+        "Saved their wages for a year",
+        "Spent their pay quickly, before it lost more value",
+        "Gave it to the bank"
+      ],
+      "answer": 1,
+      "reveal": "Money was losing value hour by hour, so people rushed to turn it into food and goods. Wages in your hand were melting."
     },
     {
-      "heading": "Who it hurts",
-      "body": "<p>Inflation hurts people who keep savings in cash, and people whose salary doesn't rise.</p><p>If your bank pays you 5% a year but prices rise 20%, your money is actually <b>losing</b> buying power. Economists call what's left after inflation the <b>real return</b>.</p>"
+      "type": "text",
+      "body": "<p>Germany had borrowed heavily to pay for World War I, then printed money to pay its bills. More and more paper marks chased the same bread.</p><p>By November 1923, one US dollar was worth about 4 trillion marks.</p>"
     },
     {
-      "heading": "How it's fought",
-      "body": "<p>The central bank, in Nigeria the <b>CBN</b>, usually fights inflation by <b>raising interest rates</b>.</p><p>Loans become more expensive, so people and businesses borrow and spend less, and prices rise more slowly. The cost is a slower economy and sometimes fewer jobs.</p>"
+      "type": "big",
+      "text": "How can money lose its power so fast?"
     },
     {
-      "heading": "A little is normal",
-      "body": "<p>Most central banks don't aim for zero. Many in richer countries aim for about 2% a year.</p><p>Falling prices, called <b>deflation</b>, can be harmful too: people delay buying, hoping things get cheaper, and businesses suffer.</p>"
+      "type": "chapter",
+      "title": "What is inflation, really?"
     },
     {
-      "heading": "Protecting yourself",
-      "body": "<ul><li>Build skills that raise your income</li><li>Compare any savings rate with the inflation rate</li><li>Avoid holding a lot of cash for a long time</li><li>Run from \"double your money\" offers; they are often scams</li></ul>"
+      "type": "text",
+      "body": "<p><b>Inflation</b> is the rate at which prices rise over time, usually measured over a year, says the IMF. When prices rise, the same money buys less.</p><p>So inflation is not about one thing becoming dearer. It is about your money becoming weaker.</p>"
     },
     {
-      "heading": "Remember this",
-      "body": "<ul><li>Inflation means money buys less over time.</li><li>It's measured with a basket of common items.</li><li>Central banks raise interest rates to fight it.</li><li>Savings only grow for real if they beat inflation.</li></ul>"
+      "type": "art",
+      "src": "shrink.svg",
+      "alt": "Three white cards. The first shows four loaves of bread, the second three, the third two. They are labelled Now, Later and Later still.",
+      "caption": "Imagine one N1,000 note. Each year it buys a little less bread."
+    },
+    {
+      "type": "text",
+      "body": "<p>How do officials measure it? They follow a pretend shopping bag, called a <b>basket</b>, of things that families buy: food, rent, transport, clothes.</p><p>Each month they check what the bag costs. If it costs more, that is inflation. The tool is the <b>consumer price index</b>, or CPI.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "stall.jpg",
+      "alt": "A woman sells piles of orange tomatoes and bright peppers at a busy market stall in Lagos, with a man standing behind her.",
+      "caption": "A market stall is a basket in action. Tomatoes, peppers and ginger are the kind of things inflation counters keep an eye on.",
+      "credit": "UjahT",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Tomato_Seller.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "So why do prices keep climbing?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why do prices keep climbing?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Too many buyers",
+          "body": "When people want more than sellers can supply, sellers can ask for more. Economists call it demand-pull.",
+          "src": "step-buyers.svg",
+          "alt": "Four cartoon shoppers wait at a table with only three yams on it."
+        },
+        {
+          "title": "Costs jump",
+          "body": "Dearer fuel, flooded roads or broken supply lines raise what it costs to make and move goods. This is cost-push.",
+          "src": "step-costs.svg",
+          "alt": "A blue lorry on a road with a red arrow pointing up beside it."
+        },
+        {
+          "title": "Too much money",
+          "body": "If a government lets the money supply grow far faster than the economy, each note buys less.",
+          "src": "step-money.svg",
+          "alt": "A smiling machine prints a stack of green banknotes."
+        },
+        {
+          "title": "We expect it",
+          "body": "When people expect higher prices, they put that into wages and prices. The expectation can keep inflation going.",
+          "src": "step-expect.svg",
+          "alt": "A worried cartoon face thinks that prices will rise, while a purple sign says sellers charge more today."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "Nigeria's recent story",
+      "body": "<p>In 2023, Nigeria ended its petrol subsidy and let the naira's value float. News reports say fuel prices jumped and the naira fell sharply against the dollar. Both pushed up the cost of transport and imported goods.</p>"
+    },
+    {
+      "type": "number",
+      "value": "34.8%",
+      "label": "Nigeria's annual inflation in December 2024, reported by the National Bureau of Statistics. The index was later changed, so old and new figures can't be compared directly."
+    },
+    {
+      "type": "chapter",
+      "title": "Who gets hurt, and who doesn't?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The IMF says the biggest cost of inflation is people's pay buying less. If your pay stays still while prices climb, you are getting poorer, even though the number on your payslip has not changed.</p>"
+    },
+    {
+      "type": "art",
+      "src": "gap.svg",
+      "alt": "A chart. A flat blue line labelled pay and a rising red line labelled prices, with the pink space between them labelled the gap.",
+      "caption": "The gap is lost buying power."
+    },
+    {
+      "type": "text",
+      "body": "<p>People on a fixed income, such as pensioners, lose most. Lenders can lose too, if they lend at an interest rate lower than inflation, because they are repaid in weaker money.</p><p>People who owe a fixed amount can gain, because they repay with weaker money.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "yams.jpg",
+      "alt": "Two young men in a market look at the camera, one with a red cap and blue scarf and one in an orange shirt, with yams and shoppers behind them.",
+      "caption": "Traders at Mile 12 market in Lagos. A seller who can raise prices can keep up. A salary earner may not.",
+      "credit": "Oludeleadewalephotography",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Yam_trader.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "myth",
+      "myth": "If my salary goes up, I am doing fine.",
+      "truth": "Only if it rises faster than prices. What matters is what your money can buy."
+    },
+    {
+      "type": "chapter",
+      "title": "How bad can it get?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The worst form is <b>hyperinflation</b>, when prices rise so fast that money almost stops working.</p><p>Germany in 1923 was one case. Zimbabwe in 2008 was another. Its government printed money to pay for a war abroad and higher salaries, and trust in the money collapsed.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "zimbabwe.jpg",
+      "alt": "A pale blue banknote with the words One Hundred Trillion Dollars, a picture of balancing rocks, and a long row of zeros.",
+      "caption": "A Zimbabwe note for 100 trillion dollars, issued in 2009. At the time, it could not even pay for a simple bus fare.",
+      "credit": "Reserve Bank of Zimbabwe",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Zimbabwe_$100_trillion_2009_Obverse.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "Late 1922",
+          "what": "A loaf in Berlin costs about 160 marks."
+        },
+        {
+          "when": "16 Nov 1923",
+          "what": "Germany brings in a new money, the Rentenmark, and cuts twelve zeros from prices."
+        },
+        {
+          "when": "Late 2008",
+          "what": "Zimbabwe's price rises hit extraordinary heights."
+        },
+        {
+          "when": "Apr 2009",
+          "what": "Zimbabwe stops printing its own dollar."
+        }
+      ]
+    },
+    {
+      "type": "big",
+      "text": "Both countries ended it by changing the money itself."
+    },
+    {
+      "type": "chapter",
+      "title": "How do countries fight back?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The main tool belongs to the <b>central bank</b>, the bank that manages a country's money. In Nigeria, it is the Central Bank of Nigeria.</p><p>It can raise interest rates. Borrowing becomes costlier, so people and firms spend less, and prices climb more slowly.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Why would a central bank also avoid printing money to cover a government's bills?",
+      "options": [
+        "Printing is too slow",
+        "More money chasing the same goods pushes prices up",
+        "Banknotes are expensive to make"
+      ],
+      "answer": 1,
+      "reveal": "More money chasing the same goods pushes prices up. That was the road to hyperinflation in Germany and Zimbabwe."
+    },
+    {
+      "type": "fact",
+      "title": "A little inflation on purpose",
+      "body": "<p>Many rich countries aim for about 2 percent a year. The US Federal Reserve says this level best fits its goals, and that low, stable inflation helps families and firms plan.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "What can one family do?"
+    },
+    {
+      "type": "text",
+      "body": "<p>You cannot stop inflation by yourself. But you can notice it. Keep track of what your basket costs, and compare your pay increases with price increases.</p><p>Ask a trusted adviser before you put money anywhere. Nobody can promise to beat inflation.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Inflation is the rate at which prices rise, which means the same money buys less.",
+        "Prices rise from too much demand, higher costs, too much money, and expectations.",
+        "People whose pay or savings don't keep up lose the most.",
+        "Printing too much money can lead to hyperinflation, and central banks use interest rates to keep prices steady."
+      ]
     }
   ],
   "quiz": [
     {
-      "question": "What does inflation mean?",
+      "question": "German workers rushed to spend their pay as soon as they got it. Why was that sensible?",
       "options": [
-        "Prices rise and money buys less",
-        "Everyone's salary goes up",
-        "The naira gets stronger"
+        "Shops gave discounts to fast spenders",
+        "Money lost value by the day, so goods held their worth better",
+        "The government made them"
+      ],
+      "answer": 1,
+      "explanation": "When money melts, people prefer things. That rush to spend can make prices rise even faster."
+    },
+    {
+      "question": "What best describes inflation?",
+      "options": [
+        "Every price in the shop rises by the same amount",
+        "A fall in the value of land",
+        "A general rise in prices, so the same money buys less"
+      ],
+      "answer": 2,
+      "explanation": "Inflation is about the broad direction of prices. Some prices can even fall while the average climbs."
+    },
+    {
+      "question": "A government's basket shows rice, rent, transport and school fees. Why use a basket, not one price?",
+      "options": [
+        "One item cannot show what many families face",
+        "Baskets are easier to carry",
+        "Rice never changes in price"
       ],
       "answer": 0,
-      "explanation": "Inflation shrinks what your money can buy."
+      "explanation": "One price can mislead. A basket shows what ordinary households really face."
     },
     {
-      "question": "To fight inflation, a central bank usually…",
+      "question": "Fuel prices jump in a country that moves food by road. What is most likely to happen to food prices?",
       "options": [
-        "Prints more money",
-        "Raises interest rates",
-        "Closes the banks"
+        "They fall, because lorries are empty",
+        "They rise, because moving food costs more",
+        "Nothing, because farmers set prices"
       ],
       "answer": 1,
-      "explanation": "Dearer loans slow spending, so prices rise more slowly."
+      "explanation": "Costs travel along the supply chain. This is why transport and energy shocks show up in the market."
     },
     {
-      "question": "Your savings earn 5% a year while prices rise 20%. What happens?",
+      "question": "Why can people's expectations help create inflation?",
       "options": [
-        "You get richer",
-        "Your money buys less over time",
-        "Nothing changes"
+        "If sellers and workers expect higher prices, they raise prices and wage demands now",
+        "Expectations print money",
+        "People forget what things cost"
+      ],
+      "answer": 0,
+      "explanation": "Beliefs can become facts. That is why central banks work hard to keep people confident that prices will stay steady."
+    },
+    {
+      "question": "Your pay rises 10 percent while prices rise 20 percent. What has happened to your buying power?",
+      "options": [
+        "It has risen",
+        "It is unchanged",
+        "It has fallen"
+      ],
+      "answer": 2,
+      "explanation": "Compare your pay with prices. A raise smaller than inflation is a pay cut in disguise."
+    },
+    {
+      "question": "Who is most likely to gain when inflation is higher than expected?",
+      "options": [
+        "Someone who borrowed at a fixed rate, and repays in weaker money",
+        "A pensioner with a fixed pension",
+        "A lender who charged a low interest rate"
+      ],
+      "answer": 0,
+      "explanation": "Inflation moves value from lenders to borrowers. That is why lenders try to charge rates that cover it."
+    },
+    {
+      "question": "Zimbabwe printed money to pay for a war abroad and higher salaries. Why did that backfire?",
+      "options": [
+        "Salaries went down",
+        "Printing paper was too expensive",
+        "Too much money chasing too few goods made each note worth less"
+      ],
+      "answer": 2,
+      "explanation": "Money is only worth what it can buy. Printing more does not create more bread."
+    },
+    {
+      "question": "A central bank raises interest rates. How does this slow inflation?",
+      "options": [
+        "It makes banknotes heavier",
+        "It makes borrowing costlier, so there is less spending and less pressure on prices",
+        "It makes food cheaper to grow"
       ],
       "answer": 1,
-      "explanation": "Your real return is negative."
+      "explanation": "It is a brake, not a cure. Higher rates can also slow growth and jobs, which is why the decision is so hard."
+    },
+    {
+      "question": "Why might a country aim for a small, steady inflation, such as about 2 percent, instead of zero?",
+      "options": [
+        "Because low, steady inflation helps people plan, and the target gives room to act",
+        "Because zero is impossible",
+        "Because prices must double each year"
+      ],
+      "answer": 0,
+      "explanation": "What worries people most is surprise. Predictable prices help households and businesses plan."
+    },
+    {
+      "question": "You run a small shop and your costs are rising. What is a sensible response?",
+      "options": [
+        "Ignore the costs until the shelves are empty",
+        "Double all prices overnight",
+        "Check your costs often and adjust prices, in small, steady steps"
+      ],
+      "answer": 2,
+      "explanation": "Staying aware of costs keeps a business alive. Sudden jumps also scare away customers."
     }
   ]
 }

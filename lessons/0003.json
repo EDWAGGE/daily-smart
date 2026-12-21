@@ -3,77 +3,345 @@
   "number": 3,
   "subject": "Physics",
   "color": "#1d4ed8",
-  "title": "Gravity and the Moon",
-  "minutes": 7,
+  "accent": "#fde047",
+  "title": "The Hammer, the Feather and the Falling Moon",
+  "intro": "On the Moon, an astronaut dropped a hammer and a feather. Then you find out why the Moon itself never lands.",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "NASA: The Moon facts",
+    "url": "https://science.nasa.gov/moon/facts/"
   },
   "series": null,
-  "cards": [
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "An astronaut in a white spacesuit leaps off the grey Moon dust and salutes, beside a US flag, a lunar lander and a rover.",
+    "credit": "Charlie Duke / NASA",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:John_W._Young_on_the_Moon.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
     {
-      "heading": "The big idea",
-      "body": "<p><b>Gravity</b> is the pull that every object with mass has on every other object.</p><ul><li>More mass means a stronger pull.</li><li>More distance means a weaker pull.</li></ul><p>Earth is huge, so its pull on you is strong enough to keep your feet on the ground.</p>"
+      "type": "chapter",
+      "title": "Do heavy things fall faster?"
     },
     {
-      "heading": "Newton's big thought",
-      "body": "<p><b>Isaac Newton</b> realised that the force pulling an apple to the ground is the same force keeping the Moon going around Earth.</p><p>That was a giant idea: the same rules work on Earth and in the sky.</p>"
+      "type": "text",
+      "body": "<p>In August 1971, an astronaut named David Scott stood on the Moon, in front of a TV camera. In one hand he held a hammer. In the other he held a falcon's feather.</p><p>He let go of both at the same moment.</p>"
     },
     {
-      "heading": "Why the Moon doesn't fall",
-      "body": "<p>Here's the surprise: the Moon <b>is</b> falling, all the time!</p><p>But it's also moving sideways at about <b>1 kilometre every second</b>. As it falls towards Earth, it travels so far sideways that it keeps missing. That endless falling and missing is called an <b>orbit</b>.</p>"
+      "type": "guess",
+      "question": "Which one hits the Moon's dusty ground first?",
+      "options": [
+        "The hammer",
+        "The feather",
+        "They land together"
+      ],
+      "answer": 2,
+      "reveal": "They landed at the same time. People watching on Earth saw it happen live."
     },
     {
-      "heading": "The cannonball test",
-      "body": "<p>Imagine a cannon on a very tall mountain. Fire it gently and the ball lands nearby. Fire harder and it lands further away.</p><p>Fire it fast enough, and the ground curves away as fast as the ball falls. It never lands. That's exactly how satellites and the International Space Station stay up.</p>"
+      "type": "photo",
+      "src": "feather.jpg",
+      "alt": "Grey Moon dust with footprints and gold foil above. A small feather lies on the ground at lower right.",
+      "caption": "The feather, lying on the dust after the drop. It tested an idea tied to Galileo, who lived around the year 1600.",
+      "credit": "NASA / Project Apollo Archive",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:AS15-88-11890_(21471851430).jpg",
+      "licence": "Public domain"
     },
     {
-      "heading": "Tides",
-      "body": "<p>The Moon's gravity tugs on Earth's oceans and makes the water bulge. As Earth spins through those bulges, most coasts get <b>two high tides and two low tides</b> a day.</p><p>The Sun pulls too. When the Sun and Moon line up, tides are extra big.</p>"
+      "type": "text",
+      "body": "<p>On Earth, a feather drifts down slowly and a hammer drops like a stone. The reason is air, which pushes back on the feather far more than on the hammer.</p><p>The Moon has almost no air. Without air in the way, gravity pulls every object down at the same rate.</p>"
     },
     {
-      "heading": "When gravity wins",
-      "body": "<p>Gravity also holds our air. Smaller worlds like Mars have weaker gravity, which is partly why Mars lost most of its air over billions of years.</p><p>In stars, gravity pulls in while heat pushes out. When a big star runs out of fuel, the heat stops pushing, gravity wins and the core <b>collapses</b>, into a neutron star or even a black hole.</p>"
+      "type": "art",
+      "src": "hammer-feather.svg",
+      "alt": "A cartoon hammer and a feather fall side by side towards grey Moon ground, with dotted lines showing they will land together.",
+      "caption": "Take away the air, and the hammer and the feather become equals."
     },
     {
-      "heading": "The Moon is drifting away",
-      "body": "<p>Astronauts on the Apollo missions left mirrors on the Moon. Scientists bounce lasers off them to measure its distance.</p><p>The result: the Moon moves about <b>3.8 centimetres further away</b> each year, roughly as fast as your fingernails grow. Meanwhile, Earth's day is very slowly getting longer.</p>"
+      "type": "big",
+      "text": "So what is this pull that treats them both the same?"
     },
     {
-      "heading": "Remember this",
-      "body": "<ul><li>Gravity pulls masses together, weaker with distance.</li><li>The Moon is always falling, but moves sideways fast enough to keep missing.</li><li>The Moon's pull makes the tides.</li><li>When a big star dies, gravity makes it collapse.</li></ul>"
+      "type": "chapter",
+      "title": "What is gravity, really?"
+    },
+    {
+      "type": "text",
+      "body": "<p><b>Gravity</b> is a pull between any two things that have mass. <b>Mass</b> is how much stuff something is made of.</p><p>In 1687, the English scientist Isaac Newton explained that the same pull makes an apple fall and keeps the Moon near Earth.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Is the apple story true?",
+      "body": "<p>Newton told friends that seeing an apple fall set him thinking. The tale of it hitting him on the head is probably a legend, and historians cannot be sure.</p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>Everything pulls on everything. You pull on this phone, and it pulls on you. But the pull from small things is too tiny to notice.</p><p>Earth has so much mass that its pull is huge. That is why you feel it every day.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "A heavy object falls faster than a light one.",
+      "truth": "With no air in the way, they fall at the same speed. Air is what slows a feather."
+    },
+    {
+      "type": "big",
+      "text": "If Earth pulls so hard, why doesn't the Moon crash into us?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why doesn't the Moon fall down?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Here is the surprise. The Moon is falling towards Earth right now. It just keeps missing.</p><p>Imagine you throw a ball. It curves down and lands. Throw it harder and it lands farther away. Now throw it so hard that the ground curves away as fast as the ball drops.</p>"
+    },
+    {
+      "type": "art",
+      "src": "moon-orbit.svg",
+      "alt": "A smiling cartoon Earth in the middle, with a small smiling Moon on a dotted circle. A red arrow points from the Moon to Earth, and a yellow arrow points sideways.",
+      "caption": "Two things at once: gravity pulls the Moon in, and its sideways speed carries it past."
+    },
+    {
+      "type": "text",
+      "body": "<p>That is an <b>orbit</b>. The Moon moves sideways fast enough that, as it falls, Earth's surface curves away under it. It goes around, again and again.</p><p>It is about 384,400 kilometres away and circles us in about 27 days.</p>"
+    },
+    {
+      "type": "number",
+      "value": "1 inch",
+      "label": "how much farther from Earth the Moon gets every year, NASA says"
+    },
+    {
+      "type": "big",
+      "text": "And what would you feel if you stood on it?"
+    },
+    {
+      "type": "chapter",
+      "title": "Could you jump like a superhero?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The Moon has much less mass than Earth, so its pull is weaker. Gravity on its surface is about one-sixth of Earth's.</p><p>Your <b>weight</b> is how hard gravity pulls on you. It would drop to a sixth. Your mass would not change at all.</p>"
+    },
+    {
+      "type": "art",
+      "src": "weight.svg",
+      "alt": "Two cartoon people. One frowns on a blue scale labelled Earth 6. The other smiles, floating slightly above a grey scale labelled Moon 1.",
+      "caption": "You would weigh one-sixth as much on the Moon, but you would still be you."
+    },
+    {
+      "type": "text",
+      "body": "<p>So, super jumps? Look back at the picture at the top. The astronaut, John Young, is jumping on the Moon.</p><p>NASA's description of the photo says he rose only about 42 centimetres. His bulky suit and heavy backpack held him back.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A bag of rice has a mass of 5 kilograms on Earth. What is its mass on the Moon?",
+      "options": [
+        "About 1 kilogram",
+        "Still 5 kilograms",
+        "Zero, because the Moon is empty"
+      ],
+      "answer": 1,
+      "reveal": "Mass is how much stuff there is, and that stays the same. Only the weight changes, so the bag would feel lighter in your hands."
+    },
+    {
+      "type": "chapter",
+      "title": "How can the Moon move the sea?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The Moon's pull is not only for show. It tugs on Earth's oceans, and that is the main cause of <b>tides</b>, the daily rise and fall of the sea.</p><p>The water on the side facing the Moon is pulled towards it. That makes a bulge.</p>"
+    },
+    {
+      "type": "art",
+      "src": "tides.svg",
+      "alt": "A cartoon Earth with a blue ring of ocean that is thicker on the left and right. The Moon sits on the right with dotted pull lines.",
+      "caption": "A bulge on the Moon's side, and another on the far side."
+    },
+    {
+      "type": "text",
+      "body": "<p>NOAA, the US ocean agency, explains that there is a second bulge on the far side. As Earth spins, your coast passes through both bulges, so you get high tide, then low tide, again and again.</p><p>The Sun also pulls, with about half the Moon's tide-making power.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "tide-in.jpg",
+      "alt": "Fishing boats float on calm water in a small harbour beside wooden jetties, under a grey sky.",
+      "caption": "A harbour at the Bay of Fundy in Canada, which is famous for big tides. This is high tide.",
+      "credit": "Dylan Kereluk",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_In.jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "photo",
+      "src": "tide-out.jpg",
+      "alt": "The same harbour with no water. Fishing boats lean on muddy ground between the wooden jetties.",
+      "caption": "Same harbour, a few hours later. The sea has gone out and the boats rest on the mud.",
+      "credit": "Dylan Kereluk",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Bay_of_Fundy_-_Tide_Out.jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "big",
+      "text": "So where, in all of space, is there no gravity at all?"
+    },
+    {
+      "type": "chapter",
+      "title": "Is there really no gravity in space?"
+    },
+    {
+      "type": "photo",
+      "src": "space.jpg",
+      "alt": "A smiling astronaut with hair floating up around her face holds two flutes that hover in front of her, with Earth's curved edge seen through windows behind.",
+      "caption": "Astronaut Cady Coleman on the space station. Her hair and her flutes drift as if nothing is pulling them.",
+      "credit": "NASA",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Catherine_Coleman_with_flutes_floating_in_space.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "compare",
+      "title": "Gravity's strength, compared with Earth's surface (percent)",
+      "items": [
+        {
+          "label": "Earth's surface",
+          "value": 100,
+          "display": "100%"
+        },
+        {
+          "label": "Space station height",
+          "value": 89,
+          "display": "about 89%"
+        },
+        {
+          "label": "Moon's surface",
+          "value": 17,
+          "display": "about 17%"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>At the height of the space station, about 400 kilometres up, gravity is nearly as strong as on the ground. Astronauts float because they and the station are always falling together.</p><p>They are going sideways so fast, about 28,000 kilometres an hour, that they keep missing the ground. Just like the Moon.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Without air, a hammer and a feather fall together, because gravity pulls on all things the same way.",
+        "Gravity is a pull between any two things with mass, and it is stronger for bigger things.",
+        "The Moon never lands because it moves sideways fast enough to keep missing Earth.",
+        "The Moon's pull makes tides, and astronauts float because they are falling, not because gravity is gone."
+      ]
     }
   ],
   "quiz": [
     {
-      "question": "Why doesn't the Moon crash into Earth?",
+      "question": "The hammer and the feather landed together on the Moon. What does that show?",
       "options": [
-        "There's no gravity in space",
-        "It moves sideways fast enough to keep missing",
-        "Magnets push it away"
+        "Gravity pulls on everything at the same rate, if air doesn't interfere",
+        "The Moon has no gravity",
+        "The feather was heavier than it looked"
       ],
-      "answer": 1,
-      "explanation": "It is always falling, but its sideways speed carries it around Earth."
+      "answer": 0,
+      "explanation": "On Earth, air hides the truth. The Moon's near-vacuum let everyone see it clearly."
     },
     {
-      "question": "What mainly causes ocean tides?",
+      "question": "Why do a feather and a hammer fall differently here on Earth?",
       "options": [
-        "Wind",
-        "The Moon's gravity",
-        "Rivers flowing into the sea"
+        "Earth's gravity is weaker for light things",
+        "Air resists the feather much more than the hammer",
+        "The hammer is closer to the ground"
       ],
       "answer": 1,
-      "explanation": "The Moon's pull makes the oceans bulge."
+      "explanation": "A parachute works the same way. It catches air to slow something down."
     },
     {
-      "question": "What happens when a big star runs out of fuel?",
+      "question": "You pull on Earth, and Earth pulls on you. Why does only Earth's pull seem to matter?",
       "options": [
-        "It floats away",
-        "Gravity makes its core collapse",
-        "It turns into a planet"
+        "You have no mass",
+        "Gravity does not work on people",
+        "Earth has far more mass, so its pull is far bigger"
+      ],
+      "answer": 2,
+      "explanation": "Every pull is real, but the size depends on mass. Things the size of Earth, the Moon and the Sun can run whole systems."
+    },
+    {
+      "question": "Why does the Moon not fall onto Earth if gravity is pulling it?",
+      "options": [
+        "It is too far for gravity to reach",
+        "It is moving sideways fast enough to keep missing",
+        "It is lighter than air"
       ],
       "answer": 1,
-      "explanation": "Without heat pushing out, gravity crushes the core."
+      "explanation": "Orbit is a balance between falling and moving sideways. Satellites around Earth work the same way."
+    },
+    {
+      "question": "If the Moon suddenly stopped moving sideways, what would you expect to happen?",
+      "options": [
+        "It would fall towards Earth",
+        "It would stay exactly where it is",
+        "It would fly away at once"
+      ],
+      "answer": 0,
+      "explanation": "Gravity would still be pulling, and nothing would carry the Moon past. It is the sideways speed that keeps it up there."
+    },
+    {
+      "question": "A rock has a mass of 6 kilograms on Earth. On the Moon, which statement is true?",
+      "options": [
+        "Its mass is 1 kilogram, and it weighs one-sixth as much",
+        "Its mass is 6 kilograms, and it weighs about one-sixth as much",
+        "Both its mass and its weight are unchanged"
+      ],
+      "answer": 1,
+      "explanation": "Mass is stuff. Weight is a pull. Space agencies track mass, because it never changes from place to place."
+    },
+    {
+      "question": "John Young jumped only about 42 centimetres on the Moon. What is the best explanation?",
+      "options": [
+        "The Moon's gravity is stronger than Earth's",
+        "He could not jump, because there is no air",
+        "His bulky suit and heavy backpack held him back"
+      ],
+      "answer": 2,
+      "explanation": "Lower gravity helps, but bulky gear works against it. Engineers must design for both."
+    },
+    {
+      "question": "Why are there two high tides a day on many coasts, not only one?",
+      "options": [
+        "There is one bulge facing the Moon and another on the far side of Earth",
+        "The Moon goes round Earth twice a day",
+        "The Sun pushes the sea back"
+      ],
+      "answer": 0,
+      "explanation": "As Earth spins through both bulges, each coast meets two high tides and two low tides. The Moon's real orbit takes much longer."
+    },
+    {
+      "question": "The Sun is far bigger than the Moon, but the Moon has the bigger effect on tides. Why?",
+      "options": [
+        "The Moon is heavier than the Sun",
+        "The Sun has no gravity",
+        "The Moon is a lot closer, and distance matters a great deal"
+      ],
+      "answer": 2,
+      "explanation": "Gravity's tide-making effect falls off quickly with distance. Being near beats being big."
+    },
+    {
+      "question": "Why do astronauts float on the space station even though gravity there is nearly as strong as on Earth?",
+      "options": [
+        "The station is outside Earth's gravity",
+        "They and the station are in free fall together, falling around Earth",
+        "Space has special floating air"
+      ],
+      "answer": 1,
+      "explanation": "A lift whose cable snapped would feel the same, but it would hit the ground. The station keeps missing it."
+    },
+    {
+      "question": "You are a fisher on a coast with big tides, and you must leave the harbour. When is it smartest to plan?",
+      "options": [
+        "Check the tide times, because low tide may leave your boat on the mud",
+        "Ignore the tide table, since boats float anyway",
+        "Leave at a random time and hope"
+      ],
+      "answer": 0,
+      "explanation": "Tides follow the Moon, so they can be predicted well ahead. Fishers have used tide tables for centuries."
     }
   ]
 }

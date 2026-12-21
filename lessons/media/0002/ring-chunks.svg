@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#1e1b4b"/>
+<g fill="#fde68a"><circle cx="60" cy="60" r="5"/><circle cx="700" cy="90" r="6"/><circle cx="760" cy="300" r="4"/></g>
+<circle cx="140" cy="300" r="16" fill="#e0f2fe"/>
+<circle cx="135" cy="297" r="3" fill="#1e1b4b"/><circle cx="147" cy="297" r="3" fill="#1e1b4b"/>
+<circle cx="345" cy="290" r="58" fill="#bae6fd"/>
+<circle cx="325" cy="278" r="8" fill="#1e1b4b"/><circle cx="365" cy="278" r="8" fill="#1e1b4b"/>
+<path d="M322 306 Q345 326 368 306" fill="none" stroke="#1e1b4b" stroke-width="6" stroke-linecap="round"/>
+<path d="M545 380 L560 250 L630 190 L720 230 L745 330 L700 390 Z" fill="#7dd3fc"/>
+<path d="M630 190 L645 300 L745 330" fill="none" stroke="#e0f2fe" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="610" cy="280" r="10" fill="#1e1b4b"/><circle cx="680" cy="290" r="10" fill="#1e1b4b"/>
+<path d="M610 325 Q645 355 685 325" fill="none" stroke="#1e1b4b" stroke-width="8" stroke-linecap="round"/>
+<rect x="40" y="440" width="720" height="8" rx="4" fill="#4338ca"/>
+<text x="140" y="500" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fde68a">Dust grain</text>
+<text x="345" y="500" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fde68a">Snowball</text>
+<text x="640" y="500" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fde68a">House-size</text>
+<text x="400" y="150" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#ffffff">What the rings are made of</text>
+</svg>

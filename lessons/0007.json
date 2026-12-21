@@ -3,77 +3,369 @@
   "number": 7,
   "subject": "Environment",
   "color": "#047857",
-  "title": "The water cycle and safe water",
-  "minutes": 7,
+  "title": "The Sea in Your Cup",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "USGS Water Science School: Where is Earth's water?",
+    "url": "https://www.usgs.gov/water-science-school/science/where-earths-water"
   },
   "series": null,
-  "cards": [
-    {
-      "heading": "The big idea",
-      "body": "<p>Earth's water is always on the move: from the sea to the sky, to the land and back to the sea.</p><p>It's the same water that has been going round for billions of years. Some of the water you drank today may once have fallen as rain on dinosaurs.</p>"
-    },
-    {
-      "heading": "The steps",
-      "body": "<ul><li><b>Evaporation:</b> the sun heats water and it rises as vapour</li><li><b>Transpiration:</b> plants release water from their leaves</li><li><b>Condensation:</b> vapour cools into clouds</li><li><b>Precipitation:</b> rain, hail or snow</li><li><b>Runoff and infiltration:</b> water flows to rivers or soaks into the ground</li></ul>"
-    },
-    {
-      "heading": "How little we can use",
-      "body": "<p>About <b>97%</b> of Earth's water is salty ocean. Most of the fresh water that's left is frozen in ice or hidden deep underground.</p><p>Less than 1% of all the water on Earth is fresh water that's easy for us to reach. That's why protecting it matters so much.</p>"
-    },
-    {
-      "heading": "Wells and groundwater",
-      "body": "<p>Rain that soaks into the ground becomes <b>groundwater</b>, which feeds wells and boreholes. Soil filters out some germs on the way.</p><p>But a shallow well too close to a pit latrine or soakaway can get contaminated, especially in sandy soil, where the water table is high, as in much of Lagos, and during the rainy season.</p>"
-    },
-    {
-      "heading": "Floods",
-      "body": "<p>Heavy rain can overwhelm drains. Flood water then mixes sewage and rubbish into streets, streams and wells.</p><p>That's why cholera and other gut infections often rise after floods. Drains blocked with plastic waste make the flooding worse.</p>"
-    },
-    {
-      "heading": "Making water safe at home",
-      "body": "<ul><li><b>Boil it:</b> a full rolling boil for one minute kills germs</li><li><b>Chlorinate it:</b> use water treatment tablets or the right drops of bleach</li><li><b>Filter it:</b> a good filter removes many germs</li><li><b>Store it well:</b> covered containers and clean cups</li></ul>"
-    },
-    {
-      "heading": "The climate link",
-      "body": "<p>Warmer air can hold more water vapour. So as the climate warms, heavy downpours can become stronger in many places, bringing more floods.</p><p>Other places get longer dry spells and droughts. Both extremes make safe water harder to get.</p>"
-    },
-    {
-      "heading": "Remember this",
-      "body": "<ul><li>Water cycles: evaporation, condensation, precipitation, runoff.</li><li>Less than 1% of Earth's water is easy-to-reach fresh water.</li><li>Keep latrines well away from wells.</li><li>Boil, chlorinate or filter water you're unsure of.</li></ul>"
-    }
-  ],
   "quiz": [
     {
-      "question": "Rain falling from clouds is called…",
+      "question": "Why would the water cycle stop if the Sun disappeared?",
       "options": [
-        "Evaporation",
-        "Precipitation",
-        "Condensation"
-      ],
-      "answer": 1,
-      "explanation": "Precipitation is any water falling from the sky."
-    },
-    {
-      "question": "Most of Earth's water is…",
-      "options": [
-        "Fresh river water",
-        "Salty ocean water",
-        "Frozen ice"
-      ],
-      "answer": 1,
-      "explanation": "About 97% is in the oceans."
-    },
-    {
-      "question": "Which simple step kills germs in water at home?",
-      "options": [
-        "Boiling it",
-        "Adding sugar",
-        "Leaving it in the fridge"
+        "Evaporation needs the Sun's heat, so no vapour would rise",
+        "Gravity would stop working",
+        "Rain only falls in sunshine"
       ],
       "answer": 0,
-      "explanation": "A rolling boil for one minute kills germs."
+      "explanation": "Without evaporation, no vapour reaches the sky to become cloud. The cycle needs its energy source."
+    },
+    {
+      "question": "Plants release water from their leaves. What does this tell you about forests and rain?",
+      "options": [
+        "Forests never affect weather",
+        "Forests add water vapour to the air",
+        "Forests only absorb water"
+      ],
+      "answer": 1,
+      "explanation": "That is part of why large forests are linked with local rainfall. Cutting them down can change the cycle."
+    },
+    {
+      "question": "Rain is precipitation. Which is NOT precipitation?",
+      "options": [
+        "Hail",
+        "Snow",
+        "Mist rising off a hot pot"
+      ],
+      "answer": 2,
+      "explanation": "Precipitation is water falling from the sky. Steam from a pot is vapour going up."
+    },
+    {
+      "question": "Most of Earth's fresh water is frozen. What follows from this?",
+      "options": [
+        "Rivers and lakes hold only a small share, so careless use or pollution matters",
+        "We have plenty of easy fresh water",
+        "Ice melts too slowly to matter"
+      ],
+      "answer": 0,
+      "explanation": "The water we can reach easily is a tiny slice, so protecting it is worth the effort."
+    },
+    {
+      "question": "Why does soil not make all groundwater safe to drink?",
+      "options": [
+        "Soil adds salt",
+        "Groundwater is always clean",
+        "Soil filters some germs, but not all, and not always"
+      ],
+      "answer": 2,
+      "explanation": "Filtering depends on the soil type, depth and distance. Sandy soil lets germs travel further."
+    },
+    {
+      "question": "A family plans to dig a shallow well in a sandy yard. Where should it go?",
+      "options": [
+        "Next to the latrine for convenience",
+        "As far from the latrine as possible",
+        "Under the soakaway"
+      ],
+      "answer": 1,
+      "explanation": "Distance gives soil more chance to filter germs. Covering the well helps too."
+    },
+    {
+      "question": "Why do cholera cases often rise after floods?",
+      "options": [
+        "The rain makes germs hungrier",
+        "Flood water mixes sewage into streets and wells",
+        "People drink less water"
+      ],
+      "answer": 1,
+      "explanation": "Cholera spreads through water or food contaminated with germs from faeces, and floods spread that contamination widely."
+    },
+    {
+      "question": "Blocked drains make floods worse. What is the most useful thing a community could do?",
+      "options": [
+        "Keep plastic waste out of drains and clear them before the rains",
+        "Wait for the water to dry",
+        "Build more latrines near wells"
+      ],
+      "answer": 0,
+      "explanation": "Prevention costs less than cleaning up after a flood, and it protects water as well."
+    },
+    {
+      "question": "After a flood, you have only a pot and some firewood. How do you make water safer?",
+      "options": [
+        "Let it stand for a day",
+        "Add salt",
+        "Strain it, then boil it for one minute"
+      ],
+      "answer": 2,
+      "explanation": "Heat kills the germs. Straining cloudy water first, through a clean cloth, helps."
+    },
+    {
+      "question": "A neighbour says clear water is always safe. What is the best reply?",
+      "options": [
+        "You are right, clear water is fine",
+        "Germs are invisible, so clear water can still be unsafe",
+        "Only brown water carries disease"
+      ],
+      "answer": 1,
+      "explanation": "You cannot judge safety by looking. Treating water you are unsure about is the safe habit."
+    },
+    {
+      "question": "Why can climate warming mean both more floods and more droughts?",
+      "options": [
+        "Warm air holds more vapour for heavy downpours, while other places dry out for longer",
+        "Warm air makes rain stop everywhere",
+        "Droughts cause floods"
+      ],
+      "answer": 0,
+      "explanation": "Rain becomes less evenly spread across time and place, which makes planning for water harder."
+    }
+  ],
+  "accent": "#fde047",
+  "intro": "Your drinking water has been ocean, cloud and rain for billions of years. Whether it is safe to drink depends on where it went last.",
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "Earth seen from space, deep blue ocean with white clouds and green land.",
+    "credit": "NASA",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Big_Blue_Marble_-_GPN-2002-000112.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Where has your drinking water been?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Fill a cup from the tap, or a sachet. The water inside has a long past.</p><p>It has been ocean, cloud, rain and river, over and over, for billions of years. Nothing new is ever made. Earth just keeps reusing the same water.</p>"
+    },
+    {
+      "type": "big",
+      "text": "So how does the sea end up in your cup?"
+    },
+    {
+      "type": "chapter",
+      "title": "How does water go round and round?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It starts with the Sun. Its heat makes liquid water turn into invisible vapour, which rises. This is <b>evaporation</b>.</p><p>Plants join in. They pull water up through their roots and release it from their leaves. USGS says this combined movement into the air, called <b>evapotranspiration</b>, is the main way water reaches the sky.</p>"
+    },
+    {
+      "type": "art",
+      "src": "cycle.svg",
+      "alt": "A cartoon landscape with the Sun, a rain cloud over green hills, white arrows rising from a blue sea, and a light blue stream running back down to the sea.",
+      "caption": "Sun lifts the water up. Gravity brings it back down."
+    },
+    {
+      "type": "text",
+      "body": "<p>High up, the air is cold. Vapour cools and turns back into tiny drops, which gather as clouds. This is <b>condensation</b>.</p><p>When the drops grow heavy, they fall as rain, hail or snow. This is <b>precipitation</b>. Gravity does the rest, pulling water downhill to streams, rivers and, finally, the sea.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "hero.jpg",
+      "alt": "Earth seen from space. Deep blue ocean covers most of the globe, with white swirling clouds and green and yellow land.",
+      "caption": "Earth from a weather satellite. The blue part is the ocean, and the white swirls are water on its way through the sky.",
+      "credit": "NASA",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Big_Blue_Marble_-_GPN-2002-000112.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "guess",
+      "question": "What does the Sun do first in the water cycle?",
+      "options": [
+        "Turns liquid water into vapour",
+        "Makes the rain heavy",
+        "Cleans the water"
+      ],
+      "answer": 0,
+      "reveal": "The Sun's heat drives evaporation. Without it, the whole cycle would stall."
+    },
+    {
+      "type": "big",
+      "text": "But how much of all that water can you actually drink?"
+    },
+    {
+      "type": "chapter",
+      "title": "How much water can we really use?"
+    },
+    {
+      "type": "number",
+      "value": "96.5%",
+      "label": "of Earth's water is salty ocean, which you cannot drink (USGS)"
+    },
+    {
+      "type": "text",
+      "body": "<p>Only about 2.5% of Earth's water is fresh. And most of that is out of reach.</p><p>About 69% of the fresh water is locked in ice and glaciers. About 30% is underground. Rivers and lakes, the water we see, are just over 1% of the fresh water.</p>"
+    },
+    {
+      "type": "compare",
+      "title": "Where Earth's fresh water is (share of all fresh water, about)",
+      "items": [
+        {
+          "label": "Ice and glaciers",
+          "value": 69,
+          "display": "69%"
+        },
+        {
+          "label": "Underground",
+          "value": 30,
+          "display": "30%"
+        },
+        {
+          "label": "Lakes, rivers and other surface water",
+          "value": 1,
+          "display": "about 1%"
+        }
+      ]
+    },
+    {
+      "type": "guess",
+      "question": "Where is most of Earth's fresh water?",
+      "options": [
+        "In rivers and lakes",
+        "Frozen in ice and glaciers",
+        "In clouds"
+      ],
+      "answer": 1,
+      "reveal": "About 69% of it is frozen. The rivers and lakes we use are a tiny slice."
+    },
+    {
+      "type": "big",
+      "text": "So the water under our feet matters a lot. What happens to it?"
+    },
+    {
+      "type": "chapter",
+      "title": "Is the water under your feet safe?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Rain that soaks into the ground becomes <b>groundwater</b>. Wells and boreholes pump it up. On its way down, soil filters out some germs.</p><p>That filtering has limits. Water can still pick up germs on the way.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "bore.jpg",
+      "alt": "Looking up at a tall metal tower holding a black water tank against a cloudy sky. A painted sign on the tower says it is a borehole funded for a health centre.",
+      "caption": "A borehole tower in Ogun State. A pump lifts groundwater into the tank, and gravity sends it down the pipes.",
+      "credit": "Similitude01",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Borehole_Water.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "art",
+      "src": "well.svg",
+      "alt": "A cutaway of the ground. A brown latrine on the left, a grey well on the right, and a dotted green line of germs travelling underground from the latrine towards the well, reaching the blue groundwater.",
+      "caption": "A shallow well near a latrine can pull in germs through the soil."
+    },
+    {
+      "type": "text",
+      "body": "<p>A shallow well close to a pit latrine or soakaway is at risk, especially in sandy soil. Where the water table is high, as in much of Lagos, and during the rainy season, germs reach the well more easily.</p><p>The answer is simple: keep wells and latrines far apart, and cover and protect the well.</p>"
+    },
+    {
+      "type": "big",
+      "text": "And what happens when the rain is too much?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why do floods make people sick?"
+    },
+    {
+      "type": "photo",
+      "src": "flood.jpg",
+      "alt": "A wide road in Lagos covered in brown rain water, with cars driving through and a fallen white gate in the water.",
+      "caption": "A flooded road in Lagos. Poor drains leave nowhere for the rain to go.",
+      "credit": "Bibiire1",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Flooded_road_in_Lagos.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Heavy rain can overwhelm drains, especially ones blocked by plastic waste. The water has nowhere to go, so it spreads over the street.</p><p>Flood water mixes with sewage and rubbish. It can then flow into streams and wells.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "tide.jpg",
+      "alt": "A crowded Lagos street covered in standing water. A yellow keke tricycle drives through it while people walk along the edge, and a green shipping container stands behind.",
+      "caption": "People still have to work, walk and shop through flooded streets.",
+      "credit": "ISeeAfrica",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Lagos_Street_at_high_tide.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "fact",
+      "title": "What contaminated water causes",
+      "body": "<p>WHO lists cholera, diarrhoea, dysentery, hepatitis A, typhoid and polio among the diseases spread by contaminated water.</p><p>It estimates that contaminated drinking water causes about 505,000 diarrhoea deaths each year.</p>"
+    },
+    {
+      "type": "number",
+      "value": "2.1 billion",
+      "label": "people had no safely managed drinking water in 2024 (WHO)"
+    },
+    {
+      "type": "text",
+      "body": "<p>Now picture the family in that flooded street. The tap is dry, the well is muddy, and the children are thirsty. What can they safely do with the water they have?</p>"
+    },
+    {
+      "type": "big",
+      "text": "If the water might be dirty, what can you do at home?"
+    },
+    {
+      "type": "chapter",
+      "title": "How do you make water safe?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Boil it",
+          "body": "Pour cloudy water through a clean cloth first. Then boil it until big bubbles roll, and keep it going for one minute (CDC).",
+          "src": "boil.svg",
+          "alt": "A grey pot of blue water with white bubbles and grey steam above it, over an orange flame."
+        },
+        {
+          "title": "Or treat it",
+          "body": "Water treatment tablets or the right bleach drops can disinfect water. Follow the instructions on the pack. A good filter also removes many germs."
+        },
+        {
+          "title": "Keep it clean",
+          "body": "Pour boiled water into a clean container with a lid. Use a clean cup, not wet hands.",
+          "src": "cover.svg",
+          "alt": "A blue container with a lid and a smiling face."
+        }
+      ]
+    },
+    {
+      "type": "myth",
+      "myth": "If water looks clear, it is safe to drink.",
+      "truth": "Germs are too small to see. Clear water can still carry cholera, typhoid and others. Treat it if you are unsure."
+    },
+    {
+      "type": "big",
+      "text": "And is the cycle itself changing?"
+    },
+    {
+      "type": "chapter",
+      "title": "What does a warming climate do to the cycle?"
+    },
+    {
+      "type": "art",
+      "src": "warm.svg",
+      "alt": "Two boxes. A cool blue box holding two white water drops, and a warm red box holding six white water drops.",
+      "caption": "Warmer air can hold more water vapour."
+    },
+    {
+      "type": "text",
+      "body": "<p>Warmer air holds more water vapour. So when the vapour finally falls, downpours can be heavier in many places.</p><p>Other places get longer dry spells. Floods in one place and drought in another both make safe water harder to find.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Water goes round and round: evaporation, condensation, precipitation, then runoff or soaking into the ground.",
+        "Most of Earth's water is salty, and most fresh water is frozen or underground, so we must protect what we can reach.",
+        "Wells close to latrines and flood water can carry germs that cause cholera, typhoid and diarrhoea.",
+        "At home, boil water for one minute or treat it, then keep it in a clean, covered container."
+      ]
     }
   ]
 }

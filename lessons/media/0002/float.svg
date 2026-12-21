@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#c7d2fe"/>
+<text x="400" y="80" font-family="Arial, sans-serif" font-size="46" font-weight="bold" text-anchor="middle" fill="#312e81">Bathtub test</text>
+<rect x="130" y="300" width="540" height="190" rx="50" fill="#f8fafc"/>
+<rect x="130" y="300" width="540" height="22" rx="11" fill="#e2e8f0"/>
+<rect x="165" y="345" width="470" height="115" rx="30" fill="#38bdf8"/>
+<rect x="190" y="490" width="40" height="30" rx="8" fill="#94a3b8"/>
+<rect x="570" y="490" width="40" height="30" rx="8" fill="#94a3b8"/>
+<circle cx="330" cy="285" r="85" fill="#f59e0b"/>
+<ellipse cx="330" cy="300" rx="170" ry="34" fill="none" stroke="#fde68a" stroke-width="14"/>
+<path d="M245 285 A85 85 0 0 1 415 285" fill="#f59e0b"/>
+<circle cx="305" cy="270" r="9" fill="#312e81"/><circle cx="355" cy="270" r="9" fill="#312e81"/>
+<path d="M300 300 Q330 325 360 300" fill="none" stroke="#312e81" stroke-width="7" stroke-linecap="round"/>
+<circle cx="520" cy="425" r="38" fill="#16a34a"/>
+<path d="M500 410 q15 -18 30 -2 q-6 16 -20 20z" fill="#2563eb"/>
+<circle cx="508" cy="420" r="6" fill="#0f172a"/><circle cx="534" cy="420" r="6" fill="#0f172a"/>
+<path d="M505 442 Q520 430 536 442" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="585" cy="440" r="9" fill="#e0f2fe"/><circle cx="600" cy="412" r="6" fill="#e0f2fe"/>
+<text x="470" y="385" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#0c4a6e">Earth sinks</text>
+<text x="330" y="170" font-family="Arial, sans-serif" font-size="38" font-weight="bold" text-anchor="middle" fill="#312e81">Saturn floats</text>
+</svg>

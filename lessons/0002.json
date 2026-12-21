@@ -3,77 +3,406 @@
   "number": 2,
   "subject": "Space",
   "color": "#3730a3",
-  "title": "Saturn",
-  "minutes": 6,
+  "accent": "#fcd34d",
+  "title": "The Planet That Would Float in a Bath",
+  "intro": "A robot spent 13 years at Saturn, then flew into it on purpose. What was it protecting, and what did it find?",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "NASA Science: Saturn facts",
+    "url": "https://science.nasa.gov/saturn/facts/"
   },
   "series": null,
-  "cards": [
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "Saturn seen from behind as a dark disc, ringed by thin bright gold rings and huge faint blue outer rings, against black space.",
+    "credit": "NASA/JPL-Caltech/Space Science Institute",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Day_the_Earth_Smiled_-_PIA17172.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
     {
-      "heading": "The big idea",
-      "body": "<p>Saturn is the <b>sixth planet</b> from the Sun and the second biggest, after Jupiter.</p><p>It's a <b>gas giant</b>. There's no solid ground to stand on. If you tried to land, you'd just sink deeper into thicker and hotter gas.</p>"
+      "type": "chapter",
+      "title": "Why crash a perfect spacecraft?"
     },
     {
-      "heading": "What it's made of",
-      "body": "<p>Saturn is mostly <b>hydrogen and helium</b>, the same light gases that make up the Sun.</p><p>It's so light for its size that its average density is <b>less than water</b>. People like to say it would float in a bathtub, if you could find one big enough.</p>"
+      "type": "text",
+      "body": "<p>On 15 September 2017, a spacecraft called Cassini flew into Saturn. It was not an accident. Its controllers on Earth had planned it for years.</p><p>Cassini was healthy and still sending pictures. So why throw it away?</p>"
     },
     {
-      "heading": "The famous rings",
-      "body": "<p>The rings aren't solid. They're billions of pieces of <b>ice and rock</b>, from specks of dust to chunks as big as a house, all circling the planet.</p><p>They're hundreds of thousands of kilometres wide, but amazingly thin. In many places the main rings are only about 10 metres thick.</p>"
+      "type": "photo",
+      "src": "probe.jpg",
+      "alt": "Cassini spacecraft in a clean room, with a big white dish on top, gold-wrapped boxes below, and workers in white suits beside it.",
+      "caption": "Cassini before launch, with engineers in clean suits. They keep Earth's germs off it, and for a reason you will see soon.",
+      "credit": "NASA / Kennedy Space Center",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Cassini_assembly.jpg",
+      "licence": "Public domain"
     },
     {
-      "heading": "Days and years",
-      "body": "<ul><li><b>One day</b> on Saturn is only about 10.7 hours, because it spins very fast.</li><li>That fast spin makes it bulge out at the middle.</li><li><b>One year</b>, one trip around the Sun, takes about 29 Earth years.</li></ul>"
+      "type": "number",
+      "value": "13 years",
+      "label": "Cassini's time at Saturn. It had left Earth in October 1997."
     },
     {
-      "heading": "A crowd of moons",
-      "body": "<p>Saturn has more known moons than any other planet: more than 270 by 2025.</p><p><b>Titan</b>, the biggest, is larger than the planet Mercury and has a thick, hazy atmosphere. <b>Enceladus</b> shoots jets of water ice into space from an ocean hidden under its icy crust, so scientists search there for signs of life.</p>"
+      "type": "text",
+      "body": "<p>The reason was fuel. Cassini had nearly run out of rocket propellant. A spacecraft that cannot steer just drifts, and it might one day crash into a moon.</p><p>Some of those moons could hold life. Germs from Earth hiding on Cassini might spoil that search for ever.</p>"
     },
     {
-      "heading": "Visiting Saturn",
-      "body": "<p>NASA's <b>Cassini</b> spacecraft circled Saturn from 2004 to 2017, then ended its mission by diving into the planet.</p><p>It carried a small probe called <b>Huygens</b>, which landed on Titan in 2005. NASA is now preparing a flying drone called <b>Dragonfly</b> to explore Titan.</p>"
+      "type": "guess",
+      "question": "Why did NASA crash Cassini into Saturn on purpose?",
+      "options": [
+        "It was broken beyond repair",
+        "To protect moons that might hold life from Earth germs",
+        "To make room for a newer spacecraft"
+      ],
+      "answer": 1,
+      "reveal": "Right. Burning up inside Saturn kept Earth's germs away from moons like Enceladus and Titan, which scientists still want to study."
     },
     {
-      "heading": "Why it matters on Earth",
-      "body": "<p>Titan has clouds, rain, rivers and lakes, but they're made of liquid <b>methane and ethane</b>, not water.</p><p>Studying a weather system so different from ours helps scientists understand how weather and climate work in general, including on Earth.</p>"
+      "type": "art",
+      "src": "dive.svg",
+      "alt": "A cartoon spacecraft with blue solar panels flies along a dotted path, passing between a pale blue ring and the orange planet Saturn.",
+      "caption": "Cassini's last orbits took it through the gap between the rings and the planet, before the final plunge."
     },
     {
-      "heading": "Remember this",
-      "body": "<ul><li>Saturn is a gas giant of hydrogen and helium.</li><li>Its rings are ice and rock, wide but very thin.</li><li>A day is about 10.7 hours, a year about 29 Earth years.</li><li>Titan has lakes of liquid methane and ethane.</li></ul>"
+      "type": "big",
+      "text": "So what was Cassini diving into?"
+    },
+    {
+      "type": "chapter",
+      "title": "Could a planet float in your bath?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Saturn is about 9 times wider than Earth. But there is no ground to stand on. It is a <b>gas giant</b>, a planet made mostly of hydrogen and helium, the two lightest gases.</p><p>Deep inside there is a core of rock and metal, but it is buried under all that gas.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Saturn is huge. If you had a bath big enough, what would it do?",
+      "options": [
+        "Sink like a stone",
+        "Float",
+        "Boil the water away"
+      ],
+      "answer": 1,
+      "reveal": "It would float. Saturn is the only planet in our solar system less dense than water."
+    },
+    {
+      "type": "art",
+      "src": "float.svg",
+      "alt": "A cartoon Saturn with a gold ring floats happily in a bathtub, while a small worried Earth sits on the bottom.",
+      "caption": "A joke, but a true one. Density means how much stuff is packed into a space, and Saturn is mostly fluffy gas."
+    },
+    {
+      "type": "fact",
+      "title": "A quick day, a very long year",
+      "body": "<p>Saturn spins once in about 10.7 hours, so its day is shorter than a school day. But one trip round the Sun takes about 29.4 Earth years.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A planet with no ground still has weather. Wild weather."
+    },
+    {
+      "type": "chapter",
+      "title": "What is the six-sided storm?"
+    },
+    {
+      "type": "photo",
+      "src": "hexagon.jpg",
+      "alt": "Grey Cassini picture of Saturn's north pole, where a swirling storm sits inside a clear six-sided ring of cloud, with the rings at the top right.",
+      "caption": "Saturn's north pole. Look for the straight edges, then the small whirl at the very centre.",
+      "credit": "NASA/JPL-Caltech/Space Science Institute",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Saturn%27s_North_Polar_Hexagon.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Around Saturn's north pole, a river of fast air, called a <b>jet stream</b>, flows in a six-sided shape. A huge storm sits at its centre.</p><p>The hexagon is about 30,000 kilometres across. Its winds blow at roughly 320 kilometres an hour.</p>"
+    },
+    {
+      "type": "art",
+      "src": "hexagon-earths.svg",
+      "alt": "An orange hexagon with two smiling cartoon Earths side by side inside it.",
+      "caption": "The hexagon is wider than two Earths side by side."
+    },
+    {
+      "type": "fact",
+      "title": "Faster than any hurricane",
+      "body": "<p>At Saturn's equator, high winds reach about 500 metres a second. The strongest hurricane winds on Earth top out near 110.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Now for the famous part: the rings."
+    },
+    {
+      "type": "chapter",
+      "title": "What are the rings made of?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Look closely at the rings and they are not solid at all. They are billions of separate chunks of ice and rock, all circling Saturn like tiny moons.</p><p>The pieces range from dust grains to lumps as big as a house. A few are as big as mountains.</p>"
+    },
+    {
+      "type": "art",
+      "src": "ring-chunks.svg",
+      "alt": "Three cartoon ice pieces in a row: a tiny dust grain, a round smiling snowball, and a large jagged ice lump labelled house-size.",
+      "caption": "Every ring is a swarm of pieces like these."
+    },
+    {
+      "type": "myth",
+      "myth": "Saturn's rings are solid, like a giant CD.",
+      "truth": "They are billions of separate chunks, each one travelling round the planet on its own path."
+    },
+    {
+      "type": "number",
+      "value": "10 metres",
+      "label": "how thick the main rings usually are, though they stretch for tens of thousands of kilometres"
+    },
+    {
+      "type": "text",
+      "body": "<p>That is about as tall as a three-storey building, across a space far wider than whole countries.</p><p>Where did it all come from? NASA says the rings are thought to be pieces of comets, asteroids or shattered moons. Scientists still argue about the details.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Will the rings always be there?"
+    },
+    {
+      "type": "chapter",
+      "title": "Are the rings disappearing?"
+    },
+    {
+      "type": "art",
+      "src": "ring-rain.svg",
+      "alt": "Blue drops fall from curved pale blue rings onto the orange top of a worried cartoon Saturn.",
+      "caption": "Ring material is pulled down by gravity and Saturn's magnetic field."
+    },
+    {
+      "type": "text",
+      "body": "<p>Yes, slowly. Gravity and Saturn's magnetic field drag ring material down into the planet. Scientists call it <b>ring rain</b>.</p><p>NASA scientists reported in 2018 that it drains enough water to fill an Olympic swimming pool in about 30 minutes.</p>"
+    },
+    {
+      "type": "compare",
+      "title": "How long the rings may last (millions of years)",
+      "items": [
+        {
+          "label": "Ring rain alone",
+          "value": 300,
+          "display": "about 300"
+        },
+        {
+          "label": "With the infall Cassini saw",
+          "value": 100,
+          "display": "under 100"
+        },
+        {
+          "label": "Age of Saturn",
+          "value": 4000,
+          "display": "over 4,000"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>Saturn is over 4 billion years old. These rings may last only a short slice of that.</p><p>So we are lucky. We happen to live in the age when the rings are still there to see.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Could a tiny moon hide an ocean?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Saturn has 274 confirmed moons, the most of any planet. One of them, <b>Enceladus</b>, is only about 500 kilometres wide.</p><p>In 2005, Cassini flew close and saw something astonishing. Jets of ice and vapour were shooting out of its south pole.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "geysers.jpg",
+      "alt": "The bright edge of an icy moon, with thin white jets spraying upwards into black space like fountains.",
+      "caption": "Fountains on Enceladus, caught by Cassini. The jets blast out at about 400 metres a second.",
+      "credit": "NASA/JPL/Space Science Institute",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Enceladus_geysers_June_2009.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "art",
+      "src": "enceladus.svg",
+      "alt": "A cartoon cut-open moon with a white ice shell, a blue ocean layer and a brown rocky core with a smile. White jets squirt from the bottom.",
+      "caption": "What scientists think lies inside. Gravity measurements point to a hidden ocean."
+    },
+    {
+      "type": "text",
+      "body": "<p>Cassini flew through the spray and tasted it. The jets carry water, salts and carbon-rich chemicals. Scientists think the water comes from an ocean hidden under the ice.</p><p>NASA says Enceladus has most of the chemical ingredients needed for life.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Scientists found chemicals for life in an ocean on Enceladus. What can they say for sure?",
+      "options": [
+        "There are fish in it",
+        "There is life, but only germs",
+        "It is a promising place to look, but no life has been found"
+      ],
+      "answer": 2,
+      "reveal": "Ingredients are not the same as a living thing. That is why more missions are wanted, and why Cassini had to be kept from spoiling the search."
+    },
+    {
+      "type": "fact",
+      "title": "Titan, the moon with rain",
+      "body": "<p>Saturn's biggest moon, Titan, has a thick atmosphere, clouds, rain and rivers. They are made of methane and ethane, not water. NASA plans to send a rotorcraft called Dragonfly there in 2028.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "titan.jpg",
+      "alt": "Pale yellow Saturn fills the picture. A round, orange-brown moon, Titan, sits in front of it, and a thin line of ring crosses both.",
+      "caption": "Titan in front of Saturn. Its haze hides the surface from cameras.",
+      "credit": "NASA/JPL-Caltech/Space Science Institute",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Titan_in_front_of_the_ring_and_Saturn.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "big",
+      "text": "One more picture from Cassini needs a closer look."
+    },
+    {
+      "type": "chapter",
+      "title": "Where are you in this picture?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Look back at the very first picture. On 19 July 2013, Cassini slid into Saturn's shadow and turned to look back at us.</p><p>In its mosaic, Earth is a pale blue dot, between the faint outer rings. Everyone you have ever known is on that dot.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Wave at Saturn",
+      "body": "<p>It was the first time that people on Earth knew in advance that their picture was being taken from so far away. So NASA invited them to look up and smile.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Cassini was crashed into Saturn on purpose, to keep Earth's germs away from moons that might hold life.",
+        "Saturn is a gas giant, so light for its size that it is less dense than water.",
+        "The rings are billions of separate ice chunks, very thin, and slowly raining down on the planet.",
+        "Enceladus and Titan are small worlds with hidden oceans and strange rain, and scientists want to explore them."
+      ]
     }
   ],
   "quiz": [
     {
-      "question": "What is Saturn mostly made of?",
+      "question": "Cassini was still healthy when it ended. Why was a planned dive wiser than letting it drift?",
       "options": [
-        "Rock and iron",
-        "Hydrogen and helium",
-        "Water"
+        "A drifting craft could crash into a moon and spread Earth germs there",
+        "Drifting craft always fall back to Earth",
+        "The dive would make Saturn heavier"
       ],
-      "answer": 1,
-      "explanation": "Like the Sun, Saturn is mostly these two light gases."
+      "answer": 0,
+      "explanation": "Engineers choose the ending they can control. A planned finish protects places we have not explored yet."
     },
     {
-      "question": "What are Saturn's rings made of?",
+      "question": "What makes Saturn less dense than water?",
       "options": [
-        "Glowing gas",
-        "Pieces of ice and rock",
-        "One solid sheet of metal"
+        "It is made of ice only",
+        "It is mostly very light gases, hydrogen and helium",
+        "It has no core at all"
       ],
       "answer": 1,
-      "explanation": "Billions of chunks, from dust to house-sized."
+      "explanation": "Size and weight are different things. A planet can be huge and still be light for its size."
     },
     {
-      "question": "Titan's lakes are filled with…",
+      "question": "A beach ball is much bigger than a pebble, yet it floats and the pebble sinks. What does that remind you of?",
       "options": [
-        "Water",
-        "Liquid methane and ethane",
-        "Lava"
+        "Cassini running out of fuel",
+        "The rings being thin",
+        "Saturn being larger than Earth but still floating"
+      ],
+      "answer": 2,
+      "explanation": "Whether something floats depends on how tightly its stuff is packed, not on its size."
+    },
+    {
+      "question": "Saturn's equator has winds near 500 m/s, while Earth's strongest are near 110. What does that suggest?",
+      "options": [
+        "Saturn has no weather",
+        "Saturn's weather is far more violent than any Earth storm",
+        "Earth's air is thicker"
       ],
       "answer": 1,
-      "explanation": "Titan is far too cold for liquid water on its surface."
+      "explanation": "A planet's size and heat change its weather. Studying storms there helps scientists understand storms at home."
+    },
+    {
+      "question": "A friend says the rings are one solid disc, like a CD. What best proves them wrong?",
+      "options": [
+        "Spacecraft cannot go near them",
+        "They are made of billions of separate chunks, each in its own orbit",
+        "They are the same colour all over"
+      ],
+      "answer": 1,
+      "explanation": "Seen close up, the 'disc' is a crowd of pieces. Light can pass through gaps between them."
+    },
+    {
+      "question": "The main rings are tens of thousands of kilometres wide but only about 10 metres thick. Which everyday thing is most like them?",
+      "options": [
+        "A thick car tyre",
+        "A big football",
+        "A huge, very thin sheet of paper"
+      ],
+      "answer": 2,
+      "explanation": "Shape matters. Something this thin and wide can look solid from far away and still be see-through close up."
+    },
+    {
+      "question": "Saturn is over 4 billion years old, but the rings may be gone in 100 to 300 million. What might that mean?",
+      "options": [
+        "The rings are probably as old as Saturn",
+        "Rings may be a temporary feature, and we are lucky to see them",
+        "Saturn will vanish with them"
+      ],
+      "answer": 1,
+      "explanation": "Scientists still argue about the rings' age. Either way, nothing in space is guaranteed to last."
+    },
+    {
+      "question": "Why are scientists so excited about the jets on Enceladus?",
+      "options": [
+        "They are hot enough to heat Saturn",
+        "They prove that life exists there",
+        "They let a passing spacecraft sample the ocean without landing"
+      ],
+      "answer": 2,
+      "explanation": "Nature lifted the ocean water up into space for Cassini to taste. It is like getting a free sample."
+    },
+    {
+      "question": "Enceladus has water, salts and carbon-rich chemicals. What is the most careful thing to say?",
+      "options": [
+        "It may be a good place to look for life, but nothing living has been found",
+        "Life exists there",
+        "It cannot hold life because it is small"
+      ],
+      "answer": 0,
+      "explanation": "Good scientists separate 'could be' from 'is'. Evidence has to be found before a claim is made."
+    },
+    {
+      "question": "Titan has rain and rivers like Earth. What is the big difference?",
+      "options": [
+        "Its liquids are methane and ethane, not water",
+        "It has no clouds",
+        "It has no atmosphere"
+      ],
+      "answer": 0,
+      "explanation": "Similar weather can be built from very different materials. That is what makes Titan so odd and useful."
+    },
+    {
+      "question": "Dragonfly will make several landings on Titan over about three years. Why not land just once?",
+      "options": [
+        "Landers always break on the first landing",
+        "To study the chemistry in different places",
+        "Titan has only one flat spot"
+      ],
+      "answer": 1,
+      "explanation": "One place tells one story. Several places let scientists compare and find patterns."
+    },
+    {
+      "question": "Why was it worth turning Cassini round to photograph Earth, when Saturn was the target?",
+      "options": [
+        "Earth had gone missing",
+        "Cassini needed to find its way home",
+        "It gave scientists a rare view of Earth's size from far out"
+      ],
+      "answer": 2,
+      "explanation": "Seeing our world as a small dot changes how we think about it. People waved because they felt part of the picture."
     }
   ]
 }

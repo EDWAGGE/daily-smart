@@ -3,77 +3,357 @@
   "number": 6,
   "subject": "Your body",
   "color": "#be123c",
-  "title": "The immune system",
-  "minutes": 7,
+  "accent": "#fde047",
+  "title": "The Army Inside Your Cut Finger",
+  "intro": "You scrape your knee and forget it in a minute. Inside, a battle has already started, and it is run by billions of cells.",
+  "minutes": 8,
   "source": {
-    "name": "",
-    "url": ""
+    "name": "MedlinePlus (US National Library of Medicine): Immune System and Disorders",
+    "url": "https://medlineplus.gov/immunesystemanddisorders.html"
   },
   "series": null,
-  "cards": [
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A close-up in false colour. Round purple bacteria sit on and sink into a wrinkled green white blood cell, against a dark red background.",
+    "credit": "National Institutes of Health (NIAID)",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Human_neutrophil_ingesting_MRSA.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
     {
-      "heading": "The big idea",
-      "body": "<p>Your <b>immune system</b> is your body's army. It defends you against germs: bacteria, viruses, fungi and parasites.</p><p>It works in layers: walls, fast fighters and specialists with memory.</p>"
+      "type": "chapter",
+      "title": "What happens when you cut your finger?"
     },
     {
-      "heading": "The first wall",
-      "body": "<ul><li><b>Skin</b> blocks most germs</li><li><b>Mucus</b> in your nose and throat traps them</li><li><b>Stomach acid</b> kills many that you swallow</li><li><b>Tears and saliva</b> contain germ-killing substances</li></ul>"
+      "type": "text",
+      "body": "<p>You are slicing yam in the kitchen when the knife slips. A small cut, a bit of blood. You wash it and move on.</p><p>But the cut has opened a door. Germs on your skin, and in the air, can now slip inside.</p>"
     },
     {
-      "heading": "The fast fighters",
-      "body": "<p>If germs get through, white blood cells rush in. Some of them, like <b>macrophages</b>, swallow and destroy invaders.</p><p>The redness, heat and swelling around a cut is called <b>inflammation</b>. It's the body sending more fighters to the spot. A fever can also help slow germs down.</p>"
+      "type": "art",
+      "src": "cut.svg",
+      "alt": "A cartoon cross-section of skin with a V-shaped cut. Green germs sit above it, and three smiling white blood cells move towards the cut along dotted lines.",
+      "caption": "A cut lets germs in. Defenders hurry towards it."
     },
     {
-      "heading": "The specialists",
-      "body": "<p><b>B cells</b> make <b>antibodies</b>: Y-shaped proteins that lock onto one particular germ, like a key fitting one lock, and mark it for destruction.</p><p><b>T cells</b> find and kill your own cells that have been infected, and help direct the whole fight.</p>"
+      "type": "text",
+      "body": "<p>Within minutes, the spot may turn red, warm and a little puffy. That is not damage from the germs alone. It is your body sending help.</p><p>More blood flows to the cut, and with it comes a crowd of <b>white blood cells</b>, the body's defenders.</p>"
     },
     {
-      "heading": "Memory",
-      "body": "<p>After a fight, some B and T cells stay behind as <b>memory cells</b>.</p><p>If the same germ comes back, they recognise it and attack so fast that you often don't get sick at all. That's what <b>immunity</b> means.</p>"
+      "type": "fact",
+      "title": "Meet the eaters",
+      "body": "<p>The picture at the top shows a white blood cell called a neutrophil, in green, swallowing round purple bacteria. Scientists add the colours to make the shapes easier to see.</p><p>The cell stretches round a germ and takes it in, rather like a hungry mouth.</p>"
     },
     {
-      "heading": "How vaccines work",
-      "body": "<p>A vaccine shows your immune system a harmless version or a piece of a germ. Your body builds memory cells without you getting sick.</p><p>In 1796, <b>Edward Jenner</b> used cowpox to protect against smallpox. Vaccines went on to wipe smallpox off the planet. It was declared eradicated in 1980.</p>"
+      "type": "big",
+      "text": "So who exactly are these defenders?"
     },
     {
-      "heading": "The environment link",
-      "body": "<p>Your defences depend on how you live. Good food, clean water and sleep keep them strong.</p><p><b>Malnutrition</b> weakens immunity, which is why germs like cholera are deadlier where people are hungry. Smoky, polluted air also irritates the airways and makes infections easier.</p>"
+      "type": "chapter",
+      "title": "Who are the defenders?"
     },
     {
-      "heading": "Remember this",
-      "body": "<ul><li>Skin, mucus and acid are the first wall.</li><li>White blood cells attack fast.</li><li>B cells make antibodies; T cells kill infected cells.</li><li>Memory cells give immunity, and vaccines build them safely.</li></ul>"
+      "type": "text",
+      "body": "<p>Your <b>immune system</b> is a network of cells, tissues and organs that fights germs. It includes your skin, your bone marrow, and parts such as the spleen and lymph nodes.</p><p>Its white blood cells are made and stored in these places.</p>"
+    },
+    {
+      "type": "art",
+      "src": "layers.svg",
+      "alt": "Three coloured panels. The first is orange with brick-like blocks and is labelled skin wall. The second is red with a smiling white cell, labelled fast eaters. The third is purple with a Y shape, labelled specialists.",
+      "caption": "Three lines of defence, from the quickest to the most skilled."
+    },
+    {
+      "type": "text",
+      "body": "<p>The first line is your skin and the damp lining of your nose and mouth. Next come the fast eaters, which are cells that swallow germs they meet. You are born with these two lines. Doctors call them <b>innate immunity</b>.</p>"
+    },
+    {
+      "type": "big",
+      "text": "But the fast eaters cannot learn. Something smarter is needed."
+    },
+    {
+      "type": "text",
+      "body": "<p>The third line is slower but smarter. It learns each germ it meets, and builds special weapons for it. This is <b>adaptive immunity</b>, and it grows after an infection or a vaccine.</p><p>The best-known weapons are <b>antibodies</b>, proteins that attack, weaken and destroy germs.</p>"
+    },
+    {
+      "type": "art",
+      "src": "antibody.svg",
+      "alt": "A sad green cartoon germ in the middle, with five red Y-shaped antibodies stuck all round it.",
+      "caption": "Each antibody fits one kind of germ, like a key in a lock."
+    },
+    {
+      "type": "guess",
+      "question": "A germ gets past your skin. Which defenders usually reach it first?",
+      "options": [
+        "The specialists that have never met it",
+        "The fast eaters you were born with",
+        "Antibodies from last year"
+      ],
+      "answer": 1,
+      "reveal": "The fast eaters arrive first. The specialists take longer, because they must learn the new germ before they can fight it."
+    },
+    {
+      "type": "big",
+      "text": "And how does your body know that germ the next time?"
+    },
+    {
+      "type": "chapter",
+      "title": "How does your body remember?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The immune system keeps a memory. After it beats a germ, it remembers it. The next time that germ turns up, the defence is ready faster, and often you never feel ill.</p>"
+    },
+    {
+      "type": "art",
+      "src": "memory.svg",
+      "alt": "Two bars. A long red bar for the first meeting with a germ, and a short green bar for the second meeting.",
+      "caption": "Same germ, much faster response the second time."
+    },
+    {
+      "type": "photo",
+      "src": "jenner.jpg",
+      "alt": "An oil painting of a doctor in a dark coat giving an injection to the arm of a small child, who sits in a mother's lap in a cottage.",
+      "caption": "Edward Jenner vaccinating a child, as imagined by a painter in 1884. The real boy, James Phipps, was 8.",
+      "credit": "Eugène Ernest Hillemacher (Wellcome Collection)",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029094_(cropped).jpg",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>In 1796, an English doctor named Edward Jenner noticed that milkmaids who had caught mild cowpox seemed safe from deadly smallpox.</p><p>He put material from a cowpox sore into a boy's arm. Months later, the boy was exposed to smallpox and never caught it.</p>"
+    },
+    {
+      "type": "number",
+      "value": "1980",
+      "label": "the year the World Health Assembly declared the world free of smallpox, a disease that had killed about 3 in 10 people it infected"
+    },
+    {
+      "type": "fact",
+      "title": "A borrowed shield",
+      "body": "<p>Newborns get antibodies from their mothers. This is called passive immunity. It works at once but fades within weeks or months, which is why babies need vaccines too.</p>"
+    },
+    {
+      "type": "big",
+      "text": "So what if the defenders themselves are attacked?"
+    },
+    {
+      "type": "chapter",
+      "title": "What if the defenders are attacked?"
+    },
+    {
+      "type": "text",
+      "body": "<p>This is what <b>HIV</b> does. The virus targets the body's white blood cells, so the immune system grows weaker. Left untreated, it can lead to <b>AIDS</b>, the most advanced stage, with severe illnesses.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Treatment works",
+      "body": "<p>There is no cure, but medicines called antiretroviral therapy keep the virus low. WHO says they let people with HIV live full, healthy lives.</p><p>Most people living with HIV live in Africa, so knowing your status and getting treated matters.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "A strong immune system means you never get sick.",
+      "truth": "Even healthy people catch new germs, because the specialists need time to learn. Vaccines help by teaching them early."
+    },
+    {
+      "type": "chapter",
+      "title": "What if they attack the wrong thing?"
+    },
+    {
+      "type": "photo",
+      "src": "pollen.jpg",
+      "alt": "A colourful false-colour microscope view of many pollen grains. Yellow ones are big and spiky, green ones are wrinkled ovals, and pink ones are small and prickly.",
+      "caption": "Pollen grains, magnified a thousand times or more. To most people they are harmless. To someone with hay fever, they are a threat.",
+      "credit": "Dartmouth Electron Microscope Facility",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Misc_pollen_colorized.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Sometimes the defenders get it wrong. An <b>allergy</b> is when the immune system reacts to something that is not a real threat, such as pollen or certain foods.</p><p>In <b>autoimmune disease</b>, it attacks healthy cells of your own body by mistake.</p>"
+    },
+    {
+      "type": "art",
+      "src": "allergy.svg",
+      "alt": "A shocked white cartoon cell with red alarm lines faces a smiling yellow pollen grain.",
+      "caption": "An allergy is a false alarm."
+    },
+    {
+      "type": "big",
+      "text": "How do vaccines train defenders without the danger?"
+    },
+    {
+      "type": "chapter",
+      "title": "How do vaccines help today?"
+    },
+    {
+      "type": "photo",
+      "src": "polio.jpg",
+      "alt": "A woman in a patterned dress and dark headscarf gives drops to a baby in her arms. Children and adults crowd round in a village.",
+      "caption": "A Nigerian doctor in training gives oral polio vaccine to a child in a farming community in Adamawa.",
+      "credit": "CDC Global",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Polio_Vaccination_-_Nigeria_(16869996070).jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>A vaccine shows your body something that looks like a germ, without making you seriously ill. Your specialists practise on it, and keep the memory.</p><p>If the real germ comes later, they are ready. That works against measles, polio, tetanus and many others.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A vaccine shows your body something that looks like a germ, but cannot make you seriously ill. What does your body do with it?",
+      "options": [
+        "It practises against it and remembers it",
+        "It ignores it completely",
+        "It replaces your blood"
+      ],
+      "answer": 0,
+      "reveal": "The specialists practise on the look-alike and keep a memory. When the real germ arrives, they are ready."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "A look-alike goes in",
+          "body": "The vaccine has a harmless piece or weakened form of a germ."
+        },
+        {
+          "title": "Specialists notice",
+          "body": "Your trained defenders spot it as foreign and start building antibodies."
+        },
+        {
+          "title": "Memory is stored",
+          "body": "Some of those cells stay on guard for months, years or even a lifetime."
+        },
+        {
+          "title": "The real germ arrives",
+          "body": "Your defence responds fast, often before you feel any illness at all."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "Who is missing out",
+      "body": "<p>WHO says about 13.5 million children worldwide got no vaccines at all in 2025.</p><p>More than half of all children who missed some or all vaccines live in just 10 countries, and Nigeria is one of them.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Your immune system has three lines of defence: skin, fast eaters and trained specialists.",
+        "Antibodies are Y-shaped proteins that fit one germ, and your body remembers each germ it beats.",
+        "Vaccines train your specialists without the disease, which is how smallpox was wiped out.",
+        "HIV weakens the defenders, and allergies are a false alarm, but both can be managed."
+      ]
     }
   ],
   "quiz": [
     {
-      "question": "What makes antibodies?",
+      "question": "Why does a cut often turn red and warm?",
       "options": [
-        "Red blood cells",
-        "B cells",
-        "Skin cells"
-      ],
-      "answer": 1,
-      "explanation": "B cells produce antibodies that target one specific germ."
-    },
-    {
-      "question": "Why are you less likely to catch the same germ twice?",
-      "options": [
-        "Memory cells recognise it",
-        "The germ gets tired",
-        "Fever kills it forever"
+        "More blood and defenders are sent to the spot",
+        "The skin is burning",
+        "Germs always make the skin red"
       ],
       "answer": 0,
-      "explanation": "Memory cells launch a fast attack the second time."
+      "explanation": "The redness is a sign of response, not only damage. A rapid reaction is usually a healthy one."
     },
     {
-      "question": "How do vaccines work?",
+      "question": "Why is skin counted as part of the immune system?",
       "options": [
-        "They kill every germ in the body",
-        "They safely train immune memory",
-        "They replace your blood"
+        "It makes antibodies",
+        "It stops many germs from getting in at all",
+        "It stores white blood cells"
       ],
       "answer": 1,
-      "explanation": "They teach the body to recognise a germ without making you sick."
+      "explanation": "The best fight is the one that never starts. Keeping skin clean and unbroken helps your first line of defence."
+    },
+    {
+      "question": "What is the key difference between innate and adaptive immunity?",
+      "options": [
+        "Innate is learned and adaptive is inborn",
+        "They are the same",
+        "Innate is present from birth, and adaptive develops after an infection or vaccine"
+      ],
+      "answer": 2,
+      "explanation": "Think of a security guard and a detective. One is always on duty, and one learns the case."
+    },
+    {
+      "question": "Antibodies are described as fitting one kind of germ. Why does that matter for vaccines?",
+      "options": [
+        "Each vaccine has to teach the body about its own germ",
+        "One vaccine trains the body against many unrelated germs",
+        "Vaccines are only for animals"
+      ],
+      "answer": 0,
+      "explanation": "That is why there is a measles vaccine and a polio vaccine, not a single one for all illness."
+    },
+    {
+      "question": "Why are you less likely to be ill the second time you meet a germ?",
+      "options": [
+        "Your skin gets thicker",
+        "The germ forgets you",
+        "Memory means a faster defence is ready"
+      ],
+      "answer": 2,
+      "explanation": "Memory is the main idea behind vaccines. The body practises before the real fight."
+    },
+    {
+      "question": "Jenner tested his idea on one child. Looking back, what was the most important thing he discovered?",
+      "options": [
+        "Cows cause disease",
+        "A mild, safe exposure can protect against a deadly disease",
+        "Children never get smallpox"
+      ],
+      "answer": 1,
+      "explanation": "The principle worked so well that smallpox was ended. But testing on one child would not be acceptable today. Modern trials have strict safety rules."
+    },
+    {
+      "question": "A newborn has antibodies from the mother, yet still needs vaccines. What is the best reason?",
+      "options": [
+        "Mothers' antibodies never help",
+        "The borrowed antibodies fade, so the baby must build its own memory",
+        "Babies have no white blood cells"
+      ],
+      "answer": 1,
+      "explanation": "A loan runs out. A vaccine helps the baby build protection that can last."
+    },
+    {
+      "question": "Why is HIV so dangerous to the body's defence?",
+      "options": [
+        "It attacks the white blood cells that fight infection",
+        "It makes skin thin",
+        "It only affects bones"
+      ],
+      "answer": 0,
+      "explanation": "Attacking the defenders opens the door to other illnesses. That is why treatment that keeps the virus low is so important."
+    },
+    {
+      "question": "A friend with HIV is on treatment and feels well. What is the best thing you could say?",
+      "options": [
+        "Stay away from them",
+        "Medicine is useless, since there is no cure",
+        "Treatment helps them live a full, healthy life, and they can keep taking it"
+      ],
+      "answer": 2,
+      "explanation": "No cure does not mean no help. Facts and kindness help people stay on treatment."
+    },
+    {
+      "question": "An allergy is described as a false alarm. Why is that a useful way to think about it?",
+      "options": [
+        "The germ is too strong",
+        "The defenders react strongly to something harmless",
+        "The skin is missing"
+      ],
+      "answer": 1,
+      "explanation": "The system is working, but aimed wrongly. Finding the trigger and avoiding it is often the first step."
+    },
+    {
+      "question": "Why is it a problem when millions of children miss their vaccines?",
+      "options": [
+        "Their defenders cannot practise, so outbreaks can spread more easily",
+        "Vaccines are only about cost",
+        "Children do not need defences"
+      ],
+      "answer": 0,
+      "explanation": "Protection works best when most of a community is covered. Reaching every child, including those in remote villages, is the hard part."
     }
   ]
 }

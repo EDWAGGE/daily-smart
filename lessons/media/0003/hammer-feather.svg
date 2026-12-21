@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#0f172a"/>
+<rect y="430" width="800" height="130" fill="#94a3b8"/>
+<ellipse cx="150" cy="520" rx="60" ry="14" fill="#64748b"/><ellipse cx="620" cy="490" rx="90" ry="14" fill="#64748b"/>
+<text x="400" y="75" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#ffffff">No air, same fall</text>
+<rect x="230" y="236" width="14" height="110" rx="6" fill="#b45309"/>
+<rect x="190" y="210" width="94" height="40" rx="8" fill="#94a3b8"/>
+<circle cx="220" cy="228" r="6" fill="#0f172a"/><circle cx="256" cy="228" r="6" fill="#0f172a"/>
+<path d="M222 242 Q238 252 254 242" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+<path d="M560 220 Q600 190 640 230 Q600 250 560 280 Q570 250 560 220z" fill="#fef3c7"/>
+<path d="M560 280 L600 215" stroke="#d97706" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="590" cy="240" r="5" fill="#0f172a"/>
+<path d="M237 370 L237 420 M600 320 L600 420" stroke="#fde68a" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/>
+<text x="237" y="130" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fde68a">Hammer</text>
+<text x="600" y="130" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#fde68a">Feather</text>
+<text x="400" y="520" font-family="Arial, sans-serif" font-size="34" font-weight="bold" text-anchor="middle" fill="#0f172a">On the Moon</text>
+</svg>

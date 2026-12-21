@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">
+<rect width="800" height="560" fill="#312e81"/>
+<text x="400" y="66" font-family="Arial, sans-serif" font-size="44" font-weight="bold" text-anchor="middle" fill="#ffffff">Resistant germs</text>
+<circle cx="550" cy="300" r="105" fill="#4ade80"/>
+<path d="M475 250 Q550 170 625 250 L625 340 Q550 440 475 340 Z" fill="#94a3b8"/>
+<path d="M500 262 Q550 205 600 262 L600 330 Q550 395 500 330 Z" fill="#cbd5e1"/>
+<circle cx="520" cy="285" r="9" fill="#0f172a"/><circle cx="580" cy="285" r="9" fill="#0f172a"/>
+<path d="M520 335 Q550 315 580 335" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/>
+<g transform="rotate(-25 230 290)"><rect x="150" y="262" width="160" height="56" rx="28" fill="#f87171"/><rect x="230" y="262" width="80" height="56" rx="28" fill="#fef2f2"/></g>
+<path d="M330 262 L400 262" stroke="#fde68a" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>
+<path d="M410 190 L440 160 M395 170 L400 130 M430 215 L470 200" stroke="#fde68a" stroke-width="8" stroke-linecap="round"/>
+<text x="230" y="440" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#fde68a">Antibiotic</text>
+<text x="550" y="490" font-family="Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="middle" fill="#bbf7d0">Resistant germ</text>
+</svg>
