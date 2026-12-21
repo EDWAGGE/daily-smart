@@ -24,6 +24,15 @@ const lagos = (now) => new Date(now + HOUR);
 const dateOf = (now) => lagos(now).toISOString().slice(0, 10);
 const minuteOf = (now) => lagos(now).getUTCHours() * 60 + lagos(now).getUTCMinutes();
 const pad = (n) => String(n).padStart(4, "0");
+// A new lesson opens in the app at 7:50 AM Lagos time. Until then it is still yesterday's
+// lesson day (the app's progress screen uses this too).
+const RELEASE = (7 * 60 + 50) * MIN;
+const lessonDateOf = (now) => dateOf(now - RELEASE);
+// The bot itself only chats from 8 AM. Before that (from midnight) it just says "it's early".
+const AWAKE = 8 * 60;
+const awake = (now) => minuteOf(now) >= AWAKE;
+// A little variety, so the bot doesn't sound like a machine
+const pick = (lines, now) => lines[Math.floor(now / MIN) % lines.length];
 
 // ---------- lessons, read from the website ----------
 async function getJson(env, path) {
@@ -49,7 +58,7 @@ async function listResults(env) {
 
 // Which lesson belongs to today? After the stock runs out, the lowest-scoring old lesson comes back.
 async function getToday(env, now) {
-  const date = dateOf(now);
+  const date = lessonDateOf(now);
   const [config, { count }] = await Promise.all([getJson(env, "config.json"), getJson(env, "lessons/index.json")]);
   if (!config.startDate) return { date, day: 0, lesson: null };
   const day = Math.round((Date.parse(date) - Date.parse(config.startDate)) / (24 * HOUR)) + 1;
@@ -97,7 +106,8 @@ const sendButtons = (env, body, buttons, now) =>
 // ---------- messages ----------
 async function lessonText(env, today, greeting) {
   if (!today.lesson) {
-    return today.startDate ? (today.day === 0 ? "Your first lesson arrives tomorrow at 8 AM." : `Your first lesson arrives on ${today.startDate}.`) : "I'm connected! Your start date isn't set yet, so there's no lesson today.";
+    if (!today.startDate) return "I'm connected! Your start date isn't set yet, so there's no lesson today.";
+    return today.day === 0 ? `${greeting}Your first lesson is tomorrow! I'll message you here at 8 AM. 🌅` : `${greeting}Your first lesson starts on ${today.startDate}.`;
   }
   const { title } = await getLesson(env, today.lesson);
   let text = today.review
@@ -117,9 +127,16 @@ function question(lesson, n, q, answers, run, before = "") {
   return [body, item.options.map((_, i) => [`quiz:${n}:${q}:${answers}:${i}:${run}`, "ABC"[i]])];
 }
 
-async function startQuiz(env, n, now, before) {
-  const [body, buttons] = question(await getLesson(env, n), n, 0, "", now.toString(36), before);
+// The quiz you're in the middle of: "<lesson date>:<lesson>:<run>"
+async function startQuiz(env, n, today, now, before) {
+  const run = now.toString(36);
+  const [body, buttons] = question(await getLesson(env, n), n, 0, "", run, before);
   await sendButtons(env, body, buttons, now);
+  await env.STORE.put("active", `${today.date}:${n}:${run}`, { expirationTtl: 86400 });
+}
+async function activeQuiz(env, today) {
+  const [date, n, run] = (await env.STORE.get("active") || "").split(":");
+  return date === today.date ? { n: Number(n), run } : null;
 }
 
 async function answerQuiz(env, id, today, now) {
@@ -132,6 +149,15 @@ async function answerQuiz(env, id, today, now) {
   const answered = `answered:${m[5]}:${q}`;
   if (await env.STORE.get(answered)) return;
   await env.STORE.put(answered, "1", { expirationTtl: 90 * 86400 });
+  try {
+    await sendFeedback(env, m, n, q, answers, today, now);
+  } catch (e) {
+    await env.STORE.delete(answered); // nothing reached you, so the same tap may be tried again
+    throw e;
+  }
+}
+
+async function sendFeedback(env, m, n, q, answers, today, now) {
   const lesson = await getLesson(env, n);
   const item = lesson.quiz[q];
   if (!item) return; // an old button from before the lesson was changed
@@ -148,7 +174,33 @@ async function answerQuiz(env, id, today, now) {
   if (n === today.lesson) await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
   const praise = score === of ? "Perfect score. Well done! 🌟" : score >= of * 0.6 ? "Nice one, well done! 👏" : "Good effort. Every try makes it stick. 💪";
   await sendText(env, `${feedback}\n\n*You scored ${score} out of ${of}.* ${praise}`, now);
+  if ((await activeQuiz(env, today))?.run === m[5]) await env.STORE.delete("active");
 }
+
+// ---------- a few friendly lines ----------
+const EARLY = [
+  "Relax, it's still early 😴 I start chatting at 8 AM, and today's lesson news comes with me.",
+  "Easy does it 🌅 I'll be right here at 8 AM with everything for today.",
+  "Good things come to those who wait ⏳ See you at 8 AM!",
+];
+const EARLY_DONE = [
+  "Love the energy! 💪 Your questions open at 8 AM. Send *Done* again then and they'll come right away.",
+  "Hold on, champ 😄 Quiz time starts at 8 AM. Send *Done* then and your questions will be on their way.",
+];
+const EARLY_TAP = [
+  "Hold that thought ⏳ Quizzes open at 8 AM. Send *Quiz* then and we'll go again.",
+];
+const IN_QUIZ = [
+  "Your questions are already on their way 👆 Just answer the one waiting above.",
+  "Relax, your quiz is right there above 👆 Pick A, B or C to keep going.",
+  "You're mid-quiz! 🧠 Answer the question above. Send *Quiz* if you'd rather start over.",
+];
+const FINISHED = [
+  "You're done for today! ✅ Enjoy the rest of your day. A new surprise lesson comes tomorrow.",
+  "All done for today 🎉 Rest that brain. I'll have something new for you tomorrow morning.",
+  "Today's lesson and quiz are finished ✅ Nothing more to do. See you tomorrow! 🌅",
+];
+const FINISHED_LESSON = "You're done for today ✅ Here's the app if you'd like to read it again:";
 
 async function handleMessage(env, msg, now) {
   // Every message from you reopens the free 24-hour window
@@ -156,27 +208,46 @@ async function handleMessage(env, msg, now) {
   const last = Number(await env.STORE.get("lastMessage")) || 0;
   if (at > last) await env.STORE.put("lastMessage", String(at));
 
+  // A message held up somewhere and delivered late (from before 8 AM, or another day) gets no answer now
+  if (dateOf(at) !== dateOf(now) || (awake(now) && !awake(at))) return;
+  if (msg.type === "reaction") return;
+
   const button = msg.interactive?.button_reply?.id;
   if (button === "keep") return sendText(env, "Got it! Your lessons will keep coming. 👍", now);
+  const text = (msg.text?.body || "").trim().toLowerCase();
+  const cmd = /^(done|quiz|lesson|help|hi|hello|start)\b[\s.!]*(\d+)?[\s.!]*$/.exec(text);
+  const [, word, number] = cmd || [];
+
+  // Before 8 AM: a short, friendly "it's early", and nothing about today's lesson
+  if (!awake(now)) {
+    if (word === "help") return sendText(env, HELP, now);
+    return sendText(env, pick(button ? EARLY_TAP : word === "done" || word === "quiz" ? EARLY_DONE : EARLY, now), now);
+  }
 
   const today = await getToday(env, now);
   if (button) return answerQuiz(env, button, today, now);
-  if (msg.type === "reaction") return;
-
-  const text = (msg.text?.body || "").trim().toLowerCase();
-  const cmd = /^(done|quiz|lesson|help|hi|hello|start)\b[\s.!]*(\d+)?[\s.!]*$/.exec(text);
-  if (!cmd) return sendText(env, `I didn't catch that.\n\n${HELP}`, now);
-  const [, word, number] = cmd;
   if (word === "help") return sendText(env, HELP, now);
+
+  const active = await activeQuiz(env, today);
+  const finished = today.lesson && !active && (await env.STORE.get(`result:${today.date}:${pad(today.lesson)}`));
 
   if (word === "done" || word === "quiz") {
     const n = number ? Number(number) : today.lesson;
     if (!n) return sendText(env, await lessonText(env, today, ""), now);
     const newest = Math.min(today.day, today.count);
     if (n < 1 || n > newest) return sendText(env, "That lesson is still a surprise! 🎁", now);
+    if (word === "done") {
+      // "Done" again doesn't restart anything. Only "Quiz" starts over on purpose.
+      if (active?.n === n) return sendText(env, pick(IN_QUIZ, now), now);
+      if (finished && n === today.lesson) return sendText(env, pick(FINISHED, now), now);
+    }
     if (word === "done" && n === today.lesson) await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
-    return startQuiz(env, n, now, word === "done" ? "Well done for reading! Quick quiz time.\n\n" : "");
+    return startQuiz(env, n, today, now, word === "done" ? "Well done for reading! Quick quiz time.\n\n" : "");
   }
+
+  if (active) return sendText(env, pick(IN_QUIZ, now), now);
+  if (finished) return sendText(env, word === "lesson" ? `${FINISHED_LESSON}\n\n${await appLink(env)}` : pick(FINISHED, now), now);
+  if (!cmd) return sendText(env, `I didn't catch that.\n\n${HELP}`, now);
   await sendText(env, await lessonText(env, today, "Hello! "), now);
   // No need to announce the lesson again at 8 AM
   if (today.lesson) await env.STORE.put(`sent:${today.date}:morning`, "1", { expirationTtl: 3 * 86400 });
@@ -202,20 +273,21 @@ export async function tick(env, now) {
   if (age >= WINDOW) return; // outside the free window: stay quiet, never pay
 
   const date = dateOf(now), minute = minuteOf(now);
+  const lessonDate = lessonDateOf(now); // the same as date from 7:50 on, so in every slot
 
   // The day before the first lesson, say so once (between 8 AM and 10 PM)
   if (minute >= 8 * 60 && minute < 22 * 60 && !(await env.STORE.get(`checked-start:${date}`))) {
     const today = await getToday(env, now);
     if (today.day === 0 && today.startDate) {
-      await sendText(env, "🚀 Daily Smart is up and running!\n\nYour first lesson arrives *tomorrow at 8 AM*, right here in this chat. Read it in the app, tap *I'm done*, and your questions will come to you here.\n\nSee you in the morning! 🌅", now);
+      await sendText(env, "🚀 Daily Smart is up and running!\n\nYour first lesson opens *tomorrow morning*, and I'll bring it to you right here in this chat at 8 AM. Read it in the app, tap *I'm done*, and your questions will come to you here.\n\nSee you in the morning! 🌅", now);
     }
     await env.STORE.put(`checked-start:${date}`, "1", { expirationTtl: 3 * 86400 });
   }
 
   const slot = SLOTS.find((s) => minute >= s.at && minute < s.at + s.late);
   if (slot) {
-    const key = `sent:${date}:${slot.name}`;
-    const [sent, done] = await Promise.all([env.STORE.get(key), env.STORE.get(`done:${date}`)]);
+    const key = `sent:${lessonDate}:${slot.name}`;
+    const [sent, done] = await Promise.all([env.STORE.get(key), env.STORE.get(`done:${lessonDate}`)]);
     if (!sent && !done) {
       const today = await getToday(env, now);
       if (today.lesson) {
@@ -262,8 +334,10 @@ async function webhook(request, env) {
       if (value.metadata?.phone_number_id !== env.PHONE_NUMBER_ID) continue;
       for (const msg of value.messages || []) {
         if (msg.from !== env.MY_NUMBER) { console.log("Ignored a message from another number"); continue; }
-        if (await env.STORE.get(`seen:${msg.id}`)) continue; // Meta sometimes delivers twice
-        await env.STORE.put(`seen:${msg.id}`, "1", { expirationTtl: 86400 });
+        // Each message is answered once, even if Meta delivers it again. It is marked before
+        // answering, so a failed reply is not retried (you can simply send it again).
+        if (await env.STORE.get(`seen:${msg.id}`)) continue;
+        await env.STORE.put(`seen:${msg.id}`, "1", { expirationTtl: 3 * 86400 });
         try {
           await handleMessage(env, msg, Date.now());
         } catch (e) {
@@ -282,13 +356,16 @@ async function doneFromApp(request, env) {
   const { lesson: n } = await request.json().catch(() => ({}));
   const today = await getToday(env, now);
   if (!Number.isInteger(n) || n < 1 || !today.lesson || n > Math.min(today.day, today.count)) return Response.json({ status: "bad-lesson" }, { status: 400 });
+  // The bot only chats from 8 AM, so the quiz can't be sent yet
+  if (!awake(now)) return Response.json({ status: "too-early" }, { status: 425 });
   const last = Number(await env.STORE.get("lastMessage")) || 0;
   if (now - last >= WINDOW) return Response.json({ status: "window-closed" }, { status: 409 });
-  const asked = `asked:${n}`;
-  if (await env.STORE.get(asked)) return Response.json({ status: "sent" }); // a double tap
-  await env.STORE.put(asked, "1", { expirationTtl: 60 });
+  // One quiz per lesson per day from the app; tapping again doesn't start it again
+  const asked = `asked:${today.date}:${n}`;
+  if ((await env.STORE.get(asked)) || (await activeQuiz(env, today))?.n === n) return Response.json({ status: "sent" });
+  await env.STORE.put(asked, "1", { expirationTtl: 2 * 86400 });
   try {
-    await startQuiz(env, n, now, "Well done for reading! Quick quiz time.\n\n");
+    await startQuiz(env, n, today, now, "Well done for reading! Quick quiz time.\n\n");
   } catch (e) {
     await env.STORE.delete(asked);
     throw e;

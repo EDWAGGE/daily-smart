@@ -22,7 +22,7 @@ const lesson = (n) => ({ title: `Lesson ${n}`, quiz: Array.from({ length: questi
 
 beforeEach(() => {
   mock.timers.reset();
-  mock.timers.enable({ apis: ["Date"], now: at("2026-12-21T07:00") });
+  mock.timers.enable({ apis: ["Date"], now: at("2026-12-21T09:00") });
   sent = []; count = 30; fail = false; questions = 3;
   config = { startDate: "2026-12-21" };
   env = { STORE: new FakeKV(), SITE_URL: "https://site.test/x", GRAPH_URL: "https://graph.test/v1", PHONE_NUMBER_ID: "111", MY_NUMBER: ME, APP_SECRET: SECRET, VERIFY_TOKEN: "vt", ACCESS_TOKEN: "t" };
@@ -84,7 +84,7 @@ test("the app's done is refused for strangers, future lessons and a closed windo
   assert.equal((await fromApp("/done", key, { lesson: 5 })).status, 400);
   fail = true; assert.equal((await fromApp("/done", key, { lesson: 1 })).status, 502);
   fail = false; assert.equal((await fromApp("/done", key, { lesson: 1 })).status, 200, "can try again after a failure");
-  goTo("2026-12-22T08:00"); assert.equal((await fromApp("/done", key, { lesson: 2 })).status, 409);
+  goTo("2026-12-22T10:00"); assert.equal((await fromApp("/done", key, { lesson: 2 })).status, 409);
   assert.equal(sent.length, 1);
 });
 
@@ -135,11 +135,12 @@ test("future lessons stay secret, old ones can be quizzed", async () => {
 });
 
 test("review day brings back the lowest score, and stays the same all day", async () => {
-  count = 3; goTo("2026-12-25T07:00");
+  count = 3; goTo("2026-12-25T09:00");
   for (const [d, n, score] of [["21", 1, 3], ["22", 2, 1], ["23", 3, 2]]) await env.STORE.put(`result:2026-12-${d}:000${n}`, "1", { metadata: { score, of: 3 } });
   await say("lesson"); assert.match(body(sent[0]), /review day[^]*Lesson 2/);
   await say("done"); await tap(0); await tap(1); await tap(2);
-  await say("lesson"); assert.match(body(sent.at(-1)), /Lesson 2/);
+  await say("lesson"); assert.match(body(sent.at(-1)), /done for today/);
+  assert.equal(await env.STORE.get("review:2026-12-25"), "2");
 });
 
 test("a 12-question quiz keeps count from start to finish", async () => {
@@ -179,9 +180,9 @@ test("an old quiz button can't open a lesson before its day", async () => {
 
 test("the day before the start, it announces itself once and sends nothing else", async () => {
   goTo("2026-12-20T18:40"); await say("help"); sent = [];
-  await tickAt("2026-12-20T18:45"); assert.equal(sent.length, 1); assert.match(body(sent[0]), /tomorrow at 8 AM/);
+  await tickAt("2026-12-20T18:45"); assert.equal(sent.length, 1); assert.match(body(sent[0]), /tomorrow morning[^]*8 AM/);
   await tickAt("2026-12-20T19:00"); assert.equal(sent.length, 1, "no reminder before the first lesson");
-  await say("done"); assert.match(body(sent[1]), /arrives tomorrow/);
+  await say("done"); assert.match(body(sent[1]), /first lesson is tomorrow[^]*8 AM/);
   await tickAt("2026-12-21T08:00"); assert.match(body(sent[2]), /Good morning.*Lesson 1/);
 });
 
@@ -200,4 +201,108 @@ test("messages fit WhatsApp's limits with the real lessons", async () => {
     assert.ok(long <= 1024, `${f} quiz text is too long for WhatsApp`);
     for (const q of quiz) assert.ok(q.options.length === 3 && q.answer >= 0 && q.answer <= 2, f);
   }
+});
+
+const EARLY = /early|8 AM/;
+const noSpoiler = (m) => assert.doesNotMatch(body(m), /Lesson \d|#key=|Question/);
+
+test("before 8 AM it answers every message with a friendly 'it's early', and reveals nothing", async () => {
+  goTo("2026-12-20T20:00"); await say("help"); sent = [];
+  for (const t of ["00:10", "06:00", "07:55"]) {
+    goTo(`2026-12-21T${t}`);
+    await say("hi"); await say("done"); await say("quiz 1"); await say("lesson"); await say("what's up");
+    await post({ type: "interactive", interactive: { button_reply: { id: "quiz:1:0::1:abc" } } });
+    await post({ type: "reaction", reaction: { emoji: "👍" } });
+  }
+  assert.equal(sent.length, 18, "one reply per message, none for reactions");
+  for (const m of sent) { assert.match(body(m), EARLY); noSpoiler(m); }
+  assert.match(body(sent[1]), /Send \*Done\* again/);
+  assert.match(body(sent[5]), /Quizzes open at 8 AM/);
+  assert.equal(await env.STORE.get("answered:abc:0"), null, "an early tap answers nothing");
+  assert.equal(await env.STORE.get("sent:2026-12-21:morning"), null, "an early hi doesn't stop the 8 AM message");
+  assert.equal(await env.STORE.get("done:2026-12-21"), null, "an early done doesn't stop the reminders");
+  assert.equal(Number(await env.STORE.get("lastMessage")), at("2026-12-21T07:55"), "the free window still moves");
+  // the 8 AM message goes out as usual, and from then on it chats
+  await tickAt("2026-12-21T08:00"); assert.match(body(sent[18]), /Good morning.*Lesson 1/);
+  goTo("2026-12-21T08:01"); await say("done"); assert.match(body(sent[19]), /Question 1/);
+});
+
+test("help still works before 8 AM", async () => {
+  goTo("2026-12-21T06:00"); await say("help"); assert.match(body(sent[0]), /Here's what I understand/);
+});
+
+test("a message sent before 8 but delivered after 8 is not answered later", async () => {
+  goTo("2026-12-21T08:02");
+  await post({ type: "text", text: { body: "done" }, timestamp: String(at("2026-12-21T07:58") / 1000) });
+  await post({ type: "text", text: { body: "hi" }, timestamp: String(at("2026-12-20T21:00") / 1000) });
+  assert.equal(sent.length, 0);
+  assert.equal(Number(await env.STORE.get("lastMessage")), at("2026-12-21T07:58"));
+  await tickAt("2026-12-21T08:15"); assert.match(body(sent[0]), /Good morning/);
+});
+
+test("the app's I'm done before 8 AM sends nothing", async () => {
+  await say("lesson"); const key = keyIn(body(sent[0])); sent = [];
+  goTo("2026-12-22T07:52");
+  const r = await fromApp("/done", key, { lesson: 2 });
+  assert.equal(r.status, 425); assert.equal((await r.json()).status, "too-early");
+  assert.equal((await fromApp("/done", key, { lesson: 1 })).status, 425);
+  assert.equal(sent.length, 0);
+  goTo("2026-12-22T08:00"); assert.equal((await fromApp("/done", key, { lesson: 2 })).status, 200);
+  assert.match(body(sent[0]), /Question 1/);
+});
+
+test("the app's progress still treats 00:00 to 7:50 as yesterday's lesson day", async () => {
+  count = 3; goTo("2026-12-25T09:00");
+  for (const [d, n, score] of [["21", 1, 3], ["22", 2, 1], ["23", 3, 2]]) await env.STORE.put(`result:2026-12-${d}:000${n}`, "1", { metadata: { score, of: 3 } });
+  await say("lesson"); const key = keyIn(body(sent[0]));
+  await env.STORE.put("result:2026-12-25:0002", "1", { metadata: { score: 3, of: 3 } });
+  goTo("2026-12-26T06:00");
+  assert.deepEqual((await (await fromApp("/progress", key)).json()).review, { date: "2026-12-25", lesson: 2 });
+  goTo("2026-12-26T08:00"); await say("lesson"); assert.match(body(sent.at(-1)), /review day[^]*Lesson 3/);
+});
+
+test("mid-quiz, done and chat don't restart it; quiz does on purpose", async () => {
+  await say("done"); assert.match(body(sent[0]), /Question 1/);
+  await say("done"); assert.match(body(sent[1]), /answer|above/i);
+  await say("hi"); assert.match(body(sent[2]), /answer|above/i);
+  assert.equal(sent.length, 3);
+  sent.pop(); sent.pop(); // the old buttons above still work
+  await tap(0); assert.match(body(sent.at(-1)), /Question 2/);
+  await say("quiz"); assert.match(body(sent.at(-1)), /^\*Question 1 of 3/, "Quiz starts over");
+});
+
+test("after finishing, done and chat get a 'done for today' reply", async () => {
+  await say("done"); await tap(0); await tap(1); await tap(2);
+  assert.match(body(sent.at(-1)), /3 out of 3/); const n = sent.length;
+  await say("done"); assert.match(body(sent[n]), /done for today|finished|All done/i);
+  await say("hello there"); assert.match(body(sent[n + 1]), /done for today|finished|All done/i);
+  await say("Done 1"); assert.match(body(sent[n + 2]), /done for today|finished|All done/i);
+  for (const m of sent.slice(n)) noSpoiler(m);
+  await say("quiz"); assert.match(body(sent.at(-1)), /Question 1/, "a deliberate retake still works");
+  await say("help"); assert.match(body(sent.at(-1)), /Here's what I understand/);
+});
+
+test("the app's I'm done never starts the quiz twice, even after a WhatsApp done", async () => {
+  await say("lesson"); const key = keyIn(body(sent[0])); sent = [];
+  await say("done"); assert.equal(sent.length, 1);
+  assert.equal((await fromApp("/done", key, { lesson: 1 })).status, 200);
+  assert.equal(sent.length, 1, "quiz already running");
+  goTo("2026-12-21T15:00");
+  await fromApp("/done", key, { lesson: 1 }); await fromApp("/done", key, { lesson: 1 });
+  assert.equal(sent.length, 1);
+});
+
+test("a repeated delivery is answered once, even hours later", async () => {
+  await say("hi", { id: "wamid.1" }); goTo("2026-12-21T20:00"); await say("hi", { id: "wamid.1" });
+  assert.equal(sent.length, 1);
+});
+
+test("if a quiz answer can't be sent, the same tap works again", async () => {
+  await say("done"); fail = true; await tap(0); assert.equal(sent.length, 1);
+  fail = false; await tap(0); assert.match(body(sent[1]), /Correct[^]*Question 2/);
+  await tap(0); assert.equal(sent.length, 3, "now it counts");
+});
+
+test("the day before the start, saying hi after midnight on day 1 is friendly", async () => {
+  goTo("2026-12-20T10:00"); await say("hi"); assert.match(body(sent[0]), /first lesson is tomorrow[^]*8 AM/);
 });
