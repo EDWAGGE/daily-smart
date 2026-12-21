@@ -220,3 +220,93 @@ h3.section::after{content:"";flex:1;height:4px;border-radius:2px;background:line
 .mempty li{margin-bottom:6px}
 
 @media(prefers-reduced-motion:reduce){.cue::after{animation:none}.readpill{transition:none}}
+
+/* ================= PROPOSAL (mock-up only) ================= */
+/* 1. one main accent colour; lesson colours only on lesson cards (library tiles + lesson cover) */
+:root{--accent:#d9381e;--ui:var(--head)}
+/* 3. two fonts only: heading (Bricolage Grotesque) for UI + headings, reading (Source Serif 4) for lesson text */
+body{font-family:var(--ui);font-weight:400}
+.mast .word,.mast .date{font-family:var(--ui)}
+nav button,.big,.opt,.picks button,.selbar,.selbar button,.mrow button,.mopen,.marks summary b,.mgroup .k{font-family:var(--ui)}
+.marks summary b,.mgroup .k{font:700 14px/1.3 var(--ui)}
+
+/* 5. slimmer header: one line, no rainbow stripe */
+.stripe{display:none}
+.mast{border-bottom:1px solid #000}
+.mast-in{padding:8px 16px;gap:10px}
+.mast .logo{width:28px;height:28px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.word{font-size:20px}
+.word span{color:var(--accent)}
+.date{margin:0;font-size:13px;font-weight:500;color:#bdb3a7}
+
+/* tabs: one accent, flat underline instead of coloured pills */
+nav{border-radius:0;border:0;border-bottom:1px solid var(--line);background:none;padding:0;gap:0;margin:0 0 18px}
+nav button{border-radius:0;font-weight:700;color:var(--soft);border-bottom:3px solid transparent}
+nav button[aria-current=page],#nav-today[aria-current=page],#nav-library[aria-current=page],#nav-progress[aria-current=page],#nav-bookmarks[aria-current=page]{background:none;color:var(--ink);border-bottom-color:var(--accent)}
+
+/* 4. tabs move to a bottom bar on phones */
+@media(max-width:600px){
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;background:var(--panel);border-top:1px solid var(--line);border-bottom:0;padding:0 0 env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+  nav button{font-size:13px;min-height:56px;padding:0 4px;border-bottom:0;border-top:3px solid transparent}
+  nav button[aria-current=page],#nav-today[aria-current=page],#nav-library[aria-current=page],#nav-progress[aria-current=page],#nav-bookmarks[aria-current=page]{border-top-color:var(--accent);color:var(--accent)}
+  main{padding-bottom:90px}
+  #view{padding-top:16px}
+  .selbar{bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+
+/* app chrome uses the accent */
+.big{background:var(--accent);box-shadow:none;border-radius:10px;font-weight:700}
+.big:active{transform:none}
+h3.section::after,.mhead::after{background:var(--line);height:1px}
+h3.section,.mhead{font-weight:800}
+.empty{border-top:4px solid var(--accent);border-radius:12px}
+.empty.mempty{border-top-color:var(--accent)}
+.stat,.stat:nth-child(1),.stat:nth-child(2),.stat:nth-child(3){background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.stat b{color:var(--accent)}
+.tile{border-radius:12px;box-shadow:none}
+.tb{border-top:0}
+.tile .s{font-weight:700}
+.tile.locked{background:var(--panel);border:1px dashed var(--line)}
+.mgroup,.marks{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px}
+.mopen{background:var(--accent)}
+.readbar i{background:var(--accent)}
+
+/* inside a lesson: neutral page + the one accent; lesson colour stays on the cover */
+.story{--hl:var(--accent)}
+.cover .tag{background:#fff;color:#1d1a17;font-weight:700;border-radius:4px}
+.cue{color:#fff;font-weight:700}
+.standfirst{background:var(--bg);color:var(--ink)}
+.standfirst p{border-left:4px solid var(--accent);font-weight:600;font-family:var(--read)}
+/* 2. at most one tinted band per lesson: chapter bands are plain, only the recap is tinted */
+.band,.b1,.b2,.b3{--tint:var(--bg);border-top:1px solid var(--line)}
+.band:has(.recap){--tint:light-dark(color-mix(in oklab,var(--accent) 7%,var(--bg)),color-mix(in oklab,var(--accent) 10%,var(--bg)))}
+.kicker{color:var(--accent);font-weight:700}
+.kicker i{background:none;color:var(--accent);padding:0;font-size:13.5px}
+.kicker::after{display:none}
+.text b{background:linear-gradient(transparent 62%,color-mix(in oklab,var(--accent) 22%,transparent) 0)}
+.lead>p:first-child::first-letter{color:var(--accent)}
+.story figcaption{border-left-color:var(--accent)}
+.bigline{color:var(--ink)}
+.bigline::before{background:var(--accent);height:4px;width:48px}
+.number{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.number::after{display:none}
+.number b{color:var(--accent)}
+.fact{background:var(--panel);color:var(--ink);box-shadow:none;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px}
+.label{background:var(--accent)}
+.steps li{border-bottom:1px solid var(--line);border-radius:12px}
+.steps i{background:var(--accent)}
+.timeline{border-left-color:var(--accent)}
+.timeline li::before{background:var(--bg);border-color:var(--accent)}
+.compare{border:1px solid var(--line);border-radius:12px}
+.cmp i,.cmp:nth-child(odd) i{background:var(--accent)}
+.myth{border-radius:12px}
+.myth>div{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.myth>div+div{background:var(--panel);border-left:4px solid var(--accent)}
+.myth>div:first-child p{text-decoration-color:var(--accent)}
+.guess{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.picks button{background:var(--bg);border:1px solid var(--line);font-weight:600}
+.recap li,.recap li:nth-child(2),.recap li:nth-child(3),.recap li:nth-child(4){--k:var(--accent);border-radius:10px;border-left-width:4px;font-weight:600}
+.finish{background:var(--night)}
+.finish .big{background:var(--accent);color:#fff}
+#view:has(.story){padding-top:0!important}
