@@ -188,7 +188,7 @@ const EARLY_DONE = [
   "Hold on, champ 😄 Quiz time starts at 8 AM. Send *Done* then and your questions will be on their way.",
 ];
 const EARLY_TAP = [
-  "Hold that thought ⏳ Quizzes open at 8 AM. Send *Quiz* then and we'll go again.",
+  "Hold that thought ⏳ Quizzes open at 8 AM. Tap your answer again then and we'll carry on.",
 ];
 const IN_QUIZ = [
   "Your questions are already on their way 👆 Just answer the one waiting above.",
@@ -221,7 +221,16 @@ async function handleMessage(env, msg, now) {
   // Before 8 AM: a short, friendly "it's early", and nothing about today's lesson
   if (!awake(now)) {
     if (word === "help") return sendText(env, HELP, now);
-    return sendText(env, pick(button ? EARLY_TAP : word === "done" || word === "quiz" ? EARLY_DONE : EARLY, now), now);
+    if (button) return sendText(env, pick(EARLY_TAP, now), now);
+    if (word !== "done" && word !== "quiz") return sendText(env, pick(EARLY, now), now);
+    // At 8 a plain "Done" means the new day's lesson. Between midnight and 7:50 you still mean
+    // yesterday's, so name its number (unless you already finished it).
+    let n = number;
+    if (!n && lessonDateOf(now) !== dateOf(now)) {
+      const today = await getToday(env, now).catch(() => ({}));
+      if (today.lesson && !(await env.STORE.get(`result:${today.date}:${pad(today.lesson)}`))) n = today.lesson;
+    }
+    return sendText(env, pick(EARLY_DONE, now).replace("*Done*", n ? `*Done ${Number(n)}*` : "*Done*"), now);
   }
 
   const today = await getToday(env, now);

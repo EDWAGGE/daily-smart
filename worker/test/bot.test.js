@@ -306,3 +306,41 @@ test("if a quiz answer can't be sent, the same tap works again", async () => {
 test("the day before the start, saying hi after midnight on day 1 is friendly", async () => {
   goTo("2026-12-20T10:00"); await say("hi"); assert.match(body(sent[0]), /first lesson is tomorrow[^]*8 AM/);
 });
+
+test("reading late: after midnight the bot names yesterday's lesson, and it still works after 8", async () => {
+  goTo("2026-12-21T22:00"); await say("hi"); sent = [];
+  goTo("2026-12-22T06:00"); await say("done");
+  assert.match(body(sent[0]), /\*Done 1\*/, "a plain Done at 8 would mean lesson 2"); noSpoiler(sent[0]);
+  goTo("2026-12-22T07:55"); await say("done"); assert.match(body(sent[1]), /\*Done\* /, "from 7:50 Done means the new lesson");
+  goTo("2026-12-22T08:05"); await say("Done 1"); assert.match(body(sent[2]), /Question 1/);
+  await tap(0); await tap(1); await tap(2); assert.match(body(sent.at(-1)), /3 out of 3/);
+  assert.equal(await env.STORE.get("done:2026-12-22"), null, "lesson 2's reminders still come");
+});
+
+test("a quiz started before midnight carries on after 8 with the same buttons", async () => {
+  goTo("2026-12-21T23:50"); await say("done"); await tap(0);
+  const question2 = sent.at(-1);
+  goTo("2026-12-22T00:10"); sent.push(question2); await tap(1);
+  assert.match(body(sent.at(-1)), /Tap your answer again/); noSpoiler(sent.at(-1));
+  goTo("2026-12-22T08:10"); sent.push(question2); await tap(1);
+  assert.match(body(sent.at(-1)), /Correct[^]*Question 3/);
+  await tap(2); assert.match(body(sent.at(-1)), /3 out of 3/);
+  assert.ok(await env.STORE.get("result:2026-12-22:0001"));
+  goTo("2026-12-22T09:00"); await say("done"); assert.match(body(sent.at(-1)), /Question 1/, "Done now means lesson 2");
+});
+
+test("after midnight, a lesson already finished isn't named again", async () => {
+  goTo("2026-12-21T21:00"); await say("done"); await tap(0); await tap(1); await tap(2);
+  goTo("2026-12-22T06:00"); await say("done"); assert.doesNotMatch(body(sent.at(-1)), /Done \d/);
+});
+
+test("today's real timeline: last message 23:18 the night before", async () => {
+  goTo("2026-12-20T23:18"); await say("hi"); sent = [];
+  await tickAt("2026-12-21T08:00"); await tickAt("2026-12-21T12:00"); await tickAt("2026-12-21T19:00");
+  assert.equal(sent.length, 3, "morning, noon and 7 PM all go out");
+  await tickAt("2026-12-21T22:15"); assert.equal(sent.length, 3);
+  await tickAt("2026-12-21T22:30"); assert.match(body(sent[3]), /Tap 👍/);
+  await tickAt("2026-12-22T08:00"); assert.equal(sent.length, 4, "no tap: tomorrow's 8 AM message can't be sent free");
+  goTo("2026-12-22T09:30"); await tap(0); assert.match(body(sent[4]), /Got it/);
+  await tickAt("2026-12-22T09:45"); assert.match(body(sent[5]), /Good morning.*Lesson 2/, "a late tap still brings the morning message before 11");
+});

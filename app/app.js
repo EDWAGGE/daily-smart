@@ -236,7 +236,7 @@ async function tellBot(n){
   try{const r=await askBot("/done",{method:"POST",body:JSON.stringify({lesson:n})});ok=r.ok;early8=r.status===425}catch(e){console.warn("Could not reach the bot")}
   if(!b.isConnected)return; // you moved to another screen
   if(ok){b.textContent="Done! ✓";note.textContent="Your quiz is waiting in WhatsApp.";return}
-  if(early8){b.disabled=false;b.textContent="I'm done for today";note.textContent="Your quiz opens at 8 AM. Tap I'm done again then.";return}
+  if(early8){b.disabled=false;b.textContent="I'm done for today";note.textContent=early?"Your quiz opens at 8 AM. Then find this lesson in your Library and tap I'm done again.":"Your quiz opens at 8 AM. Tap I'm done again then.";return}
   note.remove();
   b.outerHTML=`<p class="note">WhatsApp didn't get that. Tap once more to send it yourself.</p>`+whatsappButton(n);
 }
