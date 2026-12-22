@@ -88,6 +88,41 @@ test("the app's done is refused for strangers, future lessons and a closed windo
   assert.equal(sent.length, 1);
 });
 
+const doneNoKey = (lesson) => bot.fetch(new Request("https://bot.test/done", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lesson }) }), env);
+
+test("I'm done works from a device without the private link, for today's lesson, once a day", async () => {
+  await say("hi"); sent = [];
+  goTo("2026-12-21T10:00");
+  const r = await doneNoKey(1);
+  assert.equal(r.status, 200); assert.equal(r.headers.get("Access-Control-Allow-Origin"), "https://site.test");
+  assert.equal(sent.length, 1); assert.match(body(sent[0]), /Question 1/);
+  assert.ok(sent.every((m) => m.to === ME), "only ever the owner's number");
+  for (let i = 0; i < 20; i++) assert.equal((await doneNoKey(1)).status, 200);
+  assert.equal(sent.length, 1, "a stranger hammering the address sends nothing more");
+  await tickAt("2026-12-21T12:00"); assert.equal(sent.length, 1, "no reminders after done");
+});
+
+test("I'm done without the link: locked, older, early, closed-window and finished days send nothing", async () => {
+  await say("hi"); sent = [];
+  assert.equal((await doneNoKey(2)).status, 403, "tomorrow's lesson is locked");
+  assert.equal((await doneNoKey("1")).status, 400);
+  goTo("2026-12-22T07:55"); assert.equal((await doneNoKey(2)).status, 425, "before 8 AM");
+  goTo("2026-12-22T08:30"); await say("help"); sent = [];
+  goTo("2026-12-22T09:00"); assert.equal((await doneNoKey(1)).status, 403, "an older lesson needs the link");
+  assert.equal(sent.length, 0);
+  goTo("2026-12-23T10:00"); assert.equal((await doneNoKey(3)).status, 409, "outside WhatsApp's free window");
+  assert.equal(sent.length, 0);
+  // finished in WhatsApp already: nothing is sent again
+  await say("done"); await tap(0); await tap(1); await tap(2); const n = sent.length;
+  const r = await doneNoKey(3); assert.equal((await r.json()).status, "finished"); assert.equal(sent.length, n);
+});
+
+test("I'm done without the link can be tried again after a failure", async () => {
+  await say("hi"); sent = []; fail = true;
+  assert.equal((await doneNoKey(1)).status, 502); assert.equal(sent.length, 0);
+  fail = false; assert.equal((await doneNoKey(1)).status, 200); assert.equal(sent.length, 1);
+});
+
 test("never sends outside the 24-hour window", async () => {
   await tickAt("2026-12-21T08:00"); assert.equal(sent.length, 0, "never messaged");
   goTo("2026-12-21T09:00"); await say("help"); sent = [];
@@ -365,6 +400,17 @@ test("bookmarks: save, list on another device, delete, and strangers are refused
     assert.equal(r.status, 401); assert.equal((await r.json()).marks, undefined);
   }
   assert.equal((await (await fromApp("/marks", key)).json()).marks["1"].items.length, 1, "the stranger deleted nothing");
+  // no key at all is refused too: the open door is only for I'm done
+  const bare = await bot.fetch(new Request("https://bot.test/marks"), env);
+  assert.equal(bare.status, 401);
+});
+
+test("highlights keep their place in the lesson; a bad place is simply dropped", async () => {
+  await say("hi"); const key = keyIn(body(sent[0]));
+  await fromApp("/marks", key, { lesson: 1, id: "hl0001", text: "Some words", at: "2026-12-21T08:30:00.000Z", pos: 120 });
+  await fromApp("/marks", key, { lesson: 1, id: "hl0002", text: "Other words", at: "2026-12-21T08:31:00.000Z", pos: -4 });
+  const items = (await (await fromApp("/marks", key)).json()).marks["1"].items;
+  assert.equal(items[0].pos, 120); assert.equal("pos" in items[1], false);
 });
 
 test("bookmarks: locked lessons, very long text and bad data are refused", async () => {

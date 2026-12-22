@@ -383,7 +383,41 @@ async function doneFromApp(request, env) {
   return Response.json({ status: "sent" });
 }
 
-async function fromApp(request, env, handler) {
+// "I'm done" from a phone or computer that wasn't opened from your WhatsApp link (so it has no
+// private key). It is kept very narrow, because anyone could find this address:
+// - it only ever messages your own number (like everything the bot sends),
+// - only for today's lesson, only from 8 AM, only inside WhatsApp's free 24-hour window,
+// - and at most once a day: after the first quiz goes out, every other call changes nothing.
+async function doneFromAnywhere(request, env) {
+  const now = Date.now();
+  const { lesson: n } = await request.json().catch(() => ({}));
+  if (!Number.isInteger(n) || n < 1) return Response.json({ status: "bad-lesson" }, { status: 400 });
+  if (!awake(now)) return Response.json({ status: "too-early" }, { status: 425 });
+  // Checked first, so repeated calls cost only one quick read and never send anything
+  const once = `public-done:${lessonDateOf(now)}`;
+  if (await env.STORE.get(once)) return Response.json({ status: "sent" });
+  const last = Number(await env.STORE.get("lastMessage")) || 0;
+  if (now - last >= WINDOW) return Response.json({ status: "window-closed" }, { status: 409 });
+  const today = await getToday(env, now);
+  // Older lessons need the private link; locked ones are never allowed
+  if (!today.lesson || n !== today.lesson) return Response.json({ status: "needs-link" }, { status: 403 });
+  if (await env.STORE.get(`result:${today.date}:${pad(n)}`)) return Response.json({ status: "finished" });
+  const asked = `asked:${today.date}:${n}`;
+  if ((await env.STORE.get(asked)) || (await activeQuiz(env, today))?.n === n) return Response.json({ status: "sent" });
+  await env.STORE.put(once, "1", { expirationTtl: 2 * 86400 });
+  await env.STORE.put(asked, "1", { expirationTtl: 2 * 86400 });
+  try {
+    await startQuiz(env, n, today, now, "Well done for reading! Quick quiz time.\n\n");
+  } catch (e) {
+    await env.STORE.delete(once);
+    await env.STORE.delete(asked);
+    throw e;
+  }
+  await env.STORE.put(`done:${today.date}`, "1", { expirationTtl: 3 * 86400 });
+  return Response.json({ status: "sent" });
+}
+
+async function fromApp(request, env, handler, open = null) {
   const headers = {
     "Access-Control-Allow-Origin": new URL(env.SITE_URL).origin,
     "Access-Control-Allow-Headers": "Authorization, Content-Type",
@@ -392,9 +426,12 @@ async function fromApp(request, env, handler) {
   };
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
   let res;
-  if (!env.APP_SECRET || request.headers.get("Authorization") !== `Bearer ${await appKey(env)}`) {
+  // No key at all: only the narrow version of this request, if there is one
+  if (open && !request.headers.get("Authorization")) handler = open;
+  else if (!env.APP_SECRET || request.headers.get("Authorization") !== `Bearer ${await appKey(env)}`) {
     res = Response.json({ status: "not-allowed" }, { status: 401 });
-  } else {
+  }
+  if (!res) {
     try {
       res = await handler(request, env);
     } catch (e) {
@@ -436,7 +473,9 @@ async function saveMark(request, env) {
   if (typeof b.title === "string" && b.title) g.title = b.title.slice(0, 200);
   if (g.items.some((x) => x.id === b.id || x.text === text)) return Response.json({ status: "saved" }); // sent twice
   if (Object.values(marks).reduce((a, x) => a + x.items.length, 0) >= MARKS_MAX) return Response.json({ status: "full" }, { status: 413 });
-  g.items.push({ id: b.id, text, at: new Date(Date.parse(b.at)).toISOString() });
+  // pos: where in the lesson the words were highlighted, so the same spot lights up on every device
+  const pos = Number.isInteger(b.pos) && b.pos >= 0 && b.pos < 1e6 ? { pos: b.pos } : {};
+  g.items.push({ id: b.id, text, at: new Date(Date.parse(b.at)).toISOString(), ...pos });
   await env.STORE.put("marks", JSON.stringify(marks));
   return Response.json({ status: "saved" });
 }
@@ -463,7 +502,7 @@ export default {
     }
     if (url.pathname === "/webhook" && request.method === "POST") return webhook(request, env);
     if (url.pathname === "/progress" && ["GET", "OPTIONS"].includes(request.method)) return fromApp(request, env, progress);
-    if (url.pathname === "/done" && ["POST", "OPTIONS"].includes(request.method)) return fromApp(request, env, doneFromApp);
+    if (url.pathname === "/done" && ["POST", "OPTIONS"].includes(request.method)) return fromApp(request, env, doneFromApp, doneFromAnywhere);
     if (url.pathname === "/marks" && ["GET", "OPTIONS"].includes(request.method)) return fromApp(request, env, listMarks);
     if (url.pathname === "/marks" && request.method === "POST") return fromApp(request, env, saveMark);
     if (url.pathname === "/marks/delete" && ["POST", "OPTIONS"].includes(request.method)) return fromApp(request, env, deleteMark);

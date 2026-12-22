@@ -90,15 +90,19 @@ async function syncProgress(){
 }
 
 // ---------- screens ----------
+// With the bot set up, "I'm done" always asks the bot directly, from any phone or computer.
+// No WhatsApp is needed on this device: the bot sends the quiz to your number by itself.
 function doneButton(n){
-  if(!config.botNumber||linked())return `<button class="big" id="done-btn">I'm done for today</button><p class="note" id="done-note" role="status"></p>`;
-  return whatsappButton(n);
+  if(config.botUrl||!config.botNumber)return `<button class="big" id="done-btn">I'm done for today</button><p class="note" id="done-note" role="status"></p>`;
+  return whatsappButton(n,true);
 }
-// Backup: used when the app wasn't opened from the bot's link, or the bot can't message first
-function whatsappButton(n){
+// Backup only: a small link that opens WhatsApp, shown when the bot really couldn't be asked
+function whatsappButton(n,big=false){
   // before 7:50 a plain "Done" would mean the lesson that isn't open yet, so send the number
   const text=n===todaysLesson()&&!early?"Done":"Done "+n;
-  return `<a class="big" id="done-link" href="https://wa.me/${config.botNumber}?text=${encodeURIComponent(text)}">I'm done for today</a><p class="note">This opens WhatsApp. Press send and your quiz will arrive there.</p>`;
+  const href=`https://wa.me/${config.botNumber}?text=${encodeURIComponent(text)}`;
+  if(big)return `<a class="big" id="done-link" href="${href}">I'm done for today</a><p class="note">This opens WhatsApp. Press send and your quiz will arrive there.</p>`;
+  return config.botNumber?`<a class="backup" id="done-link" href="${href}" target="_blank" rel="noopener">Or send “${text}” from WhatsApp yourself</a>`:"";
 }
 
 // ---------- the story: each lesson is a list of blocks, drawn one after another ----------
@@ -197,11 +201,11 @@ const marksOf=n=>marks[n]?.items||[];
 // only lessons that are already open, newest first
 const markedLessons=()=>Object.keys(marks).map(Number).filter(n=>n>=1&&n<=day&&marksOf(n).length).sort((a,b)=>b-a);
 async function sendMark(n,x){
-  const r=await askBot("/marks",{method:"POST",body:JSON.stringify({lesson:n,title:marks[n]?.title||"",id:x.id,text:x.text,at:x.at})});
+  const r=await askBot("/marks",{method:"POST",body:JSON.stringify({lesson:n,title:marks[n]?.title||"",id:x.id,text:x.text,at:x.at,pos:x.pos})});
   if(r.ok){delete x.pending;storeMarks()}
   return r.ok;
 }
-function addMark(n,text){
+function addMark(n,text,pos){
   text=text.replace(/[ \t\u00a0]+/g," ").replace(/\s*\n\s*/g,"\n").trim();
   if(text.length<2)return "short";
   let cut=false;if(text.length>MAXLEN){text=text.slice(0,MAXLEN).trimEnd()+"…";cut=true}
@@ -209,6 +213,7 @@ function addMark(n,text){
   if(L[n])g.title=L[n].title;
   if(g.items.some(x=>x.text===text))return "dup";
   const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,at:new Date().toISOString(),pending:true};
+  if(Number.isInteger(pos))item.pos=pos;
   g.items.push(item);
   if(!storeMarks()){g.items.pop();if(!g.items.length)delete marks[n];return "fail"}
   if(linked())sendMark(n,item).catch(()=>console.warn("Could not reach the bot, the bookmark will be sent later"));
@@ -255,13 +260,13 @@ function marksGroup(n,inLesson,open=false){
 function bookmarksView(){
   const ns=markedLessons(),total=ns.reduce((a,n)=>a+marksOf(n).length,0);
   const here=config.botUrl&&!linked()?` These are only on this device for now. Open the app from your WhatsApp link to keep them on all your devices.`:"";
-  if(!ns.length)return `<div class="empty mempty"><svg width="80" height="80" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#12a150"/><path d="M14 10h12v20l-6-5-6 5z" fill="#fff"/></svg><h2>No bookmarks yet</h2><p>Keep the bits you want to remember.</p><ol><li>While you read a lesson, select any words.</li><li>Tap <b>Save bookmark</b>.</li><li>Find them here, under the lesson's title.</li></ol></div>`;
+  if(!ns.length)return `<div class="empty mempty"><svg width="80" height="80" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#12a150"/><path d="M14 10h12v20l-6-5-6 5z" fill="#fff"/></svg><h2>No bookmarks yet</h2><p>Keep the bits you want to remember.</p><ol><li>While you read a lesson, select any words.</li><li>They light up like a highlighter pen and are saved straight away.</li><li>Find them here, under the lesson's title.</li></ol></div>`;
   return `<h3 class="mhead">Bookmarks</h3><p class="note mhint">${total} saved from ${ns.length} lesson${ns.length>1?"s":""}. Tap a title to see what you saved.${here}</p><div class="mgroups">${ns.map(n=>marksGroup(n,false)).join("")}</div>`;
 }
 // Redraw one lesson's bookmarks wherever they are on screen, keeping them open if they were
 function refreshMarks(n){
   const box=$("marks-box"),story=document.querySelector(".story");
-  if(box&&story&&+story.dataset.n===n){const was=box.querySelector("details")?.open;box.innerHTML=marksGroup(n,true,was)}
+  if(box&&story&&+story.dataset.n===n){const was=box.querySelector("details")?.open;box.innerHTML=marksGroup(n,true,was);paintHighlights(n)}
   // the Bookmarks tab: redraw it all (counts at the top, or the empty-page tip once the last one is gone)
   if(ui.view==="bookmarks"&&!story){
     const y=scrollY,open=document.querySelector(".mgroup[open]")?.dataset.marks;
@@ -276,37 +281,129 @@ async function copyText(t){
   document.body.append(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();return ok;
 }
 
-// The bar that slides up when you select words in a lesson
+// ---------- highlights: select words in a lesson and they light up, saved as a bookmark ----------
+// A highlight is a bookmark (same list, same syncing). To find it again we search the lesson's
+// words for it, ignoring spaces and line breaks. "pos" (where it started) picks the right one when
+// the same words appear twice. Older bookmarks without "pos" light up where they first appear.
+const NOHL="button,a,svg,script,style,.guess,#quiz-box,#marks-box,.finish,.readbar,.readpill,.covercredit,.credit,.cue";
+const BLOCK="p,li,h1,h2,h3,figcaption,aside,blockquote,header,section,div";
+const nows=s=>s.replace(/\s+/g,"");
+// Every letter you can highlight, in order: {s: all of them run together, nodes:[{node,start,offs}]}
+function indexStory(story){
+  const nodes=[];let s="";
+  const w=document.createTreeWalker(story,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest(NOHL)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  for(let t;(t=w.nextNode());){
+    const offs=[];let chars="";
+    for(let i=0;i<t.data.length;i++)if(!/\s/.test(t.data[i])){offs.push(i);chars+=t.data[i]}
+    if(offs.length){nodes.push({node:t,start:s.length,offs});s+=chars}
+  }
+  return {s,nodes};
+}
+// The selected letters, as a stretch [a, b) of that index
+function rangeToIdx(r,ix){
+  let a=null,b=null;
+  for(const e of ix.nodes){
+    if(!r.intersectsNode(e.node))continue;
+    const from=e.node===r.startContainer?r.startOffset:0,to=e.node===r.endContainer?r.endOffset:e.node.length;
+    e.offs.forEach((o,i)=>{if(o>=from&&o<to){if(a==null)a=e.start+i;b=e.start+i+1}});
+  }
+  return a==null?null:{a,b};
+}
+// Each piece of text inside [a, b): {node, from, to}
+function pieces(ix,a,b){
+  const out=[];
+  for(const e of ix.nodes){
+    const end=e.start+e.offs.length;if(end<=a||e.start>=b)continue;
+    const i0=Math.max(a,e.start)-e.start,i1=Math.min(b,end)-e.start;
+    out.push({node:e.node,from:e.offs[i0],to:e.offs[i1-1]+1});
+  }
+  return out;
+}
+// The words of [a, b) as you would read them: a line break between paragraphs
+function textOf(ix,a,b){
+  let out="",last=null,prev=null;
+  for(const p of pieces(ix,a,b)){
+    const blk=p.node.parentElement.closest(BLOCK);
+    // same paragraph: keep the space that sat between two pieces (e.g. before a bold word)
+    const gap=prev&&(/^\s/.test(prev.node.data.slice(prev.to))||/\s$/.test(p.node.data.slice(0,p.from)));
+    out+=(last?(blk!==last?"\n":gap?" ":""):"")+p.node.data.slice(p.from,p.to);last=blk;prev=p;
+  }
+  return out;
+}
+function paintHighlights(n){
+  const story=document.querySelector(".story");
+  if(!story||+story.dataset.n!==n)return;
+  story.querySelectorAll("mark.hl").forEach(m=>{const p=m.parentNode;m.replaceWith(...m.childNodes);p.normalize()});
+  for(const x of marksOf(n)){
+    const ix=indexStory(story),want=nows(x.text.replace(/…$/,""));
+    if(want.length<2)continue;
+    let best=-1;
+    for(let i=ix.s.indexOf(want);i>=0;i=ix.s.indexOf(want,i+1)){if(best<0||Math.abs(i-(x.pos??0))<Math.abs(best-(x.pos??0)))best=i;if(x.pos==null)break}
+    if(best<0)continue; // the lesson changed, or it was saved from somewhere we don't highlight: it stays in Bookmarks
+    for(const p of pieces(ix,best,best+want.length).reverse()){
+      const r=document.createRange();r.setStart(p.node,p.from);r.setEnd(p.node,p.to);
+      const m=document.createElement("mark");m.className="hl";m.dataset.hl=x.id;r.surroundContents(m);
+    }
+  }
+}
+
+// The little bar at the bottom: "Saved to Bookmarks", or "Remove highlight" after tapping one
 const selbar=document.createElement("div");
 selbar.className="selbar";selbar.hidden=true;
-selbar.innerHTML=`<span id="sel-msg" role="status">Keep this for later?</span><button id="sel-save" type="button">Save bookmark</button>`;
+selbar.innerHTML=`<span id="sel-msg" role="status"></span><button id="sel-remove" type="button">Remove highlight</button>`;
 document.body.append(selbar);
-selbar.addEventListener("mousedown",e=>e.preventDefault()); // a computer mouse would clear the selection
-let pick=null,selTimer;
-const hideSelbar=()=>{clearTimeout(selTimer);selbar.hidden=true;selbar.classList.remove("done");pick=null};
+selbar.addEventListener("mousedown",e=>e.preventDefault());
+let selTimer,tapped=null;
+const hideSelbar=()=>{clearTimeout(selTimer);selbar.hidden=true;tapped=null;document.querySelectorAll("mark.hl.on").forEach(m=>m.classList.remove("on"))};
+const toast=(t,ms=2200)=>{hideSelbar();$("sel-msg").textContent=t;selbar.classList.add("done");selbar.hidden=false;selTimer=setTimeout(hideSelbar,ms)};
+
+// Selecting: with a mouse, the highlight goes on when you let go of the button. On a phone it goes on
+// when you stop adjusting the selection for a moment, or tap elsewhere to finish.
+let cand=null,idle,ptr="mouse",down=false;
+document.addEventListener("pointerdown",e=>{ptr=e.pointerType||"mouse";down=true},true);
+document.addEventListener("pointerup",e=>{down=false;if((e.pointerType||"mouse")==="mouse")setTimeout(commit,0)},true);
+document.addEventListener("pointercancel",()=>{down=false},true);
 document.addEventListener("selectionchange",()=>{
-  if(selbar.classList.contains("done"))return; // showing "Saved"
   const s=getSelection(),story=document.querySelector(".story");
-  const text=s&&!s.isCollapsed?s.toString().trim():"";
-  const okNode=nd=>{if(!nd||!story?.contains(nd))return false;const el=nd.nodeType===1?nd:nd.parentElement;return !el.closest("#quiz-box,#marks-box")};
-  clearTimeout(selTimer);
-  if(text.length>=2&&okNode(s.anchorNode)&&okNode(s.focusNode)){
-    pick={n:+story.dataset.n,text};
-    $("sel-msg").textContent="Keep this for later?";
-    selbar.hidden=false;
-  }else if(!selbar.hidden){
-    // on a phone, tapping the bar can clear the selection just before the tap lands, so wait a moment
-    selTimer=setTimeout(hideSelbar,700);
-  }
+  clearTimeout(idle);
+  if(!story||!s||s.isCollapsed||!s.rangeCount){if(cand&&ptr!=="mouse")commit();cand=null;return}
+  const ix=indexStory(story),hit=rangeToIdx(s.getRangeAt(0),ix);
+  if(!hit||hit.b-hit.a<2){cand=null;return}
+  cand={n:+story.dataset.n,...hit};
+  idle=setTimeout(()=>{if(!(down&&ptr==="mouse"))commit()},ptr==="mouse"?900:1500);
 });
-$("sel-save").addEventListener("click",()=>{
-  if(!pick)return;
-  const n=pick.n,r=addMark(n,pick.text);
-  clearTimeout(selTimer);selbar.classList.add("done");
-  $("sel-msg").textContent={ok:"Saved to Bookmarks ✓",cut:"Saved (shortened, it was very long) ✓",dup:"You already saved that",short:"Select a few more words",fail:"Couldn't save. This phone's storage may be full."}[r];
+function commit(){
+  clearTimeout(idle);
+  let c=cand;cand=null;
+  const story=document.querySelector(".story"),s=getSelection();
+  if(story&&s&&!s.isCollapsed&&s.rangeCount){ // read the selection as it is right now
+    const hit=rangeToIdx(s.getRangeAt(0),indexStory(story));
+    c=hit&&hit.b-hit.a>=2?{n:+story.dataset.n,...hit}:null;
+  }
+  if(!c||!story||+story.dataset.n!==c.n)return;
   try{getSelection().removeAllRanges()}catch(e){}
-  refreshMarks(n);
-  selTimer=setTimeout(hideSelbar,1800);
+  const ix=indexStory(story),ps=pieces(ix,c.a,c.b);
+  if(ps.every(p=>p.node.parentElement.closest("mark.hl")))return; // already highlighted
+  const r=addMark(c.n,textOf(ix,c.a,c.b),c.a);
+  refreshMarks(c.n);
+  toast({ok:"Highlighted and saved to Bookmarks ✓",cut:"Highlighted (the first part, it was very long) ✓",dup:"Already in your Bookmarks",short:"Select a few more words",fail:"Couldn't save. This phone's storage may be full."}[r]);
+}
+// Tapping a highlight offers one button to remove it (which removes the bookmark too)
+document.addEventListener("click",e=>{
+  const m=e.target.closest?.("mark.hl");
+  if(!m){if(tapped&&!selbar.contains(e.target))hideSelbar();return}
+  if(!getSelection().isCollapsed)return;
+  hideSelbar();
+  const story=m.closest(".story");tapped={n:+story.dataset.n,id:m.dataset.hl};
+  story.querySelectorAll(`mark.hl[data-hl="${tapped.id}"]`).forEach(x=>x.classList.add("on"));
+  $("sel-msg").textContent="In your Bookmarks";selbar.classList.remove("done");selbar.hidden=false;
+  selTimer=setTimeout(hideSelbar,6000);
+});
+$("sel-remove").addEventListener("click",()=>{
+  if(!tapped)return;
+  const {n,id}=tapped;
+  removeMark(n,id);refreshMarks(n);paintHighlights(n);
+  toast("Highlight removed",1500);
 });
 
 // Copy and delete buttons on a bookmark
@@ -383,10 +480,9 @@ function wireLesson(i){
     out.textContent=(pick===g.answer?"You got it! ":"Surprise! ")+g.reveal;out.hidden=false;
   });
   updateReadbar();
-  if(config.botNumber){ // the quiz happens in WhatsApp
-    if(linked())$("done-btn").onclick=()=>tellBot(i);
-    return;
-  }
+  paintHighlights(i);
+  if(config.botUrl){$("done-btn").onclick=()=>tellBot(i);return} // the quiz happens in WhatsApp
+  if(config.botNumber)return;
   const showQuiz=()=>{$("quiz-box").innerHTML=quizView(i)};
   $("done-btn").onclick=()=>{ui.quiz=i;showQuiz();$("quiz-box").scrollIntoView({behavior:"smooth",block:"start"})};
   if(ui.quiz===i)showQuiz();
@@ -394,16 +490,26 @@ function wireLesson(i){
 }
 
 // "I'm done": tell the bot, which sends the quiz to WhatsApp
+// It works with or without the private key from your WhatsApp link. Without it, the bot only
+// accepts today's lesson, once a day.
 async function tellBot(n){
   const b=$("done-btn"),note=$("done-note");
-  b.disabled=true;b.textContent="Telling WhatsApp…";
-  let ok=false,early8=false;
-  try{const r=await askBot("/done",{method:"POST",body:JSON.stringify({lesson:n})});ok=r.ok;early8=r.status===425}catch(e){console.warn("Could not reach the bot")}
+  b.disabled=true;b.textContent="Sending your quiz…";
+  const opts={method:"POST",body:JSON.stringify({lesson:n})};
+  const plain=()=>fetch(config.botUrl+"/done",{...opts,headers:{"Content-Type":"application/json"},cache:"no-store"});
+  let status=0,said="";
+  try{
+    let r=linked()?await askBot("/done",opts):await plain();
+    if(r.status===401&&linked())r=await plain(); // an old key: try the keyless way
+    status=r.status;said=(await r.json().catch(()=>({}))).status||"";
+  }catch(e){console.warn("Could not reach the bot")}
   if(!b.isConnected)return; // you moved to another screen
-  if(ok){b.textContent="Done! ✓";note.textContent="Your quiz is waiting in WhatsApp.";return}
-  if(early8){b.disabled=false;b.textContent="I'm done for today";note.textContent=early?"Your quiz opens at 8 AM. Then find this lesson in your Library and tap I'm done again.":"Your quiz opens at 8 AM. Tap I'm done again then.";return}
-  note.remove();
-  b.outerHTML=`<p class="note">WhatsApp didn't get that. Tap once more to send it yourself.</p>`+whatsappButton(n);
+  const again=t=>{b.disabled=false;b.textContent="I'm done for today";note.innerHTML=t};
+  if(status===200){b.textContent="Done! ✓";note.textContent=said==="finished"?"You've already finished today's quiz in WhatsApp.":"Your quiz is on its way to WhatsApp.";return}
+  if(status===425)return again(early?"Your quiz opens at 8 AM. Then find this lesson in your Library and tap I'm done again.":"Your quiz opens at 8 AM. Tap I'm done again then.");
+  if(status===409)return again(`WhatsApp only lets the bot write to you for 24 hours after your last message to it. Send the bot any message, then tap I'm done again. ${whatsappButton(n)}`);
+  if(status===403)return again(`On this device, I'm done works for today's lesson. For this one, open the app from your WhatsApp link. ${whatsappButton(n)}`);
+  again(`Couldn't reach the bot just now. Check your internet and tap again. ${whatsappButton(n)}`);
 }
 
 // The thin line at the top that fills as you read, and the little "chapter 2 of 6" label

@@ -32,7 +32,8 @@ The bot lives at https://daily-smart-bot.edwagge-studio.workers.dev and checks t
 3. **You:** send "hi" to the test number from your phone. The bot should answer within a few seconds.
 
 ## What to expect
-- Open the app from the link in the bot's message. That link is private to you: it's what lets "I'm done" in the app send your quiz straight to WhatsApp. Don't share it.
+- "I'm done" in the app sends your quiz to WhatsApp from any phone or computer, even one without WhatsApp. Without the link below it works for today's lesson only, once a day.
+- Open the app from the link in the bot's message to keep your scores and highlights on every device. That link is private to you. Don't share it.
 - The bot can message you free for 24 hours after your last message to it. About an hour before that runs out, it asks you to tap a button.
 - If you miss that, it goes quiet until you message it. It never sends paid messages.
 - It stops at 900 messages in a month, below the free allowance of 1,000. Check Meta's current pricing page when you sign up.

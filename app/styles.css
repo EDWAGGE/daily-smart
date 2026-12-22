@@ -306,11 +306,18 @@ h3.section,.mhead{font-weight:800}
 .myth>div+div{background:var(--panel);border-left:4px solid var(--accent)}
 .myth>div:first-child p{text-decoration-color:var(--accent)}
 .guess{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
-.picks button{background:var(--bg);border:1px solid var(--line);font-weight:600}
+.picks button{background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600}
 .recap li,.recap li:nth-child(2),.recap li:nth-child(3),.recap li:nth-child(4){--k:var(--accent);border-radius:10px;border-left-width:4px;font-weight:600}
 .finish{background:var(--night)}
 .finish .big{background:var(--accent);color:#fff}
 #view:has(.story){padding-top:0!important}
+
+/* highlights: a warm highlighter pen, with its own text colour so it reads on any background */
+mark.hl{background:light-dark(#ffe27a,#6b5418);color:light-dark(#1d1a17,#fff6e0);border-radius:3px;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer}
+mark.hl.on{outline:2px solid light-dark(#c98a00,#ffd166);outline-offset:1px}
+.text b mark.hl{background:light-dark(#ffe27a,#6b5418)}
+/* the small "send it from WhatsApp yourself" backup, only shown if the bot couldn't be reached */
+.backup{display:inline-block;margin-top:6px;color:inherit;font-size:14.5px;font-weight:700;text-decoration:underline}
 
 /* ================= phones: everything a size bigger so it reads well in the hand ================= */
 @media(max-width:1000px),(hover:none) and (pointer:coarse){
