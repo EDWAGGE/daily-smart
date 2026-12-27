@@ -1,0 +1,378 @@
+{
+  "id": "merer-diary",
+  "number": 23,
+  "subject": "History",
+  "color": "#7c2d12",
+  "accent": "#fcd34d",
+  "title": "The Pyramid Builder's Lost Diary",
+  "intro": "A boat boss kept a logbook 4,500 years ago. A cave on the Red Sea coast gave it back in 2013.",
+  "minutes": 8,
+  "source": {
+    "name": "Wikipedia: Diary of Merer",
+    "url": "https://en.wikipedia.org/wiki/Diary_of_Merer"
+  },
+  "series": null,
+  "story": [
+    {
+      "type": "chapter",
+      "title": "What did a boat boss write 4,500 years ago?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In 2013, archaeologists dug at Wadi al-Jarf, a dry spot on Egypt's Red Sea coast. In front of old caves once used to store boats, they found rolls of <b>papyrus</b>, a kind of paper made from a river plant.</p><p>Nobody had ever found older writing on papyrus. It was a diary.</p>"
+    },
+    {
+      "type": "number",
+      "value": "4,500",
+      "label": "years old: the logbook of a man called Merer"
+    },
+    {
+      "type": "text",
+      "body": "<p>Merer was an <b>inspector</b>, a middle-ranking official. He led a crew of about 40 boatmen. His diary is not about gods or battles. It reads like a work timesheet.</p><p>He wrote it in the final years of King Khufu, the pharaoh of the Great Pyramid.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A man writes daily notes during the biggest building job of his age. What do they mostly record?",
+      "options": [
+        "Secret prayers for the king",
+        "Where his crew went, and what they carried",
+        "Complaints about the heat"
+      ],
+      "answer": 1,
+      "reveal": "His notes track trips and cargo. For historians, that dull detail is gold, because it shows how the work really ran."
+    },
+    {
+      "type": "chapter",
+      "title": "What was Merer carrying?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Merer's crew worked at the Tura quarries, on the other side of the Nile from Giza. There the rock is fine white limestone.</p><p>The crew loaded stone blocks onto boats and delivered them to the harbour at Giza. They made a round trip about every ten days.</p>"
+    },
+    {
+      "type": "art",
+      "src": "map.svg",
+      "alt": "Cartoon map. A blue river runs down the middle, with two pyramids on the left bank and a stone quarry on the right. A boat with blocks sits on the river and a dotted path joins quarry and pyramids.",
+      "caption": "The route in cartoon form: quarry on one bank, pyramid building site on the other."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Cut the stone",
+          "body": "Workers cut blocks of white limestone out of the Tura quarry.",
+          "src": "step-cut.svg",
+          "alt": "A cartoon worker next to a white cliff with three cut blocks."
+        },
+        {
+          "title": "Load the boat",
+          "body": "Teams slide the blocks onto a wooden boat. Each block weighs two or three tonnes.",
+          "src": "step-load.svg",
+          "alt": "A brown boat on blue water loaded with three white blocks, a worker on the bank."
+        },
+        {
+          "title": "Sail to Giza",
+          "body": "The crew rows and sails along the Nile. Water carries the weight for them.",
+          "src": "step-sail.svg",
+          "alt": "A boat with three white blocks on the blue Nile under a bright sun."
+        },
+        {
+          "title": "Unload at the harbour",
+          "body": "At Giza, the blocks come off and go on towards the pyramid.",
+          "src": "step-unload.svg",
+          "alt": "A boat with blocks arriving at a sandy shore near a big pyramid."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "A quick sum",
+      "body": "<p><p>Merer's crew may have carried about 30 blocks on each trip. With a trip every ten days, that is around 200 blocks a month from one crew.</p></p>"
+    },
+    {
+      "type": "photo",
+      "src": "ship.jpg",
+      "alt": "Two coils of old rope knotted into thick shapes, on a display stand in a glass case with a label about original knots from a boat.",
+      "caption": "Rope knots that once tied together a great boat of the same king. Everything here moved on rope and water.",
+      "credit": "Ovedc",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:By_ovedc_-_Khufu_ship_-_01.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "But why bring stone all this way?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why not use stone from next door?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Most of the Great Pyramid is rough limestone cut from around Giza. But the pyramid was not meant to look rough.</p><p>Its outer layer was a smooth skin of white <b>casing stones</b>. The milky-white Tura limestone made it gleam.</p>"
+    },
+    {
+      "type": "art",
+      "src": "layers.svg",
+      "alt": "Cartoon pyramid cut open. A rough orange core sits inside a pale outer layer. Labels read rough core and smooth white skin. A boy stands beside it.",
+      "caption": "Two kinds of stone: cheap rough blocks inside, fine white stone outside."
+    },
+    {
+      "type": "text",
+      "body": "<p>The diary does not say what Merer's blocks were for. The archaeologist who found it, Pierre Tallet, thinks they were most likely for this outer casing.</p><p>If so, Merer's crew was putting the shine on the pyramid.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "casing.jpg",
+      "alt": "A large pale-brown block of stone with one smooth flat top, sitting alone in a museum case.",
+      "caption": "A casing stone from the Great Pyramid, now in a London museum. Its smooth face once faced the desert.",
+      "credit": "CaptMondo",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:KhufuPyramidCasingStone-BritishMuseum-August19-08.jpg",
+      "licence": "CC BY 2.5"
+    },
+    {
+      "type": "photo",
+      "src": "khafre.jpg",
+      "alt": "A pyramid under a blue sky, with a smooth pale cap on the top and rough stepped blocks below, tourists and a camel in front.",
+      "caption": "The next pyramid along, built for Khufu's son. Its top still wears some of its smooth casing.",
+      "credit": "Jerome Bon",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Khafre's_Pyramid_at_Giza_(2428311384).jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "compare",
+      "title": "How tall is the Great Pyramid?",
+      "items": [
+        {
+          "label": "When finished",
+          "value": 147,
+          "display": "about 147 m"
+        },
+        {
+          "label": "Today",
+          "value": 138,
+          "display": "about 138 m"
+        }
+      ]
+    },
+    {
+      "type": "big",
+      "text": "The skin was stripped off in the Middle Ages. So how big a job was the rest?"
+    },
+    {
+      "type": "chapter",
+      "title": "How many people did it take?"
+    },
+    {
+      "type": "number",
+      "value": "2.3 million",
+      "label": "stone blocks in the Great Pyramid, by the usual estimate"
+    },
+    {
+      "type": "text",
+      "body": "<p>The pyramid took about 26 years, in one modern estimate. That means more than 9,000 working days.</p><p>Nobody counted the workers. A 1999 study guessed about 13,000 on average and up to 40,000 at the busiest time.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "2.3 million blocks in about 26 years. Roughly how many blocks went into place every day?",
+      "options": [
+        "About 24",
+        "About 240",
+        "About 2,400"
+      ],
+      "answer": 1,
+      "reveal": "It is about 240 a day, every day. That is one block every few minutes during daylight, for 26 years."
+    },
+    {
+      "type": "big",
+      "text": "Who were all these people?"
+    },
+    {
+      "type": "chapter",
+      "title": "Were the builders slaves?"
+    },
+    {
+      "type": "myth",
+      "myth": "The pyramids were built by slaves driven with whips.",
+      "truth": "Most Egyptologists now think the builders were Egyptian work crews. In 1990, Zahi Hawass found a cemetery for workers, with tombs close to the pyramid."
+    },
+    {
+      "type": "text",
+      "body": "<p>People who were buried beside the king's monument were not treated as nobodies. Merer himself was an organised official with boats, a crew, and a schedule.</p><p>Where the workers lived is still argued about. A famous 'Lost City' near the pyramids may have housed soldiers and sailors, not just builders.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "iss.jpg",
+      "alt": "A view of the ground from space. A dense grey city covers the left side and pale desert the right. Two tiny triangles of the pyramids sit on the desert edge.",
+      "caption": "The pyramids from the International Space Station. Modern Giza now presses right up to the desert edge.",
+      "credit": "NASA",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:ISS-32_Pyramids_at_Giza,_Egypt.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "About 2600 BC",
+          "what": "Khufu builds the Great Pyramid."
+        },
+        {
+          "when": "1954",
+          "what": "A great boat of Khufu is found sealed in a pit beside the pyramid."
+        },
+        {
+          "when": "1990",
+          "what": "Hawass finds the workers' cemetery."
+        },
+        {
+          "when": "2013",
+          "what": "Merer's diary is found at Wadi al-Jarf."
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "title": "Why does a boring diary matter?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Before the diary, we knew the pyramid. We did not know how a crew got the stone to it. Merer showed that the Nile was a road, and that a clerk's records kept it all moving.</p><p>Great projects are often won by schedules and boats, not by miracles.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Same idea today",
+      "body": "<p><p>Boats still carry heavy loads where roads jam, in places like Lagos. Water moves a big weight with little effort, just as it did for Merer.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "Four and a half thousand years later, a timesheet is the best clue we have."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Merer's diary, found in 2013, is among the oldest written papyri ever found.",
+        "His crew carried white limestone blocks by boat from Tura to Giza.",
+        "The smooth white outer stone made the Great Pyramid gleam.",
+        "Evidence points to organised work crews, not slaves, and shows how much planning a giant building needs."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why do historians value Merer's dull diary more than a grand royal speech?",
+      "options": [
+        "It was written in gold",
+        "It shows how the work was actually done, day by day",
+        "It names every pyramid worker"
+      ],
+      "answer": 1,
+      "explanation": "Everyday records show what really happened. Speeches show what a ruler wanted people to believe."
+    },
+    {
+      "question": "Why was a boat the best way to move 2-tonne blocks?",
+      "options": [
+        "Water carries the weight and avoids dragging stone over sand",
+        "Boats are faster than anything today",
+        "Pharaohs forbade carts"
+      ],
+      "answer": 0,
+      "explanation": "Floating cuts friction to almost nothing. It is still why cargo ships beat lorries for heavy loads."
+    },
+    {
+      "question": "The diary does not say what the stones were for. How did Tallet reason that they were casing stones?",
+      "options": [
+        "They were shaped like casing",
+        "Merer wrote it on the papyrus",
+        "Casing was made of the fine white Tura stone Merer carried"
+      ],
+      "answer": 2,
+      "explanation": "A good historian separates what a source says from what the evidence suggests. Tallet's idea is likely but not certain."
+    },
+    {
+      "question": "Why would builders pay to ship fine stone from far away when rock lay right by the pyramid?",
+      "options": [
+        "The outer skin had to be smooth and bright, which rough local stone could not give",
+        "Local stone was too soft to carry",
+        "They wanted to waste time"
+      ],
+      "answer": 0,
+      "explanation": "The outside is what everyone sees, so it got the best material. Many good builders still spend most on the face."
+    },
+    {
+      "question": "What was the most likely role of the smooth white casing?",
+      "options": [
+        "To hold back sand",
+        "To store water",
+        "To give the pyramid a smooth, gleaming surface"
+      ],
+      "answer": 2,
+      "explanation": "Looks were part of the message. A glowing pyramid said that the king was powerful."
+    },
+    {
+      "question": "Why is the Great Pyramid shorter today than when it was finished?",
+      "options": [
+        "The ground sank by 30 metres",
+        "The casing was taken and the top is gone",
+        "It was built shorter on purpose"
+      ],
+      "answer": 1,
+      "explanation": "People reused cut stone from old monuments. It is cheaper to take than to quarry."
+    },
+    {
+      "question": "Roughly how many blocks per day does 2.3 million over 26 years work out to?",
+      "options": [
+        "About 24",
+        "About 240",
+        "About 24,000"
+      ],
+      "answer": 1,
+      "explanation": "Doing a quick sum like this tests whether a claim is even possible. Here the answer shows a huge, steady, organised effort."
+    },
+    {
+      "question": "A friend says slaves built the pyramids. What evidence would you use to answer?",
+      "options": [
+        "Workers' cemetery tombs near the pyramid and organised crews like Merer's",
+        "Hollywood films",
+        "The size of the blocks"
+      ],
+      "answer": 0,
+      "explanation": "Good arguments use evidence from the ground and from texts. Films are stories, not sources."
+    },
+    {
+      "question": "Why do scholars still disagree about where workers lived?",
+      "options": [
+        "Nobody has ever dug at Giza",
+        "The workers lived on boats",
+        "Finds like the Lost City might have housed soldiers and sailors instead"
+      ],
+      "answer": 2,
+      "explanation": "New finds can overturn older ideas. Science is a conversation, not a final answer."
+    },
+    {
+      "question": "You are planning to move cement for a building near the Lagos lagoon. What lesson from Merer helps most?",
+      "options": [
+        "Always use the smallest boat",
+        "Plan the route, schedule and loads, and use water when it makes sense",
+        "Skip the planning and just start"
+      ],
+      "answer": 1,
+      "explanation": "Logistics is a hidden half of any big project. Merer's trips every ten days show a planned rhythm."
+    },
+    {
+      "question": "What does this story show about how the past is rebuilt?",
+      "options": [
+        "A single new find, like a diary, can change what we thought we knew",
+        "Only huge buildings count as evidence",
+        "Old writing is always wrong"
+      ],
+      "answer": 0,
+      "explanation": "Archaeology keeps changing. In 2013 a Red Sea cave rewrote a chapter about a monument 4,500 years old."
+    }
+  ],
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A huge pyramid of stacked sandy blocks under a clear blue sky, with a horse and cart on the sand in front.",
+    "credit": "Jorge Láscar",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_(Pyramid_of_Cheops_or_Khufu)_(14797814994).jpg",
+    "licence": "CC BY 2.0"
+  }
+}

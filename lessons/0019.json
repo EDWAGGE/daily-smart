@@ -1,0 +1,318 @@
+{
+  "id": "ship-of-theseus",
+  "number": 19,
+  "subject": "Philosophy",
+  "color": "#6d28d9",
+  "accent": "#ffd23f",
+  "title": "If You Replace Every Plank, Is It the Same Ship?",
+  "intro": "Athens kept an old ship for centuries by replacing each rotten plank. One day, not a single original plank was left. Was it still the ship?",
+  "minutes": 8,
+  "source": {
+    "name": "Wikipedia: Ship of Theseus (citing Plutarch, Hobbes and the Stanford Encyclopedia of Philosophy)",
+    "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A reddish-brown wooden ancient Greek warship replica with a low curved hull and rows of oar ports, tied up in a harbour in front of tall masts and grey naval ships.",
+    "credit": "George E. Koronaios",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:The_replica_of_the_ancient_Athenian_trireme_Olympias_on_23_February_2019.jpg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Why did Athens keep an old ship?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The Greek writer Plutarch, about 2,000 years ago, told a story about Athens. The city kept the ship that its hero Theseus had sailed back from Crete.</p><p>It was a treasured relic. But old wooden ships rot. So the Athenians did the sensible thing: when a plank decayed, they replaced it.</p>"
+    },
+    {
+      "type": "art",
+      "src": "planks.svg",
+      "alt": "A blue picture with three small ships labelled Year 1, Year 40 and Year 100. The first ship has dark brown planks, the second a mix of brown and yellow, and the third all bright yellow.",
+      "caption": "The ship looks the same from the shore every year, but its wood slowly changes."
+    },
+    {
+      "type": "text",
+      "body": "<p>Year after year, plank after plank was swapped. Eventually, every single piece of the original wood was gone. A visitor from the year 100 would see the very same ship, in the same harbour, with the same name. But nothing in it was the wood that Theseus had touched.</p><p>And then philosophers began to argue.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Every original plank has been replaced, one at a time. Is it still Theseus' ship?",
+      "options": [
+        "Yes, it is the same ship",
+        "No, it is a different ship",
+        "There is no clear answer"
+      ],
+      "answer": 2,
+      "reveal": "There is no single agreed answer. Philosophers still disagree, and each choice has strong reasons."
+    },
+    {
+      "type": "chapter",
+      "title": "What if there are two ships?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In the 1650s, an English philosopher named Thomas Hobbes added a twist. Imagine that someone collected all the old planks as they were thrown away.</p><p>Then he built a second ship from them, exactly as it was.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "hobbes.jpg",
+      "alt": "A painted close-up portrait of an elderly man with long white hair, a moustache and a small beard, a white collar and dark clothes against a dark background.",
+      "caption": "Thomas Hobbes, the philosopher who made the puzzle harder.",
+      "credit": "John Michael Wright",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "art",
+      "src": "two.svg",
+      "alt": "A green picture with two ships. The left, yellow planks, is labelled repaired ship. The right, dark planks, is labelled rebuilt from old planks. A question asks which one is Theseus' ship.",
+      "caption": "Now two ships exist. One has the old parts. The other has the old history."
+    },
+    {
+      "type": "text",
+      "body": "<p>Now there are two ships. One has been repaired continuously, and has all the new planks. The other has all the old planks, and was built later out of them.</p><p>Which is the real ship of Theseus? You cannot say \"both\".</p>"
+    },
+    {
+      "type": "big",
+      "text": "The puzzle shows how hard it is to say what \"the same\" means."
+    },
+    {
+      "type": "chapter",
+      "title": "Does this happen in real life?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It certainly does. The Ise Grand Shrine in Japan is rebuilt every twenty years, from entirely new wood. The shrine has been renewed again and again, and people still call it the same shrine.</p><p>The USS Constitution, a famous wooden warship in the United States, is said to have only about 8 to 20 percent of its original material.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "ise.jpg",
+      "alt": "A small brown wooden shrine with a mossy roof and gold-capped log ends standing on tall posts above a bed of grey pebbles, surrounded by green forest.",
+      "caption": "A shrine building at Ise in Japan. Its wood is renewed every twenty years.",
+      "credit": "Immanuelle",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Ise_Jingu_subshrine.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Closer to home, West Africa has the Great Mosque of Djenné in Mali, the largest mud-brick building in the world. Every year, people climb its walls and replaster the mud.</p><p>Nobody says it is a different mosque each year, and the town treats the repair as a celebration. It is the same mosque, kept alive by many hands.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "djenne.jpg",
+      "alt": "Several men stand on a narrow wooden plank high on the wall of a huge mud building, spreading fresh mud, with wooden beams sticking out of the wall and pointed mud towers beside them.",
+      "caption": "Workers replastering the Great Mosque of Djenné during its annual repair.",
+      "credit": "Ralf Steinberger",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Annual_repair_of_the_world%27s_largest_mud_brick_building_the_Great_Mosque_of_Djenn%C3%A9_in_Mali._(32088227574).jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "fact",
+      "title": "A submarine with a famous name",
+      "body": "<p><p>The deep-sea research submarine Alvin is taken apart every three to five years. Over its life, every one of its parts has been replaced at least once.</p><p>Scientists still talk about it as one vehicle with one long career of dives.</p></p>"
+    },
+    {
+      "type": "guess",
+      "question": "A shrine is rebuilt with all-new wood every twenty years. Most people would say it is...",
+      "options": [
+        "A new shrine each time",
+        "The same shrine, renewed",
+        "A copy"
+      ],
+      "answer": 1,
+      "reveal": "People usually treat it as one shrine with a long life. That points to continuity, not parts, as what counts."
+    },
+    {
+      "type": "big",
+      "text": "So what do we mean by \"the same\"?"
+    },
+    {
+      "type": "chapter",
+      "title": "What do philosophers say?"
+    },
+    {
+      "type": "art",
+      "src": "answers.svg",
+      "alt": "A purple picture with three cartoon people and three white boxes: same ship kept going, different ship, and just words to argue.",
+      "caption": "Three common answers. There are more, but these show the main ideas."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "A thing is its continuous story",
+          "body": "If the change is gradual, the ship simply goes on. Slow repairs do not end it."
+        },
+        {
+          "title": "A thing is its parts",
+          "body": "Change all the parts and you have a new thing. The old planks make the real ship."
+        },
+        {
+          "title": "It is just a word game",
+          "body": "The facts are agreed. The argument is only about how we use the word ship."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "A cleverer idea",
+      "body": "<p><p>Some thinkers say a ship is a pattern of parts working together, not a pile of wood. If the pattern carries on, so does the ship.</p><p>Others say the ship and its wood are two different things that happen to occupy the same space.</p></p>"
+    },
+    {
+      "type": "art",
+      "src": "pattern.svg",
+      "alt": "An orange picture with two cards: the parts, shown as a grid of coloured blocks, and the pattern, shown as an outline of a house with a door.",
+      "caption": "Is a thing its pieces, or the pattern they make?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why does this matter beyond ships?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Your body renews many of its own parts as you grow and live. Yet you are still you. A football club changes all its players over the years but is still the same club.</p><p>Nigeria today has different people and leaders from long ago, but we say it is the same country.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Sameness is not only about stuff."
+    },
+    {
+      "type": "text",
+      "body": "<p>Law and money depend on these answers. If a company changes its name and its owners, is it still responsible for old debts? If a school building is rebuilt, is it the same school?</p><p>The ship puzzle is a gym for your mind. It trains you to ask what we mean before we argue.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Philosophy puzzles have no use in real life.",
+      "truth": "Questions about identity affect law, heritage, medicine and money. The puzzle teaches you to define terms before you argue."
+    },
+    {
+      "type": "big",
+      "text": "Be clear about what you mean, and many arguments get shorter."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Plutarch told of an Athenian ship whose rotten planks were replaced until none was original, and asked if it was still the same ship.",
+        "Hobbes added a second ship rebuilt from the old planks, which made the question harder.",
+        "Real buildings such as the Ise shrine and the Djenné mosque face the same puzzle.",
+        "Philosophers disagree: some say continuity matters, some the parts, some say it is a question of words."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why did Athens replace planks instead of letting the ship rot away?",
+      "options": [
+        "To keep a precious symbol going",
+        "Because new ships were illegal",
+        "Because planks were free"
+      ],
+      "answer": 0,
+      "explanation": "People often keep something alive by repair, not by freezing it. Think of a family house."
+    },
+    {
+      "question": "The puzzle asks if the ship is the same after every part is replaced. What is it really asking?",
+      "options": [
+        "How to build a ship",
+        "What makes something stay the same through time",
+        "Who owned the ship"
+      ],
+      "answer": 1,
+      "explanation": "It is a question about identity, not carpentry."
+    },
+    {
+      "question": "Hobbes's twist adds a second ship made of old planks. Why does that make the puzzle harder?",
+      "options": [
+        "It cost more",
+        "The ships are bigger",
+        "Now both ships have a claim to be the original"
+      ],
+      "answer": 2,
+      "explanation": "If you said \"the parts decide\", you pick one ship. If you said \"continuity decides\", you pick the other."
+    },
+    {
+      "question": "The Djenné mosque is replastered every year. Why do people still call it the same mosque?",
+      "options": [
+        "Its shape, place and community care continue",
+        "All the mud is the same",
+        "It never changes"
+      ],
+      "answer": 0,
+      "explanation": "Here the continuity of care and form matters more than the particular mud."
+    },
+    {
+      "question": "Someone says the whole argument is about words. What do they mean?",
+      "options": [
+        "Nobody has seen a ship",
+        "Everyone agrees on the facts, and the disagreement is over what \"same ship\" should mean",
+        "Words are dangerous"
+      ],
+      "answer": 1,
+      "explanation": "A fair point: many arguments hide a disagreement about definitions."
+    },
+    {
+      "question": "A football club replaces every player over 20 years. Which idea fits \"same club\"?",
+      "options": [
+        "The same players",
+        "Continuity of name, history and community",
+        "The same shirts"
+      ],
+      "answer": 1,
+      "explanation": "We often judge sameness by story and role rather than by parts."
+    },
+    {
+      "question": "A school building is knocked down and rebuilt on the same site with the same name. Which fact would you check to decide if it is the \"same\" school?",
+      "options": [
+        "The price of the bricks",
+        "The colour of the walls",
+        "The same staff, pupils, records and mission carry on"
+      ],
+      "answer": 2,
+      "explanation": "Think about what the thing is for, not only what it is made of."
+    },
+    {
+      "question": "A museum collects the old planks of a ship after repair. A visitor asks which is the \"real\" ship. What is the wisest reply?",
+      "options": [
+        "It depends what we mean by real: original material or continuous history",
+        "There is no such thing",
+        "Only the older one counts"
+      ],
+      "answer": 0,
+      "explanation": "Offering both senses and letting people choose is better than a flat answer."
+    },
+    {
+      "question": "Why might the law care about this puzzle?",
+      "options": [
+        "Laws never change",
+        "Courts study ships",
+        "A company that changes owners must decide whether it keeps its old debts"
+      ],
+      "answer": 2,
+      "explanation": "Real money and responsibility depend on when we call something \"the same\"."
+    },
+    {
+      "question": "A traditional shrine in your town needs rebuilding with new wood. How could you answer a worried elder who fears it will no longer be \"the real shrine\"?",
+      "options": [
+        "Say it is not the real one",
+        "Point out that care, ritual and place keep it the same, as at Ise and Djenné",
+        "Refuse to talk about it"
+      ],
+      "answer": 1,
+      "explanation": "Look for what the community values. Often it is the continuing practice more than the wood."
+    },
+    {
+      "question": "What is the best way to start a debate about whether two things are \"the same\"?",
+      "options": [
+        "Agree first what you mean by \"same\"",
+        "Shout",
+        "Ask who is older"
+      ],
+      "answer": 0,
+      "explanation": "Clear definitions save time. It is the first rule of philosophy and of good meetings."
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "id": "talking-drum",
+  "number": 13,
+  "subject": "Music and language",
+  "color": "#9a3412",
+  "accent": "#ffd23f",
+  "title": "The Drum That Speaks Yoruba",
+  "intro": "At a party in Nigeria, a drummer can play your name and your praises, and everyone who knows the language understands. How does leather and wood talk?",
+  "minutes": 8,
+  "source": {
+    "name": "Frontiers: Talking drum study (Durojaye et al., 2021)",
+    "url": "https://www.frontiersin.org/news/2021/07/27/talking-drum-yoruba-mimic-speech-communication"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A smiling older man in a grey-blue robe walks past green leaves, carrying two hourglass-shaped talking drums on a rope over his shoulder and a curved stick in his hand.",
+    "credit": "Tijani Taofeek Bamidele",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Yoruba_Talking_Drum_Performer_in_Nigeria.jpg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Can a drum say your name?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Imagine a wedding in Ibadan. A drummer strolls up to an uncle, bends close, and beats his <b>talking drum</b>. The uncle laughs, lifts his hands and starts dancing.</p><p>The drum did not just play music. It said something, and he understood every word.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "drum.jpg",
+      "alt": "Close-up from above of an hourglass drum, with many pale leather cords running between two dark leather rims, tied together by a short wooden bar.",
+      "caption": "The cords that link the two heads are the drum's vocal cords. This one is a dùndún from south-western Nigeria.",
+      "credit": "Bamidele S. Ajayi",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Talking_drum_sideview_from_western_part_of_Nigeria,_West_Africa.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>The Yoruba call this drum the <b>dùndún</b>. It is shaped like an hourglass, with a skin at each end and leather cords joining them.</p><p>Most drums give one note. This one can make many. How?</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "How does a drum change its voice?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Tuck it under your arm",
+          "body": "The drummer carries the drum on a strap and holds the cords against the ribs."
+        },
+        {
+          "title": "Squeeze the cords",
+          "body": "A tighter squeeze pulls the two skins tighter, and the note goes higher."
+        },
+        {
+          "title": "Strike with the stick",
+          "body": "A curved stick hits one skin. Squeezing again while the note rings makes it slide up or down."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "squeeze.svg",
+      "alt": "A purple picture of an hourglass drum with two brown arms squeezing its waist from both sides. Text says tight cords make a higher note and loose cords a lower note.",
+      "caption": "Squeeze and the pitch rises. Relax and it falls. A good drummer does it many times in a single beat."
+    },
+    {
+      "type": "big",
+      "text": "A voice needs a language to speak. Why does Yoruba suit this drum so well?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why does the drum fit Yoruba so well?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Yoruba is a <b>tonal language</b>. The pitch of your voice changes the meaning of a word. It has three main tones: low, middle and high.</p><p>The same letters can mean different things. The word igba, for example, can mean two hundred, a calabash or a time, depending on its tune.</p>"
+    },
+    {
+      "type": "art",
+      "src": "tones.svg",
+      "alt": "Three cartoon faces on stairs of rising height labelled Low, Mid and High, under the title Three pitch levels.",
+      "caption": "A spoken Yoruba sentence climbs up and down these three steps, with slides in between."
+    },
+    {
+      "type": "text",
+      "body": "<p>A drum cannot say vowels or consonants. But it can copy the <b>pitch</b> (how high or low a sound is), the volume and the rhythm.</p><p>For a tonal language, that is half the message already.</p>"
+    },
+    {
+      "type": "art",
+      "src": "melody.svg",
+      "alt": "Blue picture. A cartoon man sends a yellow wavy line towards an hourglass drum, with an orange wavy line below. Text says the drum copies the melody and the rhythm, not the vowels and consonants.",
+      "caption": "The wavy lines match. The drum follows the same ups and downs as the voice."
+    },
+    {
+      "type": "guess",
+      "question": "A drummer plays a short tune, from a high note to a low note to a mid note. What has the drum copied?",
+      "options": [
+        "The spelling of a word",
+        "The up-and-down melody and rhythm of speech",
+        "The drummer's mood only"
+      ],
+      "answer": 1,
+      "reveal": "The drum copies the melody of speech, not the letters. Listeners fill in the words from that tune."
+    },
+    {
+      "type": "chapter",
+      "title": "Why does the drum say so much?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Many different words share the same tune. If the drum plays just that tune, the listener has to guess which word it means.</p><p>A missionary named John Carrington studied drum talk in Central Africa in the 1940s. He found that drummers solve the puzzle by adding extra phrases.</p>"
+    },
+    {
+      "type": "art",
+      "src": "same-tune.svg",
+      "alt": "A brown picture. Three yellow dots on a line labelled same notes, above two cards that show a fishing net and a girl, each with a question. A third card says plus extra phrase equals clear.",
+      "caption": "Two different words with one tune. An extra phrase tells the listener which one is meant."
+    },
+    {
+      "type": "text",
+      "body": "<p>It is like spelling a word on the phone: \"B for Bola\". The extra bits sound wasted, but they make the message safe.</p><p>Carrington also reported what happens if a drummer forgets the extra phrase. In one case a drummer meant the words for a young girl, but his tune could also mean a fishing net.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "The talking drum is a secret code like Morse, where each beat stands for a letter.",
+      "truth": "The drum copies the pitch and rhythm of real speech. People who know the language can follow it, because they already hear that melody every day."
+    },
+    {
+      "type": "chapter",
+      "title": "Is the drum really talking?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It sounds true, but scientists like proof. In 2021, a team led by Dr Cecilia Durojaye published a study in the journal <b>Frontiers in Communication</b>.</p><p>They compared recordings of spoken or sung Yoruba phrases with the same phrases played on the dùndún.</p>"
+    },
+    {
+      "type": "number",
+      "value": "30",
+      "label": "spoken or sung phrases were compared with the drum in the 2021 study"
+    },
+    {
+      "type": "guess",
+      "question": "The researchers compared the drum with speech. When would you expect the drum to match speech best?",
+      "options": [
+        "When the drummer plays for dancing",
+        "When the drummer plays to say something directly",
+        "They would match equally well every time"
+      ],
+      "answer": 1,
+      "reveal": "Playing to speak makes the drummer follow the speech melody. Playing for dancing frees the drummer to change it."
+    },
+    {
+      "type": "text",
+      "body": "<p>The results showed that the drum copies the fine detail of Yoruba speech very closely, in timing and in pitch.</p><p>But the match grew weaker when the drummer played as music, or as part of a song, rather than trying to speak directly.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "What is still being argued",
+      "body": "<p><p>The study measured the drum against recorded speech. It did not test how many listeners understand a drum message, nor how this works for other tonal languages.</p><p>More work is needed on that. The study was written about in July 2021.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "So when the drum talks, it really is copying the way people talk."
+    },
+    {
+      "type": "chapter",
+      "title": "Where do talking drums speak today?"
+    },
+    {
+      "type": "text",
+      "body": "<p>For centuries, drummers in royal courts and towns in West Africa have used drums for greetings, warnings, and announcements. Writers from Europe in the 1700s were amazed that news could travel faster than a rider on horseback.</p><p>Distances varied, and some tales of far-reaching drum messages are hard to check.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "damba.jpg",
+      "alt": "In a sunny courtyard with orange walls, a drummer in a striped smock beats two large drums with sticks while a seated woman in bright cloth, men on plastic chairs and a boy crouching on the ground watch.",
+      "caption": "Talking drums sound across West Africa. Here a drummer plays at a Damba festival in northern Ghana.",
+      "credit": "Celestinesucess",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:2016_Damba_Festival_15.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Yoruba drummers also play proverbs, poems and praise names. And the drum is in Nigerian popular music, such as juju and fuji.</p><p>So the next time you hear one in a song, listen closely. It may be saying something.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "dance.jpg",
+      "alt": "A black, grey and white woodcut print of stylised figures in robes and caps. One bends forward over a large drum while another stands holding a smaller hourglass drum under the arm. The signature reads G. A. Okiki 1963.",
+      "caption": "Dance to the Talking Drum, a 1963 print by the Nigerian artist Godfrey A. Okiki, now held in a United States archive.",
+      "credit": "Godfrey A. Okiki, via NARA",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:%22Dance_to_the_Talking_Drum%22,_1963_-_NARA_-_558973.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "big",
+      "text": "Language is not only words. It is also melody."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "The dùndún is an hourglass drum whose pitch changes when the player squeezes its cords.",
+        "Yoruba is a tonal language, so copying the melody and rhythm of speech carries a lot of meaning.",
+        "Drummers add extra phrases so that words sharing a tune cannot be mixed up.",
+        "A 2021 study found the drum closely matches spoken Yoruba, most of all when it is played to speak."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why can the dùndún make many notes when most drums make one?",
+      "options": [
+        "It is filled with water",
+        "It has many drumheads inside",
+        "Its cords can be squeezed to change how tight the skins are"
+      ],
+      "answer": 2,
+      "explanation": "Tension controls pitch on every drum, from guitars to talking drums. This one lets the player change it as they play."
+    },
+    {
+      "question": "Why is Yoruba a good language for a talking drum?",
+      "options": [
+        "It uses pitch to change the meaning of words, and the drum can copy pitch",
+        "Its words are very short",
+        "It has no consonants"
+      ],
+      "answer": 0,
+      "explanation": "The drum can only copy what it can make. Pitch and rhythm matter much more in Yoruba than in some other languages."
+    },
+    {
+      "question": "A drum copies the melody of speech but not the vowels and consonants. What does that make hard?",
+      "options": [
+        "Keeping the beat",
+        "Playing loudly",
+        "Telling apart words that share the same tune"
+      ],
+      "answer": 2,
+      "explanation": "This weak spot is exactly why drummers need extra phrases."
+    },
+    {
+      "question": "Why do drummers add extra phrases to a word?",
+      "options": [
+        "To make the drumming last longer for the dancers",
+        "To make clear which word is meant when several share a tune",
+        "To show off their skill"
+      ],
+      "answer": 1,
+      "explanation": "Extra context removes doubt. We do it too, when we say \"Bola, as in my cousin Bola\"."
+    },
+    {
+      "question": "A drummer forgets the extra phrase and the crowd mixes up two words. What does this show?",
+      "options": [
+        "Drum talk depends on shared context to be understood",
+        "The listeners were not paying attention",
+        "The drum was broken"
+      ],
+      "answer": 0,
+      "explanation": "Good communication needs a sender and a listener who both know the clues. That is true for texting, too."
+    },
+    {
+      "question": "The talking drum is not a secret code. How can you tell?",
+      "options": [
+        "Only the drummer knows the meaning",
+        "It needs a codebook",
+        "It copies the sound pattern of ordinary speech, so speakers of the language can follow it"
+      ],
+      "answer": 2,
+      "explanation": "A code needs a key. Speech melody is something Yoruba speakers already carry in their heads."
+    },
+    {
+      "question": "The 2021 study compared how many phrases with the drum?",
+      "options": [
+        "About 30",
+        "About 3,000",
+        "About 3 million"
+      ],
+      "answer": 0,
+      "explanation": "A small, careful sample can show a clear pattern. It does not settle every question, which is why the study asks for more work."
+    },
+    {
+      "question": "The study found the drum matched speech best when it was",
+      "options": [
+        "Played as background music",
+        "Played to talk directly",
+        "Played very loudly"
+      ],
+      "answer": 1,
+      "explanation": "Purpose changes the playing. The same drum can sing or speak, and the sound is different."
+    },
+    {
+      "question": "What is one thing the 2021 study did not show?",
+      "options": [
+        "That the drum copies Yoruba tones closely",
+        "That the drum can change pitch",
+        "How well ordinary listeners understand drum messages"
+      ],
+      "answer": 2,
+      "explanation": "Scientists say what they did not test as well as what they did. That honesty helps others plan the next study."
+    },
+    {
+      "question": "Why might drum messages have been so valued before telephones?",
+      "options": [
+        "They could carry news a long way without anyone riding or walking",
+        "They were silent",
+        "They needed no skill"
+      ],
+      "answer": 0,
+      "explanation": "A sound that carries is a fast, cheap telephone. It also made the drummer a trusted person in the community."
+    },
+    {
+      "question": "A school wants to keep talking drum skills alive. What would help most?",
+      "options": [
+        "Recording drummers once and filing the tapes",
+        "Letting young people learn from drummers who also teach the language and the praise poems",
+        "Using only electronic drums"
+      ],
+      "answer": 1,
+      "explanation": "A skill like this lives in people, and the language that goes with it. Recordings help, but learning together keeps it alive."
+    }
+  ]
+}

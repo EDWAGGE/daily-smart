@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#1e1b4b"/>
+<g fill="#fff"><circle cx="90" cy="450" r="5"/><circle cx="700" cy="480" r="4"/><circle cx="640" cy="60" r="5"/></g>
+<rect x="260" y="190" width="280" height="130" rx="18" fill="#38bdf8" stroke="#fff" stroke-width="7"/>
+<rect x="355" y="150" width="90" height="210" rx="20" fill="#fcd34d" stroke="#fff" stroke-width="7"/>
+<circle cx="400" cy="255" r="22" fill="#1e1b4b"/>
+<path d="M375 252 q10 -10 20 0 M405 252 q10 -10 20 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="400" cy="272" rx="9" ry="7" fill="#fff"/>
+<g fill="none" stroke="#fcd34d" stroke-width="9" stroke-linecap="round"><path d="M200 255 q-30 0 -30 -0"/><path d="M215 215 q-50 40 0 80"/><path d="M165 190 q-95 65 0 130"/><path d="M585 215 q50 40 0 80"/><path d="M635 190 q95 65 0 130"/></g>
+<rect x="190" y="400" width="420" height="80" rx="40" fill="#fff"/>
+<text x="400" y="454" font-size="40" font-weight="bold" fill="#1e1b4b" text-anchor="middle">Time: 10:00:00</text>
+</svg>

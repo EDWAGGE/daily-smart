@@ -1,0 +1,371 @@
+{
+  "id": "bee-dance",
+  "number": 22,
+  "subject": "Animals",
+  "color": "#166534",
+  "accent": "#fde047",
+  "title": "The Bee That Gave Directions by Dancing",
+  "intro": "A honeybee runs in a strange figure of eight on a dark wall. Her sisters read it like a map.",
+  "minutes": 8,
+  "source": {
+    "name": "Nature: The flight paths of honeybees recruited by the waggle dance",
+    "url": "https://www.nature.com/articles/nature03526"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A honeybee in flight against a blurred green background, with a ball of yellow pollen on its back leg.",
+    "credit": "Hans Hillewaert",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_(in_flight).jpg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "How can a bee give directions?"
+    },
+    {
+      "type": "text",
+      "body": "<p>A honeybee lands on the wall of her dark hive. She is covered in pollen. Then she starts to shake her body and run in a strange pattern.</p><p>Within minutes, bees that have never left the hive fly out together. They head straight for a patch of flowers they have never seen.</p><p>How did they know where to go? The hive is dark, and bees cannot talk like us.</p>"
+    },
+    {
+      "type": "big",
+      "text": "The answer is one of nature's strangest: the bee danced the way."
+    },
+    {
+      "type": "guess",
+      "question": "A bee has found a huge patch of flowers far from home. How would you tell your sisters?",
+      "options": [
+        "Fly out first and let them follow her",
+        "Leave a smell trail on the sky",
+        "Use a body movement as a code"
+      ],
+      "answer": 2,
+      "reveal": "A smell trail in the sky would blow away. The real answer is the third choice: a body movement that carries direction and distance."
+    },
+    {
+      "type": "chapter",
+      "title": "Who worked out the bee code?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Karl von Frisch was an Austrian scientist who loved bees. In the 1910s, he asked whether bees could tell colours. They could.</p><p>Then he spotted something odd. When a bee found food, other bees soon arrived. Who told them?</p>"
+    },
+    {
+      "type": "photo",
+      "src": "frisch.jpg",
+      "alt": "Black-and-white portrait of a man with round glasses, short dark hair, a white collar and a jacket.",
+      "caption": "Karl von Frisch around 1926. He spent decades watching bees through glass.",
+      "credit": "Stefanie Ludwig",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Karl_von_Frisch_-_Atelier_Veritas,_c._1926.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>He painted tiny coloured dots on bees so he could tell them apart. He put out dishes of sugar water at set places. He then watched what happened when a marked bee returned home.</p><p>In a hive with a glass wall, he saw the dances.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "1973",
+          "what": "Von Frisch shares the Nobel Prize in Physiology or Medicine for his work on animal behaviour."
+        },
+        {
+          "when": "1960s",
+          "what": "His book on the dance language spreads across the world, and other scientists begin to argue."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "A prize for a dance",
+      "body": "<p><p>In 1973, von Frisch shared a Nobel Prize with two other animal scientists, Konrad Lorenz and Nikolaas Tinbergen. Reading the language of bees was a big reason.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "But what did the dancing bees actually say?"
+    },
+    {
+      "type": "chapter",
+      "title": "What do the two dances mean?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Bees dance on the <b>comb</b>, the wall of wax cells where they store honey and raise young. The comb hangs straight up and down, in the dark.</p><p>There are two main dances. The easy one is for food that is close.</p>"
+    },
+    {
+      "type": "art",
+      "src": "dances.svg",
+      "alt": "Two orange comb panels. In the left one a cartoon bee runs round in a circle, labelled round: food near. In the right one a bee runs along a figure-of-eight, labelled waggle: food far.",
+      "caption": "The round dance is a loop. The waggle dance is a figure of eight with a shaking straight line in the middle."
+    },
+    {
+      "type": "text",
+      "body": "<p>In the <b>round dance</b>, the bee runs in a circle, then turns and runs the other way. It means: food is close, so go and look around the hive.</p><p>In the <b>waggle dance</b>, she runs forward while shaking her body from side to side. Then she loops back and repeats. This is the dance with the map in it.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "pollen.jpg",
+      "alt": "Close-up of a honeybee standing on a pale surface, with a big yellow lump of pollen on one back leg.",
+      "caption": "A forager with a full pollen basket on her leg. A dancer also brings a taste and smell of the flowers back with her.",
+      "credit": "Marc Andrighetti",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Abeille_butineuse_et_son_pollen.JPG",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "type": "big",
+      "text": "The shaking straight line is the secret."
+    },
+    {
+      "type": "chapter",
+      "title": "How does a shaking line become a map?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Watch the straight, shaking part, called the <b>waggle run</b>. Two things about it carry the message.</p><p>First, how long she shakes. A longer waggle means farther food. Second, which way the line points.</p>"
+    },
+    {
+      "type": "art",
+      "src": "sun-angle.svg",
+      "alt": "Left side: a small hive on the ground, the sun above and to the left, and a flower up and to the right, with a dotted line to it. Right side: a comb panel with the sun at the top and a bee on a line leaning the same way as the dotted line.",
+      "caption": "Outside, the food sits at an angle to the sun. Inside, the waggle line leans by that same angle from straight up."
+    },
+    {
+      "type": "text",
+      "body": "<p>Straight up on the comb stands for the sun. If the line leans 40 degrees to the right of up, the food is 40 degrees to the right of the sun.</p><p>The bees fly out and keep the sun at that angle. It is a compass made from sunlight.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "A scout finds flowers",
+          "body": "One bee searches wide and finds a rich patch. She drinks nectar and notes the way, and how far she has flown.",
+          "src": "step-find.svg",
+          "alt": "A cartoon bee above three flowers under a bright sun."
+        },
+        {
+          "title": "She flies home",
+          "body": "She remembers the sun's position as she goes, and she fixes the direction back to the hive.",
+          "src": "step-home.svg",
+          "alt": "A cartoon bee flying toward a small house-shaped hive."
+        },
+        {
+          "title": "She dances",
+          "body": "On the dark comb, she dances the angle and the length. Bees crowd round and touch her with their feelers.",
+          "src": "step-dance.svg",
+          "alt": "A big cartoon bee dancing on a dark honeycomb while four smaller bees watch."
+        },
+        {
+          "title": "A crowd flies out",
+          "body": "The watchers have felt the buzz and tasted the flower scent on her. They fly to the right spot and search.",
+          "src": "step-fly.svg",
+          "alt": "Three cartoon bees flying from a hive toward a flower."
+        }
+      ]
+    },
+    {
+      "type": "guess",
+      "question": "It is noon, and the dancer shows food at an angle to the sun. An hour later she dances again. What should the angle do?",
+      "options": [
+        "Stay the same",
+        "Change, because the sun has moved",
+        "Disappear"
+      ],
+      "answer": 1,
+      "reveal": "The sun slowly moves across the sky, so the dancer shifts her angle to match. She keeps the map correct as time passes."
+    },
+    {
+      "type": "chapter",
+      "title": "How do bees read a dance in the dark?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The hive is pitch black, so the watchers cannot see the dance. They follow it by touch and by feeling the buzz she makes with her wings.</p><p>They also taste and smell the flowers on her body. That tells them which flowers to hunt for.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Sunny skies not needed",
+      "body": "<p><p>Bees can sense the pattern of polarised light in blue sky, a kind of light humans cannot see. That helps them find the sun's direction even through thin cloud.</p></p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>Dancers also do the sums. The sun moves, so they change the angle. They show the right distance too, by how long they waggle.</p><p>A bee's brain is tiny, yet it does all of this.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Not everyone believed it."
+    },
+    {
+      "type": "chapter",
+      "title": "Was the dance really a language?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Not every scientist agreed with von Frisch. Some thought bees found food mainly by following the smell of the dancer, or by following her out of the hive.</p><p>Recruits seemed to take a long time to arrive. If they had a map, why were they slow?</p>"
+    },
+    {
+      "type": "big",
+      "text": "So scientists gave the dance a harder test."
+    },
+    {
+      "type": "text",
+      "body": "<p>In 2005, a team in the United Kingdom tested it with <b>harmonic radar</b>. They glued tiny radar tags to bees that had watched a dance, then followed their flights.</p><p>Most flew straight to the right place, then searched for the exact flowers. Even bees carried 250 metres away flew in the direction the dance had pointed.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Honeybees just follow smells to flowers.",
+      "truth": "Smell helps at the end, but the dance gives direction and distance before the bee ever leaves the hive."
+    },
+    {
+      "type": "big",
+      "text": "Then why does the dance matter to you?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why should you care about a dancing bee?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Bees visit flowers for nectar and carry pollen between them. That helps plants make seeds and fruit.</p><p>The United Nations Food and Agriculture Organization says about three-quarters of the world's most productive crop plants depend, at least in part, on pollinators.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "comb.jpg",
+      "alt": "An old pale honeycomb shaped like a tongue hanging from a tree branch, made of thousands of tiny six-sided cells.",
+      "caption": "An old comb on a branch. Every cell is a six-sided wax room built by bees.",
+      "credit": "Charles J. Sharp",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Abandoned_bee_honeycomb.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Scientists now read the dances to learn which fields and flowers bees visit.</p><p>Fewer flowers and heavy pesticide use make food harder to find. A bee sends her sisters off with her dance. We can hear her message if we protect the food she is dancing about.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Even a tiny brain can share a good idea."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Honeybees dance to tell their nestmates where food is.",
+        "In the waggle dance, the length shows distance and the angle from up shows direction relative to the sun.",
+        "Karl von Frisch decoded the dance, and radar tests in 2005 backed his idea.",
+        "Many crops rely on pollinators, so bees and their flowers matter to our food."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why do bees need a dance to share a food location in the first place?",
+      "options": [
+        "The flowers are too small to find",
+        "The hive is dark and bees cannot see each other",
+        "Bees cannot fly far without help"
+      ],
+      "answer": 1,
+      "explanation": "A message that works in the dark has to use touch, vibration and smell. The dance does all three."
+    },
+    {
+      "question": "Von Frisch put out sugar dishes and painted dots on bees. Why was that smart?",
+      "options": [
+        "It let him know which bee was which and where food was",
+        "It made bees fly faster",
+        "It taught bees to dance"
+      ],
+      "answer": 0,
+      "explanation": "Good experiments control what you can. With known food and known bees, any change in dancing must come from the food."
+    },
+    {
+      "question": "A bee shows a round dance. What does this most likely tell the others?",
+      "options": [
+        "Food is far away",
+        "The hive is in danger",
+        "Food is close to the hive"
+      ],
+      "answer": 2,
+      "explanation": "Round means near, so there is no need for a precise direction. Why spend effort on a map you do not need?"
+    },
+    {
+      "question": "In the waggle dance, what does the angle of the straight run from vertical show?",
+      "options": [
+        "The direction of food relative to the sun",
+        "The time of day",
+        "The number of flowers"
+      ],
+      "answer": 0,
+      "explanation": "Because the hive is dark, up on the comb stands in for the sun. That is a clever swap."
+    },
+    {
+      "question": "The dancer is moving along a line that leans right of vertical. A bee in the crowd follows it. Which way should she fly?",
+      "options": [
+        "Straight toward the sun",
+        "Right of the sun by the same angle",
+        "Away from the sun"
+      ],
+      "answer": 1,
+      "explanation": "Copy the angle, not the direction of the page. This is just like turning a map until it matches the world."
+    },
+    {
+      "question": "Why does a dancer change her angle as the hours pass?",
+      "options": [
+        "She forgets where the flowers are",
+        "The flowers are growing",
+        "The sun moves across the sky"
+      ],
+      "answer": 2,
+      "explanation": "If she did not, her sisters would fly off target. Moving the angle is how she keeps the sun-compass honest."
+    },
+    {
+      "question": "Why do watchers need to touch and smell the dancer, as well as feel her wings?",
+      "options": [
+        "They are checking if she is sick",
+        "Smell tells them which flowers to hunt for",
+        "It keeps the hive warm"
+      ],
+      "answer": 1,
+      "explanation": "The dance says where. The scent says what. Together they make a full instruction."
+    },
+    {
+      "question": "Critics said bees followed smell, not the dance. How did the radar test settle it?",
+      "options": [
+        "It showed bees never left the hive",
+        "It showed bees could not smell",
+        "It showed bees flying toward the dance-pointed place even when carried away"
+      ],
+      "answer": 2,
+      "explanation": "The strongest tests take away the easy explanation. If bees fly the right way from a new spot, smell alone cannot explain it."
+    },
+    {
+      "question": "Why were recruits slow to arrive, even though they had a good map?",
+      "options": [
+        "They stopped to search once close to the spot",
+        "They flew backwards",
+        "They did not understand the dance"
+      ],
+      "answer": 0,
+      "explanation": "The dance gives a place, not an exact flower. Searching at the end explains the delay without ruling out the map."
+    },
+    {
+      "question": "A farmer in Nigeria plants a field of flowering crops and a hedge. What might help bees most?",
+      "options": [
+        "Spraying pesticides when the crop flowers",
+        "Leaving flowering plants and avoiding spraying while bees are out",
+        "Removing all weeds with flowers"
+      ],
+      "answer": 1,
+      "explanation": "Bees can only report food that exists. Timing sprays away from the foraging hours and keeping flowers nearby keeps the message useful."
+    },
+    {
+      "question": "Why does it help that the dance shows distance as well as direction?",
+      "options": [
+        "Recruits can search the right area instead of flying on forever",
+        "Bees like long dances",
+        "It makes the hive warmer"
+      ],
+      "answer": 0,
+      "explanation": "A direction with no distance is like a bus route with no stop. Both numbers are needed to land in the right place."
+    }
+  ]
+}

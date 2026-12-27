@@ -1,0 +1,365 @@
+{
+  "id": "gps-sky-clocks",
+  "number": 10,
+  "subject": "Technology",
+  "color": "#a21caf",
+  "accent": "#ffd23f",
+  "title": "Your Phone Never Talks to the Sky",
+  "intro": "Your phone knows exactly where you stand, yet it never sends a word to space. It only listens, and it needs Einstein to get it right.",
+  "minutes": 8,
+  "source": {
+    "name": "NASA: Global Positioning System",
+    "url": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/gps/"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "An artist's picture of a gold-wrapped satellite with two long blue solar panels, flying above the curved blue Earth.",
+    "credit": "NASA",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:GPS_Satellite_NASA_art-iif.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "How does a phone find you without asking?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Imagine you step out of a danfo at a busy junction in Lagos. You open a map app. A blue dot appears on the right street, within seconds.</p><p>It feels like magic. Somebody, somewhere, must be tracking you. Right?</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Satellites track your phone from space, so they know where you are.",
+      "truth": "The satellites cannot see you. Your phone works out its own position by listening. A map app may share it later over mobile data."
+    },
+    {
+      "type": "text",
+      "body": "<p>The system is called <b>GPS</b>, short for Global Positioning System. It is a crowd of satellites that circle the Earth about 20,200 km up.</p><p>Each one goes round twice a day. And all of them do one job, over and over: they shout the time.</p>"
+    },
+    {
+      "type": "number",
+      "value": "30+",
+      "label": "working GPS satellites circle the Earth, so some are always above your horizon"
+    },
+    {
+      "type": "guess",
+      "question": "Your phone has no way to see the satellites. So what does it use to place you on the map?",
+      "options": [
+        "A tiny camera that looks at the stars",
+        "Radio messages that the satellites broadcast",
+        "A phone mast that knows your street"
+      ],
+      "answer": 1,
+      "reveal": "Radio messages. The satellites broadcast them to everyone below, like a radio station that never gets your reply."
+    },
+    {
+      "type": "chapter",
+      "title": "What are the satellites shouting?"
+    },
+    {
+      "type": "art",
+      "src": "listen.svg",
+      "alt": "Two cartoon satellites send dotted lines down to a smiling phone standing on grass. The caption above reads: Here I am. This is the time.",
+      "caption": "A one-way conversation. The sky talks and the phone listens."
+    },
+    {
+      "type": "text",
+      "body": "<p>Each satellite repeats the same two facts. Where it is, and the exact time it sent the message.</p><p>That time has to be perfect. So every satellite carries an <b>atomic clock</b>, a clock that counts the vibrations of atoms, which are steadier than anything else we can build.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "clock.jpg",
+      "alt": "Close view of the inside of an old atomic clock, with two grey metal cylinders on either side of a small brass mechanism and tangled coloured wires.",
+      "caption": "Inside an old atomic clock made by Hewlett-Packard. It once kept the time for a whole country. Today's satellite clocks are smaller and even better.",
+      "credit": "halfrain",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Atomic_Clock_(14800007809).jpg",
+      "licence": "CC BY-SA 2.0"
+    },
+    {
+      "type": "big",
+      "text": "A message with a time on it is a ruler in disguise."
+    },
+    {
+      "type": "chapter",
+      "title": "How does a time turn into a distance?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "The satellite shouts",
+          "body": "It sends a radio message stamped with the exact moment it left.",
+          "src": "step-shout.svg",
+          "alt": "A cartoon satellite with a surprised face sends yellow waves left and right, above a white label that reads Time: 10:00:00."
+        },
+        {
+          "title": "The message flies",
+          "body": "Radio travels at the speed of light. That is fast, but it is not instant.",
+          "src": "step-travel.svg",
+          "alt": "A satellite in the top corner sends a dotted line with two glowing balls down to a phone on the ground, beside a label that reads light is fast, not instant."
+        },
+        {
+          "title": "The phone checks its clock",
+          "body": "It compares its own clock with the stamp. The gap is how long the message was in the air.",
+          "src": "step-compare.svg",
+          "alt": "Two clock faces side by side. The phone clock reads 10:00:00.07 and the message stamp reads 10:00:00.00, joined by a red line labelled gap equals travel time."
+        },
+        {
+          "title": "Time times speed is distance",
+          "body": "Gap times the speed of light gives how far away that satellite is.",
+          "src": "step-multiply.svg",
+          "alt": "Three boxes in a sum: gap of 0.067 seconds, times light speed of 300,000 kilometres per second, equals about 20,000 kilometres."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>Light moves about 300,000 km every second. From a satellite straight above you, the message arrives in about a fifteenth of a second.</p><p>Your phone measures that tiny gap. Then it does the sum.</p>"
+    },
+    {
+      "type": "number",
+      "value": "300 m",
+      "label": "how far light travels in just one millionth of a second"
+    },
+    {
+      "type": "guess",
+      "question": "Your phone's clock is wrong by only one millionth of a second. How far off could your position be?",
+      "options": [
+        "About 30 centimetres",
+        "About 300 metres",
+        "About 30 kilometres"
+      ],
+      "answer": 1,
+      "reveal": "About 300 metres, because light covers that distance in one millionth of a second. A tiny clock mistake becomes a huge map mistake."
+    },
+    {
+      "type": "chapter",
+      "title": "Why do you need four satellites?"
+    },
+    {
+      "type": "text",
+      "body": "<p>One satellite tells you only how far away it is. That puts you somewhere on a giant sphere around it. A second satellite gives a second sphere.</p><p>Where two spheres cross, you are on a circle. A third sphere cuts that circle at just two points. One of those points is out in space, so the phone drops it.</p>"
+    },
+    {
+      "type": "art",
+      "src": "circles.svg",
+      "alt": "Three overlapping coloured circles with a small blue satellite on each edge. A red dot where all three meet is labelled you are here.",
+      "caption": "Drawn flat, with circles instead of spheres. The spot where all the rings meet is you."
+    },
+    {
+      "type": "text",
+      "body": "<p>So why a fourth? Because your phone's clock is cheap, and a clock error moves every distance at once.</p><p>With a fourth satellite, the phone solves for its position and its own clock error together. Every fix quietly fixes the phone's clock too.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "A cheap clock, borrowed time",
+      "body": "<p>Your phone has no atomic clock. It borrows time from the satellites, so each position fix also puts the phone's clock right.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "What does Einstein have to do with it?"
+    },
+    {
+      "type": "photo",
+      "src": "einstein.jpg",
+      "alt": "A black-and-white style photo of Albert Einstein with wavy hair and a moustache, standing in front of a blackboard with a chalk drawing.",
+      "caption": "Albert Einstein, lecturing in Vienna in 1921. His ideas about time are built into every satellite.",
+      "credit": "Ferdinand Schmutzer / Adam Cuerden",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Einstein showed that time is not the same everywhere. A clock moving fast ticks a little slower. A clock in weaker gravity ticks a little faster.</p><p>GPS satellites do both. Their speed slows their clocks by about 7 millionths of a second a day. Weaker gravity speeds them up by about 45.</p>"
+    },
+    {
+      "type": "art",
+      "src": "clocks.svg",
+      "alt": "A white ground clock on the left and a yellow sky clock on the right, joined by a red arrow. A label says the sky clock runs faster.",
+      "caption": "The two effects do not cancel. The satellite clock wins by a hair."
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "1905",
+          "what": "Einstein shows that fast-moving clocks run slow."
+        },
+        {
+          "when": "1915",
+          "what": "He shows that clocks in weaker gravity run fast."
+        },
+        {
+          "when": "Today",
+          "what": "Every GPS satellite is built with both ideas in mind."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>Add them up and a satellite clock gains about 38 millionths of a second every day. That sounds like nothing.</p><p>But 38 millionths of a second is roughly 11 km of light travel. Uncorrected, your blue dot would drift by about 10 km each day.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Engineers fix it before launch by setting the clocks to tick slightly slow."
+    },
+    {
+      "type": "chapter",
+      "title": "Where does GPS fail, and why does it matter?"
+    },
+    {
+      "type": "photo",
+      "src": "traffic.jpg",
+      "alt": "A busy road in Lagos seen from a footbridge, with cars queuing in one lane and moving on the other side, beside tall buildings.",
+      "caption": "Lagos at rush hour, where many drivers lean on GPS maps to pick a route.",
+      "credit": "Oluwatboy3",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Lagos_traffic_at_Maryland.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>GPS signals are very faint by the time they reach you. Thick walls, tunnels and dense tall buildings can block or bounce them. Then the blue dot jumps to the wrong street.</p><p>That is why phones also use mobile masts and Wi-Fi to help.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "More than maps",
+      "body": "<p>GPS also gives very exact time. Phone networks, banks and power grids use it to keep their machines in step.</p><p>If GPS time went wrong, much more than your map app would stop.</p>"
+    },
+    {
+      "type": "big",
+      "text": "You carry a piece of space and a piece of Einstein in your pocket."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "GPS satellites only broadcast. Your phone listens and works out its own position.",
+        "Each message carries a time stamp. The delay, times the speed of light, gives distance.",
+        "Four satellites are needed, three for position and one to fix the phone's cheap clock.",
+        "Einstein's ideas about time are built in, or the blue dot would drift by about 10 km a day."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why does it matter that your phone only listens to GPS satellites and never sends to them?",
+      "options": [
+        "Millions of phones can use GPS at once, without the satellites needing to know about any of them",
+        "Phones are too weak to send anything to space, so the design is a lucky accident",
+        "It makes the satellites cheaper because they need no clocks"
+      ],
+      "answer": 0,
+      "explanation": "A one-way broadcast scales to any number of users, just like a radio station. That is also why GPS works with no signal or data."
+    },
+    {
+      "question": "What two things does each satellite's message carry?",
+      "options": [
+        "Your name, and the weather where you are",
+        "A map of the nearest roads and the traffic",
+        "Where it is, and the exact time it sent the message"
+      ],
+      "answer": 2,
+      "explanation": "Everything else, like roads and traffic, comes from the app. The satellite sends only position and time."
+    },
+    {
+      "question": "Why must the satellites carry atomic clocks rather than ordinary ones?",
+      "options": [
+        "Because they look more impressive",
+        "Because a tiny time error turns into a big distance error",
+        "Because ordinary clocks cannot work in space at all"
+      ],
+      "answer": 1,
+      "explanation": "Light covers 300 metres in one millionth of a second, so GPS needs timing that is far better than any normal clock can give."
+    },
+    {
+      "question": "How does a phone turn a delayed message into a distance?",
+      "options": [
+        "It multiplies the delay by the speed of light",
+        "It adds the delay to the satellite's height",
+        "It measures how loud the message is"
+      ],
+      "answer": 0,
+      "explanation": "Distance is speed times time. The same idea lets you guess how far a storm is by counting the seconds between lightning and thunder."
+    },
+    {
+      "question": "A satellite message arrives later than another. What can you tell about the two satellites?",
+      "options": [
+        "The later one is older",
+        "The later one has a slower clock",
+        "The later one is farther from you"
+      ],
+      "answer": 2,
+      "explanation": "Signals all travel at the same speed, so a longer journey means a longer delay. That is how a phone ranks satellites by distance."
+    },
+    {
+      "question": "Three satellites already narrow your position to two points. What does the fourth satellite add?",
+      "options": [
+        "A faster internet connection",
+        "A way to fix the phone's own clock error",
+        "A second copy of the map"
+      ],
+      "answer": 1,
+      "explanation": "Without a good clock, every distance is wrong by the same amount. A fourth satellite lets the phone solve for position and clock error together."
+    },
+    {
+      "question": "Why does the phone throw away one of the two points where three spheres meet?",
+      "options": [
+        "It is out in space, so it cannot be where you are",
+        "It always has the larger error",
+        "It is on the other side of the world"
+      ],
+      "answer": 0,
+      "explanation": "The phone uses common sense as a filter. Many good measurements do the same, keeping the answer that fits the real world."
+    },
+    {
+      "question": "A satellite's clock gains about 38 millionths of a second a day. What would happen if engineers ignored this?",
+      "options": [
+        "Nothing, since the number is so small",
+        "Positions would drift by roughly 10 km a day",
+        "The satellites would fall out of the sky"
+      ],
+      "answer": 1,
+      "explanation": "Small timing mistakes are multiplied by the speed of light. A tiny number can still mean kilometres on the ground."
+    },
+    {
+      "question": "Which engineering choice best fixes the clock drift before a satellite is even launched?",
+      "options": [
+        "Setting the clock to tick slightly slow, so it runs right in orbit",
+        "Sending a technician up each week to reset it",
+        "Letting phones guess and ignore the drift"
+      ],
+      "answer": 0,
+      "explanation": "If you know an error is coming, build the opposite error in. Engineers often fix a problem by planning for it."
+    },
+    {
+      "question": "You are in a Lagos underpass and your blue dot jumps to another street. What is the likeliest reason?",
+      "options": [
+        "The satellites switched off for a moment",
+        "Walls and roofs have blocked or bounced the faint signals",
+        "Your phone is too far from Abuja"
+      ],
+      "answer": 1,
+      "explanation": "GPS needs a clear view of the sky. Step into the open and wait a few seconds, and the dot usually settles."
+    },
+    {
+      "question": "A phone company says its network uses GPS even though it has nothing to do with maps. What might it be using?",
+      "options": [
+        "GPS for its accurate time signal, so its masts stay in step",
+        "GPS to read customers' messages",
+        "GPS to make calls louder"
+      ],
+      "answer": 0,
+      "explanation": "Many systems need shared, exact time more than they need a map. GPS gives both for free."
+    },
+    {
+      "question": "A friend says satellites are watching their every step. What is the best reply, based on how GPS works?",
+      "options": [
+        "True, the satellites send your position to the ground",
+        "Not through GPS itself, since the satellites only broadcast, but apps may share your location by other means",
+        "False, since phones never know where they are"
+      ],
+      "answer": 1,
+      "explanation": "Location privacy depends on the apps and settings you allow, not on the satellites. Checking those settings is the sensible step."
+    }
+  ]
+}

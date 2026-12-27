@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#ede9fe"/>
+<circle cx="150" cy="400" r="95" fill="#b45309" stroke="#2e1065" stroke-width="7"/>
+<path d="M70 375 Q150 290 230 375 Q195 335 150 335 Q105 335 70 375Z" fill="#2e1065"/>
+<circle cx="122" cy="405" r="8" fill="#2e1065"/><circle cx="178" cy="405" r="8" fill="#2e1065"/>
+<path d="M120 450 Q150 440 180 450" fill="none" stroke="#2e1065" stroke-width="7" stroke-linecap="round"/>
+<path d="M300 110 Q300 60 360 60 H680 Q740 60 740 120 V230 Q740 290 680 290 H400 L340 330 L350 290 Q300 290 300 230Z" fill="#fff" stroke="#2e1065" stroke-width="8" stroke-linejoin="round"/>
+<text x="520" y="150" font-size="48" font-weight="bold" fill="#2e1065" text-anchor="middle">"To the</text>
+<text x="520" y="215" font-size="48" font-weight="bold" fill="#2e1065" text-anchor="middle">strongest"?</text>
+<rect x="260" y="440" width="500" height="80" rx="40" fill="#2e1065"/>
+<text x="510" y="494" font-size="36" font-weight="bold" fill="#fde047" text-anchor="middle">or "Krateros"?</text>
+</svg>

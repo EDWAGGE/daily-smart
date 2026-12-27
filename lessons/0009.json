@@ -1,0 +1,443 @@
+{
+  "id": "napoleon-decisions",
+  "number": 9,
+  "subject": "History",
+  "color": "#7c2d12",
+  "accent": "#fcd34d",
+  "title": "The Man Who Didn't Know When to Stop",
+  "intro": "A mocked island boy became master of Europe in a few dizzying years. Then he made a few choices that lost him almost everything.",
+  "minutes": 10,
+  "source": {
+    "name": "HISTORY: Napoleon Bonaparte",
+    "url": "https://www.history.com/articles/napoleon"
+  },
+  "series": null,
+  "hero": {
+    "src": "alps.jpg",
+    "alt": "A painting of a young general in a flowing orange cloak on a rearing white horse on a mountain pass.",
+    "credit": "Jacques-Louis David",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison1.jpg",
+    "licence": "Public domain"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Who was the strange boy from the island?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It is December 1793. The port of Toulon, in the south of France, is in enemy hands. British ships sit in its harbour.</p><p>A short-tempered 24-year-old artillery officer stares at one hill.</p>"
+    },
+    {
+      "type": "big",
+      "text": "He thinks he knows how to win the whole city without storming it."
+    },
+    {
+      "type": "text",
+      "body": "<p>His name is Napoleon Bonaparte. He was born in 1769 on Corsica, an island France had only just taken over.</p><p>At school in France, boys mocked his accent. He was an outsider with something to prove.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You command the cannons. The enemy ships are safe in the harbour. What do you go for?",
+      "options": [
+        "Charge the city gates",
+        "Seize the high ground above the ships",
+        "Wait for them to get bored"
+      ],
+      "answer": 1,
+      "reveal": "Cannons on the heights could smash the ships. So the fleet would have to leave. That was his plan, and it worked."
+    },
+    {
+      "type": "art",
+      "src": "toulon.svg",
+      "alt": "A cannon on a green hill fires down towards two enemy ships in a blue harbour.",
+      "caption": "Whoever held the high points held the harbour."
+    },
+    {
+      "type": "text",
+      "body": "<p>Within days the British sailed away. Napoleon was made a general.</p><p>In a country torn by <b>revolution</b>, a violent overthrow of the old order, talent could suddenly leap over noble birth.</p>"
+    },
+    {
+      "type": "big",
+      "text": "But one lucky hill does not make an emperor. What did he do next?"
+    },
+    {
+      "type": "chapter",
+      "title": "How did he climb so fast?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In 1796 he took over a hungry, ragged army facing Italy. He was 26.</p><p>His trick was speed. He marched fast, struck one enemy before the others could join, then turned on the next.</p>"
+    },
+    {
+      "type": "number",
+      "value": "26",
+      "label": "his age when he took command in Italy"
+    },
+    {
+      "type": "text",
+      "body": "<p>He also knew how to tell a story. He sent home glowing reports and started army newspapers that praised him.</p><p>France was tired, broke and nervous. It wanted a winner.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Painted to impress",
+      "body": "<p>The picture at the top of this lesson shows him on a rearing horse. In real life he crossed the Alps on a sure-footed mule.</p><p>Images were part of his power.</p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>Then he led an army to Egypt in 1798. The British navy destroyed his fleet, and his army was stuck.</p><p>His answer? He left it behind, sailed home, and in November 1799 helped seize power.</p>"
+    },
+    {
+      "type": "number",
+      "value": "30",
+      "label": "Napoleon's age when he became First Consul, the real ruler of France"
+    },
+    {
+      "type": "fact",
+      "title": "The lucky escape",
+      "body": "<p>A defeat in Egypt could have ended him. Instead, news of his wins arrived first and louder than news of his troubles.</p><p>Timing and storytelling saved him.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Now he had a whole country. What would he do with it?"
+    },
+    {
+      "type": "chapter",
+      "title": "What did he build, and what did he break?"
+    },
+    {
+      "type": "text",
+      "body": "<p>He built things that lasted. The most famous was the <b>Napoleonic Code</b> of 1804, one clear book of laws for everyone.</p><p>It ended special legal rights for nobles. Many countries still borrow from it.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Why it mattered",
+      "body": "<p>Before, the law could differ from town to town and from noble to farmer. A written code let people know their rights.</p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>But \"everyone\" had limits. Wives were told to obey their husbands.</p><p>And in 1802 he brought slavery back to French colonies, after the revolution had ended it.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "toussaint.jpg",
+      "alt": "A black-and-white side portrait of a man in a feathered military hat and an embroidered uniform.",
+      "caption": "Toussaint Louverture led the fight in the Caribbean colony that became Haiti. Napoleon had him seized, and he died in a cold French prison.",
+      "credit": "François-Séraphin Delpech",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_jpg.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Napoleon sent a large army to crush the people there. Disease and fierce resistance destroyed it.</p><p>In 1804 Haiti declared independence. A year earlier, he had sold the huge Louisiana territory to the United States.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Napoleon was a tiny man.",
+      "truth": "He was about average height for a Frenchman of his time. British cartoons helped to shrink him."
+    },
+    {
+      "type": "photo",
+      "src": "coronation.jpg",
+      "alt": "A huge painting of a crowded church ceremony, with a man in robes holding up a small crown.",
+      "caption": "In December 1804 he became emperor. At the ceremony, he took the crown and placed it on his own head.",
+      "credit": "Jacques-Louis David",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David,_The_Coronation_of_Napoleon.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "big",
+      "text": "An emperor who seemed unable to lose. How did he keep winning?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why did he seem impossible to beat?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Meet Austerlitz, December 1805. He faced the armies of Austria and Russia together. Together they were bigger than his.</p><p>So he did something that looked foolish.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Give up the hill",
+          "body": "He pulled his men off a high ridge, on purpose, and looked weak.",
+          "src": "step-leave.svg",
+          "alt": "Blue soldiers leave the top of a green hill while red soldiers wait nearby."
+        },
+        {
+          "title": "Offer a bait",
+          "body": "The enemy moved in and then marched down to attack his thin right side.",
+          "src": "step-bait.svg",
+          "alt": "Red soldiers crowd the hill and head towards blue soldiers on the left."
+        },
+        {
+          "title": "Cut them in two",
+          "body": "His hidden strength surged back up the middle and split them apart.",
+          "src": "step-strike.svg",
+          "alt": "A large blue group holds the hill under a French flag, with red groups separated on both sides."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>It was a masterpiece. But he had one problem he could not march to: Britain.</p><p>Its navy had crushed the French and Spanish fleet at Trafalgar, weeks before Austerlitz.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You cannot invade Britain. Its navy rules the sea. How do you hurt it?",
+      "options": [
+        "Stop Europe from buying British goods",
+        "Offer it a gift",
+        "Build a bridge"
+      ],
+      "answer": 0,
+      "reveal": "He chose this. It was called the <b>Continental System</b>. To work, every country had to obey."
+    },
+    {
+      "type": "big",
+      "text": "And that is where the trap began."
+    },
+    {
+      "type": "chapter",
+      "title": "Which decisions started to break him?"
+    },
+    {
+      "type": "art",
+      "src": "blockade.svg",
+      "alt": "A padlocked gate in the sea between Britain and Europe, while a small boat slips around it.",
+      "caption": "A blockade is only as strong as its weakest gate. Smugglers found the gaps."
+    },
+    {
+      "type": "text",
+      "body": "<p>Ordinary people suffered without trade. To shut the gaps, Napoleon pushed into Portugal and Spain.</p><p>In 1808 he put his own brother Joseph on the Spanish throne.</p>"
+    },
+    {
+      "type": "big",
+      "text": "He thought Spain would be easy."
+    },
+    {
+      "type": "text",
+      "body": "<p>The Spanish rose up. Small bands attacked, vanished and attacked again. This is <b>guerrilla war</b>.</p><p>Britain sent troops to help. Napoleon called it his ulcer: a wound that would not heal.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "1806",
+          "what": "He launches the Continental System against British trade."
+        },
+        {
+          "when": "1808",
+          "what": "He takes over Spain and starts a long, draining war."
+        },
+        {
+          "when": "1810",
+          "what": "Russia openly loosens its ties to the blockade."
+        },
+        {
+          "when": "1812",
+          "what": "He decides to punish Russia."
+        }
+      ]
+    },
+    {
+      "type": "big",
+      "text": "He already had one war he could not finish. Why start another?"
+    },
+    {
+      "type": "chapter",
+      "title": "What happened in Russia?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In June 1812 he led a giant army into Russia. He expected one big battle and a quick peace.</p><p>The Russians kept falling back, burning supplies as they went.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You reach Moscow. It is nearly empty and soon burning. The tsar will not talk. What do you do?",
+      "options": [
+        "Wait for him to give in",
+        "Leave early, while the weather is mild",
+        "Make winter camp in the ashes"
+      ],
+      "answer": 1,
+      "reveal": "Leaving early was wisest. He waited about five weeks, and left in October with winter close."
+    },
+    {
+      "type": "photo",
+      "src": "minard.jpg",
+      "alt": "An old chart with a wide tan band heading east to Moscow and a thin black band coming back.",
+      "caption": "Charles Minard drew this in 1869. The tan band is the army going in, the black band coming back. Its width shows how many men.",
+      "credit": "Charles Minard",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Minard.png",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Read it like a map of a disaster. Hunger, typhus, cold, exhaustion and attacks ate the army.</p><p>Estimates differ, but of about 600,000 men, perhaps only 100,000 got out.</p>"
+    },
+    {
+      "type": "art",
+      "src": "retreat.svg",
+      "alt": "Soldiers trudge through snow towards a home sign, each one smaller than the one before.",
+      "caption": "An army needs food as much as courage. His supply wagons could not keep up."
+    },
+    {
+      "type": "big",
+      "text": "His enemies saw it: he could be beaten."
+    },
+    {
+      "type": "chapter",
+      "title": "How did it all end?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Europe ganged up. In 1813 he lost a huge battle at Leipzig. In 1814 he gave up his throne and was sent to the small island of Elba.</p><p>He stayed less than a year.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Most people would call that the end."
+    },
+    {
+      "type": "text",
+      "body": "<p>In 1815 he slipped away. Soldiers sent to stop him joined him instead. For about 100 days he ruled again.</p><p>Then, on 18 June, he met Wellington's army at Waterloo. Prussian troops arrived, and it was over.</p>"
+    },
+    {
+      "type": "number",
+      "value": "18 June 1815",
+      "label": "the day of Waterloo"
+    },
+    {
+      "type": "text",
+      "body": "<p>This time Britain sent him to Saint Helena, a lonely rock in the South Atlantic. He died there in 1821, probably of stomach cancer.</p><p>His last words were reported as scraps about France and the army. Witnesses differ, so historians are not sure.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "The lesson in his story",
+      "body": "<p>The same boldness that won Toulon drove him into Spain and Russia.</p><p>A strength that is never checked can turn into a weakness. Who around you is allowed to say no?</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Napoleon rose through talent, speed and storytelling in a country shaken by revolution.",
+        "He left lasting laws, but also restored slavery and spread war.",
+        "Austerlitz showed his genius for making enemies move where he wanted.",
+        "The blockade, Spain and Russia overstretched him and led to his fall."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why could an outsider like Napoleon rise so quickly in 1790s France?",
+      "options": [
+        "The revolution had opened doors to talent",
+        "His family ruled Corsica and France",
+        "The king chose him as heir"
+      ],
+      "answer": 0,
+      "explanation": "Great upheavals shake up who gets a chance. That can help the brilliant and the ruthless."
+    },
+    {
+      "question": "At Toulon, why was the high ground the key?",
+      "options": [
+        "It was easier to sleep there",
+        "Cannons there could threaten the ships, forcing them out",
+        "It kept soldiers far from any fighting"
+      ],
+      "answer": 1,
+      "explanation": "He attacked what the enemy could not afford to lose, not the strongest wall."
+    },
+    {
+      "question": "After the fleet was destroyed in Egypt, what mainly protected Napoleon's career?",
+      "options": [
+        "He surrendered and apologised",
+        "His wins were told loudly, while he hurried home to grab power",
+        "The British praised him"
+      ],
+      "answer": 1,
+      "explanation": "Who tells the story first often shapes what people believe."
+    },
+    {
+      "question": "Why is it too simple to call Napoleon only a champion of equality?",
+      "options": [
+        "He never wrote any laws",
+        "He gave clear laws but also restored slavery and limited women",
+        "He refused to become emperor"
+      ],
+      "answer": 1,
+      "explanation": "One ruler can open a door for some people and slam it on others."
+    },
+    {
+      "question": "A leader today says, 'My reforms were good, so my cruel acts don't count.' What does Napoleon's story suggest?",
+      "options": [
+        "Judge both, since good laws do not erase harm",
+        "Judge only the laws",
+        "Judge only the battles"
+      ],
+      "answer": 0,
+      "explanation": "Asking who paid the price is a good habit for any history or policy."
+    },
+    {
+      "question": "What made the Austerlitz plan clever?",
+      "options": [
+        "He attacked from the strongest position and never moved",
+        "He looked weak so the enemy moved and left a gap",
+        "He waited for snow to stop them"
+      ],
+      "answer": 1,
+      "explanation": "He shaped what the enemy wanted to do, then punished it."
+    },
+    {
+      "question": "Why was the Continental System so hard to keep?",
+      "options": [
+        "It needed nearly everyone to obey, and trade was too useful",
+        "Britain had no goods to sell",
+        "Europe had no coastline"
+      ],
+      "answer": 0,
+      "explanation": "Rules that hurt the people enforcing them get leaks, like a ban on something everyone needs."
+    },
+    {
+      "question": "Why was Spain such a costly mistake?",
+      "options": [
+        "Fighters struck and vanished, tying down many troops",
+        "Spain had a bigger navy than Britain",
+        "The Spanish refused to fight at all"
+      ],
+      "answer": 0,
+      "explanation": "A big army can win battles and still fail to control a people."
+    },
+    {
+      "question": "Before marching into Russia, which warning was most important?",
+      "options": [
+        "Russian food is different",
+        "A huge army far from supplies could starve if the war dragged on",
+        "Moscow has wide streets"
+      ],
+      "answer": 1,
+      "explanation": "Planning for the quick win only is a risk in war and in business."
+    },
+    {
+      "question": "Imagine you run a Lagos food business that just had a great year. What would Napoleon's fall warn you about?",
+      "options": [
+        "Never grow at all",
+        "Expanding faster than you can supply, with nobody allowed to object",
+        "Keeping good records"
+      ],
+      "answer": 1,
+      "explanation": "Success can make people stop listening. A trusted critic is a safety net."
+    },
+    {
+      "question": "Why did soldiers joining him in 1815 matter so much?",
+      "options": [
+        "Power depends on people willing to follow",
+        "It meant Britain had surrendered",
+        "It made Elba richer"
+      ],
+      "answer": 0,
+      "explanation": "Without followers, a ruler is just one person. His loyal soldiers gave him a second chance."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#1e1b4b"/>
+<g fill="#fff"><circle cx="70" cy="60" r="4"/><circle cx="720" cy="90" r="5"/><circle cx="400" cy="40" r="4"/></g>
+<rect y="450" width="800" height="110" fill="#15803d"/>
+<circle cx="200" cy="210" r="120" fill="#fff" stroke="#fcd34d" stroke-width="10"/>
+<path d="M200 210 V120 M200 210 L260 240" stroke="#1e1b4b" stroke-width="12" stroke-linecap="round"/>
+<circle cx="600" cy="210" r="120" fill="#fcd34d" stroke="#fff" stroke-width="10"/>
+<path d="M600 210 V120 M600 210 L650 160" stroke="#1e1b4b" stroke-width="12" stroke-linecap="round"/>
+<g stroke="#1e1b4b" stroke-width="6" stroke-linecap="round" fill="none"><path d="M165 345 Q200 370 235 345"/></g>
+<text x="200" y="395" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">Ground clock</text>
+<text x="600" y="395" font-size="34" font-weight="bold" fill="#fcd34d" text-anchor="middle">Sky clock</text>
+<text x="400" y="520" font-size="40" font-weight="bold" fill="#fff" text-anchor="middle">sky clock runs faster</text>
+<path d="M340 210 H460 M425 180 L460 210 L425 240" stroke="#ef4444" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

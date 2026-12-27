@@ -1,0 +1,351 @@
+{
+  "id": "benin-earthworks",
+  "number": 15,
+  "subject": "History",
+  "color": "#7c2d12",
+  "accent": "#ffd23f",
+  "title": "The Walls of Benin: A Kingdom Dug by Hand",
+  "intro": "From space, a satellite can still pick out faint green scars in the streets of Benin City. They are the last visible parts of one of the biggest digging projects in history.",
+  "minutes": 8,
+  "source": {
+    "name": "NASA Earth Observatory: A Glimpse of History in Benin City",
+    "url": "https://science.nasa.gov/earth/earth-observatory/a-glimpse-of-history-in-benin-city"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "Satellite view of Benin City in Edo State, Nigeria, packed with orange-brown roofs. Dark green curving lines labelled Benin Iya wind through the streets, near the airport and the Ikpoba River.",
+    "credit": "NASA Earth Observatory (Lauren Dauphin, using Landsat data from USGS)",
+    "creditUrl": "https://science.nasa.gov/earth/earth-observatory/a-glimpse-of-history-in-benin-city",
+    "licence": "Public domain"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Can a satellite see a kingdom?"
+    },
+    {
+      "type": "text",
+      "body": "<p>On 11 January 2025, a NASA satellite photographed Benin City, in Edo State. The city is packed with roofs and roads.</p><p>But look again. Thin, dark green curves wind between the streets. Those are not rivers. They are old ditches, still full of plants, and they are known as the <b>Benin Iya</b>.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "plaque.jpg",
+      "alt": "A weathered brass plaque with two standing figures in relief. Each has a large round-eyed face, a horned headdress, a sash, a wrapped skirt and bare feet, and one holds a sword.",
+      "caption": "The same kingdom made famous brass plaques like this one, in the 1500s. Both plaques and earthworks show a state that could organise skilled work.",
+      "credit": "SpeakingArch",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Benin_Bronze_Plaque,_Edo_people._Benin,_Nigeria,_16th_century_CE_MAA_Cambridge.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Together, the walls and ditches are called the <b>Benin earthworks</b>. Other names include the Walls of Benin and the Benin Moat.</p><p>They were dug by hand, over many centuries, by the people of the Kingdom of Benin.</p>"
+    },
+    {
+      "type": "number",
+      "value": "16,000+ km",
+      "label": "is the length of the whole network, according to NASA"
+    },
+    {
+      "type": "big",
+      "text": "Dug by hand, with no machines at all."
+    },
+    {
+      "type": "chapter",
+      "title": "How do you dig a kingdom?"
+    },
+    {
+      "type": "text",
+      "body": "<p>There were no bulldozers. The tools were hoes, baskets and people. The method is simple: dig a ditch, and heap the soil beside it.</p><p>The pile becomes a bank, called a <b>rampart</b>. Ditch and bank together make a barrier that is easy to see and hard to cross.</p>"
+    },
+    {
+      "type": "art",
+      "src": "dig.svg",
+      "alt": "Cross-section cartoon of the ground. A deep V-shaped ditch sits between a tall earth bank on the left and flatter ground on the right, with a worker on each side.",
+      "caption": "Dig down and pile up. The ditch gets deeper and the bank gets taller at the same time."
+    },
+    {
+      "type": "text",
+      "body": "<p>The inner earthwork around the city ran for about 12 km. In places, the ditch bottom to the top of the bank was around 17 metres.</p><p>In 1967 an archaeologist named Graham Connah estimated that 5,000 workers, working 10 hours a day, could have dug it in about 97 days. That is one dry season.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A king wants to dig a 12 km moat. What might help him finish quickly?",
+      "options": [
+        "One very strong digger",
+        "Thousands of workers, organised together",
+        "Waiting for a flood to do it"
+      ],
+      "answer": 1,
+      "reveal": "Big projects were done by organised crowds, often in the dry season. That needs leaders who can plan, feed and direct people."
+    },
+    {
+      "type": "chapter",
+      "title": "What was the wall for?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Mostly, defence. A wall of earth with a deep ditch in front slows down an army. Soldiers on top can fight those struggling up the slope.</p><p>But it was also a way to control who came in and who left. The inner earthwork had <b>nine gates</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "gate.svg",
+      "alt": "A cartoon gateway with a guard on the right in red. A trader in blue stands on the left with a basket of goods, and an arrow shows cowrie shells moving towards the guard.",
+      "caption": "At the gates, visitors were checked. Traders paid a toll before they could enter."
+    },
+    {
+      "type": "text",
+      "body": "<p>The longer outer earthworks did a different job. Many marked <b>boundaries</b> between towns and districts, a bit like a fence round a family compound.</p><p>NASA notes that these lines marked defensive, political and economic limits.</p>"
+    },
+    {
+      "type": "art",
+      "src": "rings.svg",
+      "alt": "A green picture. A yellow circle labelled City has nine brown gate squares round it. Dotted rings and many lines spread outwards. Text says the inner ring is about 12 km with 9 gates, and the whole network is over 16,000 km.",
+      "caption": "The picture is not to scale. The inner ring was small. The whole network spread across a huge area."
+    },
+    {
+      "type": "big",
+      "text": "So what did the world make of it?"
+    },
+    {
+      "type": "chapter",
+      "title": "What did visitors write about it?"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "About 800 AD",
+          "what": "Earthworks in the region may begin to be dug, say historians. No single ruler is credited."
+        },
+        {
+          "when": "Around 1460",
+          "what": "The Inner City Iya is often dated to about this time."
+        },
+        {
+          "when": "1508",
+          "what": "Portuguese sailor Duarte Pacheco Pereira writes of a wide, deep moat."
+        },
+        {
+          "when": "About 1600",
+          "what": "Dutch visitor Dierick Ruiters describes a high earth bank and a deep, dry ditch."
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "src": "shrine.jpg",
+      "alt": "An old sepia photograph of an altar in a dark room. Two bronze heads with tall carved ivory tusks stand on a cracked clay platform, with smaller figures between them.",
+      "caption": "An altar inside the royal compound, photographed in May 1891. By then, Benin had been a great city for centuries.",
+      "credit": "Cyril Punch",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Ancestral_shrine_Royal_Palace,_Benin_City,_1891.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Visitors from Europe wrote about Benin City in the 1500s and 1600s. Some described the moat but not a wall, because a bank of earth did not count as a wall to them.</p><p>That is a reminder: the writer chooses what to notice. We must read old reports with care.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Great engineering in Africa began only when Europeans arrived.",
+      "truth": "The Benin earthworks were dug by the Edo people long before. Guinness World Records lists them among the longest earthworks of the pre-mechanical era."
+    },
+    {
+      "type": "chapter",
+      "title": "How much of it is left?"
+    },
+    {
+      "type": "guess",
+      "question": "A growing city needs land, and an old ditch is in the way. What will most likely happen if nothing protects it?",
+      "options": [
+        "Nothing, because it is old",
+        "Builders may fill it in",
+        "Rain will rebuild it"
+      ],
+      "answer": 1,
+      "reveal": "Without rules and people who care, old things lose to new needs. Protection has to be on purpose."
+    },
+    {
+      "type": "text",
+      "body": "<p>Not much. The 1964 survey found banks and ditches still mostly intact. Since the 1960s, more than half of the ramparts have been destroyed.</p><p>What did the damage? Not an army. Everyday life did.</p>"
+    },
+    {
+      "type": "art",
+      "src": "lost.svg",
+      "alt": "A pie chart on a dark red background. Half of the circle is pale and labelled Left, and half is red and labelled Lost. Text says more than half the ramparts are gone since the 1960s.",
+      "caption": "The chart is a simple picture of the claim, not exact measurements."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Digging out the soil",
+          "body": "People take earth from the banks for building and roads."
+        },
+        {
+          "title": "Filling the ditches",
+          "body": "Ditches are filled so houses and shops can be built on top."
+        },
+        {
+          "title": "Cutting streets through",
+          "body": "New roads slice across old walls."
+        },
+        {
+          "title": "Dumping rubbish",
+          "body": "Ditches that are left become dumps for waste. Water, mosquitoes and smell follow."
+        }
+      ]
+    },
+    {
+      "type": "big",
+      "text": "The wall survived centuries of war, but not a few decades of city growth."
+    },
+    {
+      "type": "chapter",
+      "title": "Why does this matter now?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The earthworks were declared a national monument in 1961. They are on Nigeria's tentative list for UNESCO World Heritage, but not yet a full World Heritage site.</p><p>NASA says Benin City has grown by about 1.7 million people in four decades. Many sections are now hidden under buildings.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "palace.jpg",
+      "alt": "A white two-storey building with red tiled roofs and tall columns stands behind a gate on a wide paved courtyard under a blue sky.",
+      "caption": "The Royal Palace of the Oba in Benin City today. The kingdom's history is still part of daily life in Edo State.",
+      "credit": "Kelechukwu Ajoku",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Royal_Palace_of_the_Oba_of_Benin.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>For an environmental health officer, those old ditches matter in two ways. Choked, rubbish-filled ditches breed mosquitoes and flood streets. Protected and cleaned, they could be parks and heritage trails.</p><p>The same trench that kept an army out can keep a city healthy, if people look after it.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Still argued",
+      "body": "<p><p>The exact total length is debated. Some estimates are far smaller than 16,000 km, and satellites cannot see the buried or flattened parts.</p><p>The Guinness record covers all the linear earthworks across the region, not only the moat around the city.</p></p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "The Kingdom of Benin dug a huge network of ditches and banks, over many centuries, with human hands.",
+        "The inner earthwork was a defence with nine gates, and the outer lines marked boundaries.",
+        "Much of it has been lost since the 1960s to building, filling in, roads and rubbish.",
+        "NASA, using satellite images, can still trace faint green lines of the old ditches."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "How did builders make a rampart and a ditch at the same time?",
+      "options": [
+        "By pouring water into the ground",
+        "By bringing stones from far away",
+        "By piling the dug-out soil beside the ditch"
+      ],
+      "answer": 2,
+      "explanation": "Nothing is wasted: the hole and the hill come from the same job."
+    },
+    {
+      "question": "Why might the work have been done in the dry season?",
+      "options": [
+        "The soil is softest then",
+        "Digging is easier and the ditches do not flood",
+        "Because it is cooler at night"
+      ],
+      "answer": 1,
+      "explanation": "Weather shapes big projects. Rain would turn the ditches into mud and slow the work."
+    },
+    {
+      "question": "Why is organising workers a sign of a strong kingdom?",
+      "options": [
+        "It shows the ruler could plan, feed and direct thousands of people",
+        "It shows people liked digging",
+        "It proves the soil was rich"
+      ],
+      "answer": 0,
+      "explanation": "Moving earth is easy. Moving and feeding thousands of people for weeks is the hard part."
+    },
+    {
+      "question": "Why did the inner earthwork have gates and tolls?",
+      "options": [
+        "To keep animals away",
+        "To let air in",
+        "To control who entered and to collect payment"
+      ],
+      "answer": 2,
+      "explanation": "Gates turned a wall into a tool of order and trade. A city can both protect itself and earn from visitors."
+    },
+    {
+      "question": "Some early European writers described a moat but no wall. What does this suggest?",
+      "options": [
+        "Writers noticed what they expected to call a wall, so we should read old reports with care",
+        "The wall did not exist",
+        "They had never visited"
+      ],
+      "answer": 0,
+      "explanation": "Words carry assumptions. A bank of earth may not look like a wall to a writer used to stone."
+    },
+    {
+      "question": "A claim says Africans built nothing big before colonial times. Which fact answers it best?",
+      "options": [
+        "Benin City is large today",
+        "The Benin earthworks are among the longest earthworks of their era",
+        "Many roads exist in Nigeria"
+      ],
+      "answer": 1,
+      "explanation": "To answer a claim, point to evidence that can be checked. Satellite photos and records both show the earthworks."
+    },
+    {
+      "question": "Which of these has damaged the earthworks most in recent decades?",
+      "options": [
+        "Foreign armies",
+        "Floods",
+        "City growth: building, filling ditches, roads and dumping"
+      ],
+      "answer": 2,
+      "explanation": "Slow, everyday changes can destroy more than a war. Each one looks small."
+    },
+    {
+      "question": "A ditch full of rubbish and still water is a health risk mainly because",
+      "options": [
+        "It can breed mosquitoes and block drainage",
+        "It makes the air colder",
+        "It stops people walking"
+      ],
+      "answer": 0,
+      "explanation": "Standing water is the starting point of many mosquito problems. Clearing it is basic public health."
+    },
+    {
+      "question": "You are a local officer. A builder wants to fill in a surviving section of the Iya for a shop. What is the wisest response?",
+      "options": [
+        "Allow it, because buildings matter more than old ditches",
+        "Explain its status as a monument and look for a way to build elsewhere or protect it",
+        "Ignore it, because nobody will notice"
+      ],
+      "answer": 1,
+      "explanation": "Rules and heritage work best when people understand them. Offering an alternative gets more cooperation than just saying no."
+    },
+    {
+      "question": "The \"16,000 km\" figure and the Guinness record are described with care in this lesson. Why?",
+      "options": [
+        "The numbers were made up",
+        "Estimates differ and parts of the network are lost",
+        "Guinness changed its mind"
+      ],
+      "answer": 1,
+      "explanation": "Good history says what is known and what is estimated. That honesty lets readers trust the rest."
+    },
+    {
+      "question": "Satellite photos help study the earthworks. What is their main limit?",
+      "options": [
+        "They cannot show colours",
+        "They only work at night",
+        "Buildings and time have hidden or destroyed many sections"
+      ],
+      "answer": 2,
+      "explanation": "Technology helps but does not replace walking the ground. Archaeologists still need to dig and survey."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#fed7aa"/>
+<circle cx="680" cy="110" r="60" fill="#fde047"/>
+<path d="M0 420 Q200 380 400 420 T800 420 V560 H0Z" fill="#c2410c"/>
+<!-- king -->
+<circle cx="170" cy="260" r="70" fill="#b45309" stroke="#431407" stroke-width="7"/>
+<path d="M108 235 Q170 160 232 235 Q200 205 170 205 Q140 205 108 235Z" fill="#431407"/>
+<path d="M120 190 L145 150 L170 185 L195 150 L220 190Z" fill="#fde047" stroke="#431407" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="145" cy="262" r="8" fill="#431407"/><circle cx="195" cy="262" r="8" fill="#431407"/>
+<path d="M142 300 Q170 280 198 300" fill="none" stroke="#431407" stroke-width="7" stroke-linecap="round"/>
+<rect x="105" y="330" width="130" height="100" rx="24" fill="#7c2d12"/>
+<!-- soldiers -->
+<g stroke="#431407" stroke-width="7"><circle cx="440" cy="290" r="48" fill="#8d5524"/><circle cx="560" cy="310" r="48" fill="#c68642"/><circle cx="680" cy="290" r="48" fill="#a0522d"/></g>
+<g fill="none" stroke="#431407" stroke-width="7" stroke-linecap="round"><path d="M415 320 Q440 300 465 320"/><path d="M535 340 Q560 320 585 340"/><path d="M655 320 Q680 300 705 320"/><path d="M415 275 L435 280 M465 275 L445 280"/><path d="M535 295 L555 300 M585 295 L565 300"/><path d="M655 275 L675 280 M705 275 L685 280"/></g>
+<g fill="#7c2d12"><rect x="405" y="340" width="70" height="90" rx="20"/><rect x="525" y="360" width="70" height="70" rx="20"/><rect x="645" y="340" width="70" height="90" rx="20"/></g>
+<rect x="250" y="40" width="300" height="80" rx="40" fill="#fff" stroke="#431407" stroke-width="7"/>
+<text x="400" y="94" font-size="46" font-weight="bold" fill="#431407" text-anchor="middle">Enough!</text>
+<path d="M240 460 H560" stroke="#fff" stroke-width="0"/>
+<text x="400" y="525" font-size="34" font-weight="bold" fill="#fff" text-anchor="middle">The army says no</text>
+</svg>

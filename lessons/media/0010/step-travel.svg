@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#0c4a6e"/>
+<rect y="450" width="800" height="110" fill="#15803d"/>
+<circle cx="120" cy="120" r="50" fill="#fcd34d"/>
+<rect x="60" y="90" width="120" height="60" rx="10" fill="#38bdf8" stroke="#fff" stroke-width="5"/>
+<rect x="95" y="75" width="50" height="90" rx="12" fill="#fcd34d" stroke="#fff" stroke-width="5"/>
+<path d="M190 150 L640 410" stroke="#fff" stroke-width="10" stroke-dasharray="2 24" stroke-linecap="round"/>
+<g fill="#fcd34d" stroke="#1e1b4b" stroke-width="4"><circle cx="300" cy="212" r="20"/><circle cx="450" cy="298" r="20"/></g>
+<rect x="640" y="380" width="70" height="110" rx="14" fill="#f8fafc" stroke="#fcd34d" stroke-width="6"/>
+<rect x="650" y="395" width="50" height="65" rx="5" fill="#0ea5e9"/>
+<rect x="60" y="470" width="500" height="64" rx="32" fill="#fff"/>
+<text x="310" y="515" font-size="34" font-weight="bold" fill="#0c4a6e" text-anchor="middle">light is fast, not instant</text>
+</svg>

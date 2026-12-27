@@ -1,0 +1,379 @@
+{
+  "id": "alexander-last-words",
+  "number": 11,
+  "subject": "History",
+  "color": "#7c2d12",
+  "accent": "#fcd34d",
+  "title": "The King Who Could Not Speak",
+  "intro": "In June 323 BCE, a 32-year-old king lay dying in Babylon. Everyone wants to know his last words. Did he say any?",
+  "minutes": 9,
+  "source": {
+    "name": "Livius.org: Arrian on the death of Alexander",
+    "url": "https://livius.org/sources/content/arrian/anabasis/the-death-of-alexander"
+  },
+  "series": null,
+  "hero": {
+    "src": "mosaic.jpg",
+    "alt": "A mosaic made of tiny coloured stones showing a young man with dark curly hair, a worried face, a breastplate with a small face on it.",
+    "credit": "Unknown artist, Pompeii (detail)",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Alexander_the_Great_mosaic_(cropped).jpg",
+    "licence": "Public domain"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Who dies at 32 and is still famous?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It is June 323 BCE, in the hot city of Babylon. A king has been ill with fever for almost two weeks. His soldiers fear he is already dead.</p><p>So they demand to see him. One by one, they file past his bed.</p>"
+    },
+    {
+      "type": "number",
+      "value": "32",
+      "label": "years old when he died, after about 13 years as king"
+    },
+    {
+      "type": "text",
+      "body": "<p>The king is Alexander III of Macedon. Later ages call him <b>Alexander the Great</b>. He cannot speak. He greets each soldier with a movement of his right hand.</p><p>That, at least, is what Arrian, a Greek historian, says.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Alexander's empire stretched from Greece and Egypt to north-west India. How long did he take to build it?",
+      "options": [
+        "About 3 years",
+        "About 11 years",
+        "About 40 years"
+      ],
+      "answer": 1,
+      "reveal": "About 11 years of campaigning, between 334 BCE and his death. That speed is a big part of why people still tell his story."
+    },
+    {
+      "type": "chapter",
+      "title": "How does a prince become king at 20?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Alexander was born in 356 BCE in Pella, in the kingdom of Macedon, north of Greece. His father, King Philip II, had built a very good army.</p><p>When Alexander was about 13, Philip hired a famous teacher for him: the thinker Aristotle.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "bust.jpg",
+      "alt": "A white marble head of a young man with thick curly hair and eyes that look slightly upwards.",
+      "caption": "A marble head in an Istanbul museum, carved long after he died. Artists kept making heads like this for centuries.",
+      "credit": "Satdeep Gill",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Bust_of_Alexander_the_Great.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>In 336 BCE, Philip was murdered by his own bodyguard. Alexander, aged 20, was proclaimed king.</p><p>Imagine running a country at the age of a first-year university student. And Persia, the huge empire next door, was waiting.</p>"
+    },
+    {
+      "type": "big",
+      "text": "So why did he march on the largest empire in the world?"
+    },
+    {
+      "type": "chapter",
+      "title": "How did he win so far from home?"
+    },
+    {
+      "type": "art",
+      "src": "route.svg",
+      "alt": "A cartoon map. A dotted line runs from a dot labelled Pella past a dot labelled Egypt, then to Babylon, and ends at a dot labelled Beas.",
+      "caption": "The road east in cartoon form. In real life the journey covered thousands of kilometres, mostly on foot."
+    },
+    {
+      "type": "text",
+      "body": "<p>In 334 BCE, he crossed into Asia and won the battle of the Granicus. In 333 BCE came Issus. In 331 BCE came Gaugamela, one of his most famous wins.</p><p>Between those battles he took Egypt, and founded a city there that still carries his name: Alexandria.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "battle.jpg",
+      "alt": "A mosaic of a man in armour with dark curly hair beside a rearing brown horse, with a spear in the air behind him.",
+      "caption": "A Roman floor mosaic found at Pompeii, made long after his death. It shows Alexander charging at the Persian king.",
+      "credit": "Unknown artist, Pompeii (detail)",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Alexander_the_Great_mosaic.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>The Persian king, Darius III, was overthrown. Alexander then reached the old Persian capitals. At Persepolis, ancient writers say, the great palace burned.</p><p>Historians still argue whether the fire was planned, or a drunken accident.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "persepolis.jpg",
+      "alt": "Tall stone columns and a huge stone gateway with carved winged bulls stand under a blue sky with white clouds.",
+      "caption": "The Gate of All Nations at Persepolis, where visitors to the Persian kings once entered. Only a few columns still stand.",
+      "credit": "Shahrokhphoto",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Persepolis_Gate_of_All_Nations.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "He kept going east. Then his own men said stop."
+    },
+    {
+      "type": "chapter",
+      "title": "Why did his own army say no?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In 326 BCE, Alexander beat King Porus at the river Hydaspes, in what is now Pakistan. He wanted to push on to the next river, and the next.</p><p>But his soldiers had been marching for years. They were far from home and worn out.</p>"
+    },
+    {
+      "type": "art",
+      "src": "army.svg",
+      "alt": "A cartoon king with a small crown looks sad, while three cross-faced soldiers on the right stand with arms folded. A speech bubble says Enough.",
+      "caption": "The soldiers did not say it politely. But they said it together."
+    },
+    {
+      "type": "text",
+      "body": "<p>At the Beas river, the army refused to go further. Alexander argued, then he sulked. In the end, he turned back.</p><p>It is one of the rare times a king of that age gave way to his own soldiers.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You are Alexander. Your army will not follow you any further. What is the wiser choice?",
+      "options": [
+        "Push on with the soldiers who still obey",
+        "Turn back and keep the army together",
+        "Disband the army and go home alone"
+      ],
+      "answer": 1,
+      "reveal": "He turned back. An army that has lost faith in its leader is a danger to him. Giving way kept it loyal for the road home."
+    },
+    {
+      "type": "chapter",
+      "title": "What killed him?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Back in Babylon, Alexander was planning new campaigns. Arrian says that, a few days before he fell ill, he sat drinking with friends far into the night.</p><p>Then came the fever. A Babylonian astronomical diary puts his death between the evenings of 10 and 11 June, 323 BCE.</p>"
+    },
+    {
+      "type": "number",
+      "value": "12 to 14",
+      "label": "days of fever before he died, according to ancient accounts"
+    },
+    {
+      "type": "art",
+      "src": "case.svg",
+      "alt": "Three cards on a dark background. A white card says Fever, a yellow card says Poison with a big question mark, and a white card says Illness. A banner reads Nobody can be sure.",
+      "caption": "Historians have named many suspects. None has been proved."
+    },
+    {
+      "type": "text",
+      "body": "<p>Over the years, people have blamed malaria, typhoid, poison and many other illnesses. Poison is a favourite of film-makers.</p><p>Most of these ideas rest on very little evidence. One careful scholar calls the poison theory technically implausible.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Why can't we solve the case?",
+      "body": "<p>No doctor examined him in the way a doctor would today. All we have are old stories, written down by people who were not medical experts, and sometimes long after the event.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Did he really say \"to the strongest\"?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The famous story goes like this. As Alexander lay dying, his generals asked who should rule. He replied, \"To the strongest.\"</p><p>It makes a perfect ending. And that should make you suspicious.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Alexander said \"to the strongest\" on his deathbed, and his generals went to war because of it.",
+      "truth": "Only some ancient writers report it. Arrian, our best source, says he could not speak at the end. He adds that other authors say he answered \"to the best\"."
+    },
+    {
+      "type": "art",
+      "src": "words.svg",
+      "alt": "A worried cartoon king with a big speech bubble that reads: To the strongest, with a question mark. A purple banner below says: or Krateros, with a question mark.",
+      "caption": "One theory is that he said the name of a general, Krateros, and listeners heard \"kratistos\"."
+    },
+    {
+      "type": "text",
+      "body": "<p>In Greek, \"to the strongest\" sounds a little like \"to Krateros\", the name of one of his generals. Some historians suspect a mix-up. Others think the whole scene was invented later.</p><p>Nobody can say for sure. We should enjoy the story but not rely on it.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Real or not, his empire did split into pieces."
+    },
+    {
+      "type": "chapter",
+      "title": "What happened to his empire and his body?"
+    },
+    {
+      "type": "art",
+      "src": "split.svg",
+      "alt": "A rectangle divided into four coloured blocks labelled General 1, General 2, General 3 and General 4, under a banner that says One empire, many pieces.",
+      "caption": "A simple picture. In real life there were more claimants and many more wars."
+    },
+    {
+      "type": "text",
+      "body": "<p>Alexander left no grown heir. His generals, called the <b>Diadochi</b> or successors, fought over his empire for years.</p><p>It broke into pieces. One of his companions, Ptolemy, took Egypt. That began a period historians call the Hellenistic age, when Greek ideas spread across the east.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "356 BCE",
+          "what": "Alexander is born in Pella."
+        },
+        {
+          "when": "336 BCE",
+          "what": "His father is murdered and Alexander becomes king."
+        },
+        {
+          "when": "331 BCE",
+          "what": "He wins at Gaugamela and founds Alexandria."
+        },
+        {
+          "when": "326 BCE",
+          "what": "His army refuses to go on at the Beas."
+        },
+        {
+          "when": "323 BCE",
+          "what": "He dies in Babylon, aged 32."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>His body set out for Macedon. But Ptolemy turned the procession towards Egypt, and the body was buried first at Memphis. It was later moved to Alexandria.</p><p>By the 4th century CE, nobody knew where his tomb was. It is still lost.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A man so famous that we cannot find his grave, or trust his last words."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Alexander became king at 20, won huge battles in his twenties, and died at 32.",
+        "His army made him turn back at the Beas river, so even great leaders need followers.",
+        "How he died is a mystery, and no theory about it has been proved.",
+        "His famous last words may be a later invention, and his empire broke apart after his death."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why was Alexander, at only 20, able to lead a big campaign soon after becoming king?",
+      "options": [
+        "His father had already built a strong army",
+        "Persia had no army left",
+        "His soldiers were all older than him and ignored orders"
+      ],
+      "answer": 0,
+      "explanation": "Great achievements often rest on groundwork laid by others. Philip's army was Alexander's most important gift."
+    },
+    {
+      "question": "Alexander founded a city in Egypt and gave it his name. What does that tell you about his plans?",
+      "options": [
+        "He wanted a place to hide from Persia",
+        "He meant to leave lasting marks on the lands he took",
+        "He planned to give up the war soon"
+      ],
+      "answer": 1,
+      "explanation": "Founding cities was a way to hold ground and spread Greek ways. Alexandria is still a major city today."
+    },
+    {
+      "question": "A mosaic of Alexander was made long after he died. How much should we trust its details?",
+      "options": [
+        "Fully, because mosaics cannot lie",
+        "Not at all, because art is always wrong",
+        "With care, since the artist was not there and may have wanted to flatter him"
+      ],
+      "answer": 2,
+      "explanation": "Portraits show how later people wanted to remember someone. Good historians compare art with other evidence."
+    },
+    {
+      "question": "Why did Alexander's soldiers refuse to go beyond the Beas river?",
+      "options": [
+        "They were exhausted and far from home after years of marching",
+        "They had run out of weapons",
+        "They believed the river was holy"
+      ],
+      "answer": 0,
+      "explanation": "Even the best army can be pushed too far. A leader who ignores that risks losing everything."
+    },
+    {
+      "question": "Turning back was a hard choice. Why was it probably wiser than forcing the army on?",
+      "options": [
+        "Soldiers forced to march might rebel, and he would lose the army",
+        "He had already won everything he wanted",
+        "The next river was always safe to cross"
+      ],
+      "answer": 0,
+      "explanation": "Power in the end depends on people willing to follow. Knowing when to yield can protect that power."
+    },
+    {
+      "question": "Why is it so hard to know what killed Alexander?",
+      "options": [
+        "The Babylonians hid the body",
+        "Only old, uncertain accounts survive, with no modern medical examination",
+        "He was never actually ill"
+      ],
+      "answer": 1,
+      "explanation": "Without a body or medical records, any theory is a guess. When evidence is thin, be careful with confident claims."
+    },
+    {
+      "question": "A film says Alexander was poisoned. What is the most honest way to describe that claim?",
+      "options": [
+        "Proved, since the film shows it clearly",
+        "One of several theories, with no firm proof",
+        "Impossible, since nobody could have wanted him dead"
+      ],
+      "answer": 1,
+      "explanation": "Films need a villain, and history often does not supply one. A dramatic story is not the same as good evidence."
+    },
+    {
+      "question": "Why should \"To the strongest\" make a historian suspicious, even though it is famous?",
+      "options": [
+        "It is too short to be a real sentence",
+        "It makes a neat ending, and the sources disagree about it",
+        "It is written in Greek"
+      ],
+      "answer": 1,
+      "explanation": "A story that fits too well may have been polished by storytellers. Ask who wrote it, and when."
+    },
+    {
+      "question": "Arrian wrote about Alexander more than four centuries after his death. How did he try to stay reliable?",
+      "options": [
+        "He used writers who served with Alexander, like Ptolemy and Aristobulus",
+        "He invented the dialogue himself",
+        "He only wrote what he had dreamed"
+      ],
+      "answer": 0,
+      "explanation": "Using eyewitness sources is the oldest rule of good history. Even so, Arrian himself says that some of what he reports is only what others say."
+    },
+    {
+      "question": "Alexander named no clear heir. What was the most likely result?",
+      "options": [
+        "A calm hand-over to his eldest general",
+        "Years of struggle among his generals",
+        "The empire stayed whole under a council"
+      ],
+      "answer": 1,
+      "explanation": "Power with no clear rules invites rivals. This is why modern states write down how leaders are chosen."
+    },
+    {
+      "question": "Ptolemy took Alexander's body to Egypt. Why might that have been a clever move?",
+      "options": [
+        "Having the famous king's tomb in his territory gave Ptolemy prestige",
+        "Egypt had the best doctors",
+        "It was the shortest route to Macedon"
+      ],
+      "answer": 0,
+      "explanation": "Symbols matter in politics. Whoever held the body could claim to be Alexander's true heir."
+    },
+    {
+      "question": "You find a story that a famous person's last words were a perfect motto. What should you do first?",
+      "options": [
+        "Share it, since it sounds great",
+        "Check who first wrote it down, and how long after the event",
+        "Assume it is false because it is neat"
+      ],
+      "answer": 1,
+      "explanation": "Checking the source is a habit that works on history and on today's viral messages. Neat does not mean false, but it deserves a second look."
+    }
+  ]
+}

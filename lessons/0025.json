@@ -1,0 +1,374 @@
+{
+  "id": "smallpox-end",
+  "number": 25,
+  "subject": "Health",
+  "color": "#9f1239",
+  "accent": "#fde047",
+  "title": "The Last Person to Catch Smallpox",
+  "intro": "In 1977 a hospital cook in Somalia got a fever. Doctors guessed malaria. It was the last natural case of a disease that once killed millions.",
+  "minutes": 9,
+  "source": {
+    "name": "World Health Organization: Smallpox",
+    "url": "https://www.who.int/health-topics/smallpox"
+  },
+  "series": null,
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Who was the last person to catch smallpox?"
+    },
+    {
+      "type": "text",
+      "body": "<p>October 1977, in the port town of Merca, Somalia. A hospital cook named Ali Maow Maalin gets a fever and a rash. Doctors first think of malaria, then chickenpox.</p><p>It is neither. It is smallpox, and Ali is about to become the last person in the world to catch it the natural way.</p>"
+    },
+    {
+      "type": "number",
+      "value": "2 million",
+      "label": "people died of smallpox in 1967 alone, by the WHO's estimate"
+    },
+    {
+      "type": "text",
+      "body": "<p>Ali survived. Health teams found everyone he had met and watched them for six weeks. Nobody else fell ill.</p><p>Then the world waited, to be sure. In 1980 the World Health Organization declared smallpox gone for good. It remains the only human disease ever wiped out.</p>"
+    },
+    {
+      "type": "big",
+      "text": "How do you kill a disease that killed millions?"
+    },
+    {
+      "type": "chapter",
+      "title": "What was smallpox?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Smallpox was caused by a <b>virus</b>, a germ far smaller than a bacterium that can only multiply inside living cells. It spread from person to person, through the air and close contact.</p><p>About 7 to 17 days after infection came a high fever. Then a rash spread from the face and hands, turning into fluid-filled bumps.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "virus.jpg",
+      "alt": "Black-and-white microscope picture of four dark oval blobs, the smallpox virus, with a textured outer edge.",
+      "caption": "Smallpox viruses under an electron microscope. Each is much smaller than a speck of dust.",
+      "credit": "CDC / Dr. Fred Murphy and Sylvia Whitfield",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Smallpox_virus_virions_TEM_PHIL_1849.JPG",
+      "licence": "Public domain"
+    },
+    {
+      "type": "fact",
+      "title": "How deadly?",
+      "body": "<p><p>Up to 3 in 10 people with smallpox died, says the WHO. Many who lived were left with deep scars, and some lost their sight.</p></p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>In the early 1950s, around 50 million cases happened worldwide each year. In 1967, the WHO estimated 15 million cases and 2 million deaths.</p><p>Yet this disease would be the first to fall. Why this one?</p>"
+    },
+    {
+      "type": "art",
+      "src": "traits.svg",
+      "alt": "Three coloured cards on a dark background. The first shows a smiling face and says only people. The second shows a face covered in red spots and says clear rash. The third shows a vaccine needle and says vaccine.",
+      "caption": "Three things made smallpox beatable. It lived only in people, the rash was easy to spot, and a good vaccine existed."
+    },
+    {
+      "type": "text",
+      "body": "<p>Smallpox only infected humans, so it had no hiding place in animals. A sick person could be spotted by the rash, so cases could be found. And a vaccine already worked.</p><p>Many diseases do not tick all three boxes. Smallpox did.</p>"
+    },
+    {
+      "type": "big",
+      "text": "The vaccine began with a cow."
+    },
+    {
+      "type": "chapter",
+      "title": "Where did the vaccine come from?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In England in the 1790s, a country doctor named Edward Jenner noticed something. Milkmaids who caught cowpox, a mild cow illness, seemed to avoid smallpox.</p><p>On 14 May 1796, he put pus from a cowpox sore into the arm of an eight-year-old boy named James Phipps. Two months later, he tried to infect the boy with smallpox. It did not take.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "jenner.jpg",
+      "alt": "An old black-and-white engraved portrait of a man with wavy hair, a dark coat and a frilly white collar, with the name Jenner below.",
+      "caption": "Edward Jenner. The word vaccine comes from vacca, the Latin for cow.",
+      "credit": "Jean Mathias Fontaine",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_(par_Fontaine).jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "art",
+      "src": "cowshed.svg",
+      "alt": "A cartoon cow on grass and a smiling girl with a red spot on her hand, joined by a dotted curve. A label reads cowpox: mild, then safe.",
+      "caption": "Cowpox is a mild cousin of smallpox. Catching it trains the body to fight the dangerous one."
+    },
+    {
+      "type": "guess",
+      "question": "Jenner's test on a child would never be allowed today. Why do doctors now insist on careful rules before testing a vaccine?",
+      "options": [
+        "Because vaccines are not important",
+        "Because people must give informed consent and be kept safe",
+        "Because it is fashionable"
+      ],
+      "answer": 1,
+      "reveal": "Modern trials need consent and safety checks first. Jenner was lucky. Today's rules exist so luck is not needed."
+    },
+    {
+      "type": "text",
+      "body": "<p>The idea worked, but making enough vaccine and reaching every person took nearly two centuries.</p><p>By 1967, smallpox still raged in dozens of countries. The WHO launched an intensified drive to end it.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Could you vaccinate the whole world?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The first plan was to vaccinate everyone. But that proved too slow. Villages were far apart, roads were poor, and some people could not be reached.</p><p>Then the teams tried something cleverer. Do not chase everyone. Chase the virus.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Find the case fast",
+          "body": "Health workers visited markets, schools and homes to ask: has anyone got the rash? Some programmes even offered a reward for reporting a case.",
+          "src": "step-find.svg",
+          "alt": "A cartoon house with a magnifying glass above it."
+        },
+        {
+          "title": "Trace who they met",
+          "body": "Teams worked out who had been near the sick person.",
+          "src": "step-trace.svg",
+          "alt": "Three cartoon houses joined by dotted lines, with a sick face on the first roof."
+        },
+        {
+          "title": "Vaccinate the ring",
+          "body": "They vaccinated those people and their neighbours. This built a ring of protection around the case.",
+          "src": "step-jab.svg",
+          "alt": "Two cartoon people, one getting a jab."
+        },
+        {
+          "title": "Watch for weeks",
+          "body": "Teams kept watching for about six weeks, long enough for any hidden case to show.",
+          "src": "step-watch.svg",
+          "alt": "A cartoon house with a clock showing six weeks."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "ring.svg",
+      "alt": "A cartoon sick person above a house in the centre of two red circles. Seven people stand in the circles. A label reads vaccinate the circle.",
+      "caption": "Ring vaccination: protect the people the virus is most likely to reach next."
+    },
+    {
+      "type": "guess",
+      "question": "One case turns up in a village. What is the smartest first move?",
+      "options": [
+        "Vaccinate the entire country",
+        "Vaccinate the people around the case, fast",
+        "Wait and see if it spreads"
+      ],
+      "answer": 1,
+      "reveal": "The ring works because the virus can only reach people near the sick person. Protect them first and the chain breaks."
+    },
+    {
+      "type": "photo",
+      "src": "needle.jpg",
+      "alt": "A gloved hand holds a thin metal needle with a small two-pronged fork at the tip, against a blue background.",
+      "caption": "The bifurcated needle. A drop of vaccine sat between the two prongs, so a tiny dose went a long way.",
+      "credit": "James Gathany, CDC",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Smallpox_vaccination_needle.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "big",
+      "text": "Cheap, simple tools carried the final push."
+    },
+    {
+      "type": "chapter",
+      "title": "How did it end?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Month by month, countries became free. The last natural case of the more deadly kind was a young girl, Rahima Banu, in Bangladesh in 1975. Then came Ali in 1977.</p><p>Teams hunted for any hidden case for two more years. None turned up.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "1796",
+          "what": "Jenner shows cowpox protects against smallpox."
+        },
+        {
+          "when": "1967",
+          "what": "The WHO launches an intensified drive."
+        },
+        {
+          "when": "1977",
+          "what": "Ali Maow Maalin, in Somalia, is the last natural case."
+        },
+        {
+          "when": "1978",
+          "what": "A lab accident in Birmingham, England, kills a medical photographer, Janet Parker."
+        },
+        {
+          "when": "1980",
+          "what": "The WHO declares smallpox eradicated."
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "A story with a sad twist",
+      "body": "<p><p>The 1978 case was not natural. The virus escaped from a laboratory in England. After that, labs holding the virus were tightened and cut to a very few.</p></p>"
+    },
+    {
+      "type": "chapter",
+      "title": "What does smallpox teach us now?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The smallpox story shows that a disease can be beaten with teamwork, good tools, and smart tactics. Health teams from many countries worked together, and many vaccinators were local people.</p><p>Ali himself later helped fight polio in Somalia.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "campagne.jpg",
+      "alt": "A black-and-white health poster with the words Campagne contre la variole et la rougeole, a photo of a smiling boy having a jet injector put against his arm, and smaller text in local languages.",
+      "caption": "A French and local-language poster urging parents to vaccinate their children against smallpox and measles.",
+      "credit": "CDC",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Campagne_variole.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>The same ring methods and local teams helped later campaigns. In August 2020, Nigeria and the rest of the WHO African Region were declared free of wild polio.</p><p>The lesson is simple. Find cases fast, protect the people around them, and never stop until the last one is gone.</p>"
+    },
+    {
+      "type": "big",
+      "text": "One disease is gone. The method is still here."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Smallpox was a deadly virus that killed up to 3 in 10 of the people who caught it.",
+        "Edward Jenner showed in 1796 that cowpox protects against smallpox, giving us the first vaccine.",
+        "Ring vaccination found each case, then protected the people around it, and ended the disease.",
+        "The last natural case was in 1977, and the WHO declared smallpox eradicated in 1980."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why did health teams watch Ali's contacts for six weeks, even though nobody seemed sick?",
+      "options": [
+        "They had nothing better to do",
+        "The virus could show up days later, so they had to be sure",
+        "The vaccine takes six weeks to work"
+      ],
+      "answer": 1,
+      "explanation": "Diseases have an incubation period. Waiting past it is the only way to be sure no hidden case remains."
+    },
+    {
+      "question": "Why does a virus that lives only in humans make eradication more possible?",
+      "options": [
+        "It cannot hide in animals and come back",
+        "Humans can fight any virus",
+        "Animals spread it faster"
+      ],
+      "answer": 0,
+      "explanation": "No animal reservoir means that if you stop it in people, it has nowhere to return from. Many diseases lack that advantage."
+    },
+    {
+      "question": "Why was it a big help that smallpox caused a clear rash?",
+      "options": [
+        "It made the vaccine work better",
+        "It killed the virus",
+        "Workers could spot cases and act quickly"
+      ],
+      "answer": 2,
+      "explanation": "A disease you can see is a disease you can find. Silent infections, like many cases of polio, are much harder."
+    },
+    {
+      "question": "What clue did Jenner follow?",
+      "options": [
+        "Cows were never sick",
+        "Milkmaids who caught cowpox seemed safe from smallpox",
+        "Children recovered faster than adults"
+      ],
+      "answer": 1,
+      "explanation": "He noticed a pattern others ignored. Good science often begins by asking why a group is different."
+    },
+    {
+      "question": "Why would a test like Jenner's be forbidden today?",
+      "options": [
+        "The boy was a child who could not give informed consent, and the risks were unknown",
+        "Cowpox is too rare",
+        "Nobody is allowed to test any vaccine"
+      ],
+      "answer": 0,
+      "explanation": "Medicine progressed because of rules that put patients first. The aim is the same discovery, with far less risk."
+    },
+    {
+      "question": "Mass vaccination of everyone proved too slow. Why was ring vaccination wiser?",
+      "options": [
+        "It skipped vaccines",
+        "It needed no health workers",
+        "It focused effort where the virus was about to go"
+      ],
+      "answer": 2,
+      "explanation": "With limited vaccine and workers, aim at the highest-risk people. This is how health teams still contain outbreaks such as cholera and Ebola."
+    },
+    {
+      "question": "Why did the bifurcated needle matter for a huge campaign?",
+      "options": [
+        "It was painless",
+        "It was cheap, simple and used little vaccine",
+        "It could be used by only doctors"
+      ],
+      "answer": 1,
+      "explanation": "A tool that is cheap and easy to learn can be used by thousands of workers. Simple tools often beat clever ones at scale."
+    },
+    {
+      "question": "Why did the WHO wait until 1980 to declare smallpox gone, though the last case was in 1977?",
+      "options": [
+        "It needed years of searching to be sure no hidden cases remained",
+        "The paperwork was slow",
+        "A new case appeared in 1979"
+      ],
+      "answer": 0,
+      "explanation": "Declaring victory too soon is risky. Absence of evidence only counts after a thorough search."
+    },
+    {
+      "question": "The 1978 case came from a laboratory. What does it suggest about keeping virus samples?",
+      "options": [
+        "Labs should never study viruses",
+        "Samples cannot spread",
+        "They must be held under very strict safety rules"
+      ],
+      "answer": 2,
+      "explanation": "The risk of an escaped germ is why high-security labs exist. Studying dangerous viruses needs careful protection for everyone."
+    },
+    {
+      "question": "A health officer in Lagos hears of one case of measles in a school. Which lesson from smallpox applies?",
+      "options": [
+        "Wait for more cases before acting",
+        "Find contacts quickly and check vaccination status around the case",
+        "Close all schools for a year"
+      ],
+      "answer": 1,
+      "explanation": "The ring idea works for many diseases that spread person to person. Speed is what stops chains."
+    },
+    {
+      "question": "What do the local vaccinators and the Nigerian polio success have in common?",
+      "options": [
+        "Trusted local workers did much of the key work",
+        "Both used the same needle",
+        "Both took only a year"
+      ],
+      "answer": 0,
+      "explanation": "People trust their neighbours. Good campaigns put local people at the front."
+    }
+  ],
+  "hero": {
+    "src": "niger.jpg",
+    "alt": "A black-and-white photo of a man with long braided hair and heavy necklaces looking aside while a hand holds a jet injector gun against his upper arm.",
+    "credit": "CDC / Dr. J. D. Millar",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Fighting_smallpox_in_Niger,_1969.jpg",
+    "licence": "Public domain"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "id": "mangroves",
+  "number": 12,
+  "subject": "Environment",
+  "color": "#047857",
+  "accent": "#ffd23f",
+  "title": "The Forest That Stands in the Sea",
+  "intro": "Twice a day the ocean walks in and drowns their feet. These trees keep growing anyway, and they guard a coastline for millions of people.",
+  "minutes": 8,
+  "source": {
+    "name": "FAO: Mangroves",
+    "url": "https://www.fao.org/forestry/mangrove/en/"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A tunnel of tangled arching brown roots over still, tea-coloured water, with green leaves above and a sandy bank at the front.",
+    "credit": "Dammy25",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Mangrove_trees_with_visible_breathing_roots.jpg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "How can a tree live in salt water?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Imagine a tree that gets drowned every day. The tide rises, covers its roots in salty sea water, and an hour or two later runs away again.</p><p>Almost any other tree would die within weeks. These trees are called <b>mangroves</b>, and they thrive on it.</p>"
+    },
+    {
+      "type": "number",
+      "value": "14.8 million",
+      "label": "hectares of mangrove forest grow along tropical coasts worldwide, says the FAO"
+    },
+    {
+      "type": "text",
+      "body": "<p>They grow where land meets sea: coasts, lagoons and river deltas. Nigeria's Niger Delta holds what is often called the biggest mangrove forest in Africa.</p><p>Salt water is poison to most plants. So what is the trick?</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Sea water is far too salty for ordinary trees. How might a mangrove cope?",
+      "options": [
+        "It drinks only when it rains",
+        "It keeps most of the salt out at its roots",
+        "It stores all the salt in its trunk forever"
+      ],
+      "answer": 1,
+      "reveal": "Many mangroves block most of the salt at the root. Some also push salt out through their leaves."
+    },
+    {
+      "type": "chapter",
+      "title": "Where does the salt go?"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "The roots act like a filter",
+          "body": "Root cells hold back much of the salt, so water that rises into the tree is far fresher than the sea."
+        },
+        {
+          "title": "Water climbs the trunk",
+          "body": "The tree pulls the filtered water upward, all the way to the leaves."
+        },
+        {
+          "title": "Leftover salt is dumped",
+          "body": "Some species push extra salt out through their leaves. It dries into white crystals on the leaf."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "salt-filter.svg",
+      "alt": "Cartoon mangrove tree standing in blue water. Sad salt cubes are blocked at its roots, fresh water rises up the trunk, and happy salt cubes leave through the leaves.",
+      "caption": "Roots turn most of the salt away. What gets through leaves the tree as crystals on its leaves."
+    },
+    {
+      "type": "big",
+      "text": "A tree with wet feet has a second problem: air."
+    },
+    {
+      "type": "chapter",
+      "title": "How does a root breathe in mud?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Roots need oxygen too. But the mud under a mangrove is soaked in water, and it has almost no oxygen in it.</p><p>So mangroves grow roots that rise up into the air. Red mangroves arch on tall <b>stilt roots</b>. Others send up pencil-like roots called <b>pneumatophores</b>, which poke above the mud like snorkels.</p>"
+    },
+    {
+      "type": "art",
+      "src": "tides.svg",
+      "alt": "Two panels of a mangrove tree. At high tide, water covers the lower trunk and the short pencil roots. At low tide, the roots are in the air and an arrow shows air going in.",
+      "caption": "At low tide the roots take in air. At high tide they wait. Little pores in the bark let the air through."
+    },
+    {
+      "type": "photo",
+      "src": "mudskipper.jpg",
+      "alt": "Two mudskipper fish with bulging eyes perch on a wet brown rock, with their front fins propped like arms.",
+      "caption": "Mudskippers, photographed in West Africa, hop about on mangrove mud at low tide. They can breathe air through their skin.",
+      "credit": "Bjørn Christian Tørrissen",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:GambianMudskippers.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "fact",
+      "title": "The seed that is thrown like a dart",
+      "body": "<p><p>Red mangrove seeds begin to sprout while still hanging on the tree. When they drop, a long green shoot can stick in the mud like a dart, or float away on the tide to start a forest somewhere new.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "Tangled roots make a perfect hiding place. Who is hiding there?"
+    },
+    {
+      "type": "chapter",
+      "title": "Who lives in the roots?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Look at that thick maze of roots. A big fish cannot swim through it. A small one can.</p><p>That is why mangroves are called nurseries. The FAO says they are homes, spawning grounds and nurseries for fish, crabs and shrimps.</p>"
+    },
+    {
+      "type": "art",
+      "src": "nursery.svg",
+      "alt": "Underwater cartoon of tall mangrove roots with small yellow and orange fish hiding between them. A red crab sits on the mud and a big green fish waits at the edge.",
+      "caption": "Small fish are safe inside the maze. When they grow big, they swim out to the open sea, where people fish."
+    },
+    {
+      "type": "photo",
+      "src": "epe.jpg",
+      "alt": "Two people paddle wooden canoes along a calm, dark waterway lined with bright green grass and palms under a cloudy sky.",
+      "caption": "A creek near Epe, Lagos State. For thousands of coastal families, such waterways are roads, markets and fishing grounds all in one.",
+      "credit": "Dotun55",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Through_Epe_Mangrove.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Crabs, periwinkles, shrimps and fish from mangrove waters end up in cooking pots and markets far inland. In the Niger Delta, many families depend on them for food and money.</p><p>So the forest feeds people. But does it do anything else for them?</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Can a forest stop a storm?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Waves carry energy. When a big wave hits a bare beach, all that energy hits houses.</p><p>A mangrove forest is a crowd of trunks and roots. The FAO says mangroves reduce erosion, wave energy and storm surge, the dome of sea water a storm pushes onto land.</p>"
+    },
+    {
+      "type": "art",
+      "src": "waves.svg",
+      "alt": "Cartoon coast. On the left, big white arrows of waves reach a red house on bare sand. On the right, four mangrove trees on dark mud meet the waves with a small arrow.",
+      "caption": "Left: waves arrive with full strength. Right: roots rub away most of the wave's force before it reaches land."
+    },
+    {
+      "type": "guess",
+      "question": "A tidal wave of storm water heads for two villages. One has a mangrove belt in front. What happens?",
+      "options": [
+        "Both villages flood equally",
+        "The village behind the mangroves gets a gentler, smaller surge",
+        "The mangroves are washed away at once"
+      ],
+      "answer": 1,
+      "reveal": "No forest stops every storm. But dense roots take away much of the power, and so buy people time and safety."
+    },
+    {
+      "type": "number",
+      "value": "6 billion+",
+      "label": "tonnes of carbon are stored in the world's mangroves, says the FAO"
+    },
+    {
+      "type": "text",
+      "body": "<p>That is the other secret. Mangroves lock up huge amounts of <b>carbon</b>, the element that makes up much of a tree and is also in the carbon dioxide that warms our planet. Much of it sits buried in the mud, below the trees.</p><p>If a mangrove is cut and the mud is dug up, some of that carbon may go back into the air.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "What is killing the mangroves?"
+    },
+    {
+      "type": "photo",
+      "src": "defor.jpg",
+      "alt": "A man in a grey T-shirt stands barefoot with his back to us on a wide patch of bare grey mud where mangrove trees have been cleared, with green forest on both sides.",
+      "caption": "A cleared patch of red mangrove near Port Harcourt. Once the roots are gone, the mud has nothing to hold it.",
+      "credit": "Chinemerem Ibekwe",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Deforested_Red_mangrove_area_Port_Harcourt.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>The FAO lists three main threats: <b>conversion</b> (turning the forest into something else, such as shrimp ponds, farms or buildings), overuse, and damage from poor management.</p><p>In the Niger Delta, scientists also point to oil spills and to the cutting of mangrove wood for fuel.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Mangrove swamps are useless, smelly mud that is best cleared for building.",
+      "truth": "They are fish nurseries, storm barriers and carbon stores. Clearing them costs far more than the land is worth."
+    },
+    {
+      "type": "text",
+      "body": "<p>Oil that coats the roots can choke them. Where mangroves are damaged, the <b>nipa palm</b>, a tree from Asia planted along riverbanks in the delta, can take over. It gives far fewer benefits than the mangrove it replaces.</p><p>So what can people do?</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "How do you bring a forest back?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Restoring a forest is not just planting. Tides, mud and salt all have to be right, or the seedlings die. Where it works, communities plant the right species in the right place, and then guard it.</p><p>Cutting less wood, using fuel-saving stoves for smoking fish, and keeping oil and waste out of the creeks all help.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A healthy mangrove coast is a wall, a farm and a nursery in one."
+    },
+    {
+      "type": "text",
+      "body": "<p>For an environmental health officer, this matters. A healthy mangrove coast means safer houses, steadier food and fewer people pushed out by floods.</p><p>You only see what it was worth once it is gone.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A tree that stands in the sea is standing in for us."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Mangroves handle salt water by blocking most of the salt at the roots and pushing the rest out through the leaves.",
+        "Their roots rise above the mud, so they can breathe in places with no oxygen.",
+        "They are fish nurseries, storm barriers and stores of carbon.",
+        "Clearing, oil pollution and invading palms are shrinking them, so protecting them protects coasts and food."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why is a mangrove's trick for handling salt so useful to it?",
+      "options": [
+        "It makes the tree taste sweet to fish",
+        "It lets the tree live where almost no other tree can, so it has the space to itself",
+        "It allows the tree to grow without water"
+      ],
+      "answer": 1,
+      "explanation": "Surviving where others fail is an advantage in nature. Few competitors means more room and light."
+    },
+    {
+      "question": "Most of the salt in the sea water is kept out at which part of the tree?",
+      "options": [
+        "The leaves",
+        "The seeds",
+        "The roots"
+      ],
+      "answer": 2,
+      "explanation": "The roots do the first, big job. Leaves only clear up what slips through."
+    },
+    {
+      "question": "Mud under mangroves has almost no oxygen. Why do many mangroves have roots that stick up into the air?",
+      "options": [
+        "So the roots can take in air when the water drops",
+        "To catch rain",
+        "To hold up the tree's fruit"
+      ],
+      "answer": 0,
+      "explanation": "It is a design that solves a real problem. Roots above the mud work like snorkels."
+    },
+    {
+      "question": "A pneumatophore is best described as",
+      "options": [
+        "A salt crystal on a leaf",
+        "A fish that walks on land",
+        "A mangrove root that sticks up to take in air"
+      ],
+      "answer": 2,
+      "explanation": "The name comes from Greek words for air and carry. It tells you what the root does."
+    },
+    {
+      "question": "Why do small fish and crabs like living among mangrove roots?",
+      "options": [
+        "The roots make the water warmer",
+        "Big hunters cannot easily get through the maze",
+        "The roots give off food pellets"
+      ],
+      "answer": 1,
+      "explanation": "Safe places for the young keep the fish supply going. That is why fishing areas near mangroves can be so rich."
+    },
+    {
+      "question": "A fishing village loses the mangroves next to it. What is the most likely result over several years?",
+      "options": [
+        "Fewer fish and crabs to catch",
+        "More fish, because the water is open",
+        "No change at all"
+      ],
+      "answer": 0,
+      "explanation": "Take away the nursery and fewer young fish grow up. The harm shows up slowly, so people often notice it late."
+    },
+    {
+      "question": "How do mangrove forests protect a coast from storms?",
+      "options": [
+        "They push the sea away",
+        "They make storms weaker far out at sea",
+        "Their roots and trunks slow waves and lower the surge"
+      ],
+      "answer": 2,
+      "explanation": "They cannot stop a storm, only take away some of its force. Every bit of slowing saves some damage."
+    },
+    {
+      "question": "A town wants to clear mangroves in front of it to build a beach hotel. What is the strongest argument against?",
+      "options": [
+        "It would lose a storm barrier and fish nursery that are hard to replace",
+        "The hotel will cost too much money",
+        "Mangroves look nicer than beaches"
+      ],
+      "answer": 0,
+      "explanation": "The best arguments count what the forest does for free. Replacing it with sea walls and fish farms costs a lot."
+    },
+    {
+      "question": "Why does cutting mangroves and digging up their mud matter for the climate?",
+      "options": [
+        "It makes the sea level fall",
+        "Stored carbon can escape into the air",
+        "It makes more salt in the air"
+      ],
+      "answer": 1,
+      "explanation": "Trees and mud both hold carbon. Disturbing the mud can free what has been stored for centuries."
+    },
+    {
+      "question": "Oil pollution kills mangroves and an Asian palm spreads in. Why is that a worse deal than it first looks?",
+      "options": [
+        "The palm needs no soil",
+        "The palm grows in the sea",
+        "The palm gives far fewer of the benefits of mangroves"
+      ],
+      "answer": 2,
+      "explanation": "Green does not always mean healthy. A forest swapped for one type of tree can lose its services."
+    },
+    {
+      "question": "You are an environmental health officer in a creek community that burns mangrove wood to smoke fish. What is the wisest first step?",
+      "options": [
+        "Help them find cleaner, fuel-saving stoves and other fuels, and replant",
+        "Ban smoking fish at once",
+        "Move all the families away"
+      ],
+      "answer": 0,
+      "explanation": "Rules that take away people's income often fail. Solutions that protect the forest and the family's food work for longer."
+    }
+  ]
+}

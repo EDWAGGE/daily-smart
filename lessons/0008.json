@@ -1,0 +1,395 @@
+{
+  "id": "elliptic-curve-claim",
+  "number": 8,
+  "subject": "Mathematics",
+  "color": "#6d28d9",
+  "accent": "#fde047",
+  "title": "Did a Machine Just Win a Million Dollars?",
+  "intro": "OpenAI says its AI cracked a 60-year-old puzzle. One computer says the logic holds. Why are mathematicians not cheering yet?",
+  "minutes": 9,
+  "source": {
+    "name": "Scientific American: OpenAI solves million-dollar math problem, the Birch and Swinnerton-Dyer conjecture",
+    "url": "https://www.scientificamerican.com/article/openai-solves-million-dollar-math-problem-the-birch-and-swinnerton-dyer-conjecture/"
+  },
+  "series": null,
+  "hero": {
+    "src": "edsac.jpg",
+    "alt": "Black-and-white photo of two men standing in front of tall racks of valves that fill a room.",
+    "credit": "Computer Laboratory, University of Cambridge",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:EDSAC_(12).jpg",
+    "licence": "CC BY 2.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "What happened on Saturday night?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It is Saturday, 19 December 2026. While many people are relaxing, OpenAI puts a pile of files online.</p><p>The company says its AI has cracked a puzzle that beat the best human minds for about 60 years.</p>"
+    },
+    {
+      "type": "number",
+      "value": "$1 million",
+      "label": "the prize offered for solving it"
+    },
+    {
+      "type": "text",
+      "body": "<p>The puzzle is the <b>Birch and Swinnerton-Dyer conjecture</b>. A <b>conjecture</b> is a guess that looks true but has no proof yet.</p><p>A <b>proof</b> is a chain of logic with no gaps. One weak link, and the whole thing falls.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A company says it has solved a famous maths puzzle. What should you ask first?",
+      "options": [
+        "Who else has checked it?",
+        "How many pages is it?",
+        "How much did it cost?"
+      ],
+      "answer": 0,
+      "reveal": "Checking is everything. A long document can still hide one broken step. Keep that question in your pocket."
+    },
+    {
+      "type": "big",
+      "text": "First, what on earth is the puzzle?"
+    },
+    {
+      "type": "chapter",
+      "title": "What is the puzzle about?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Start with an equation like this: <b>y² = x³ − 25x</b>. Draw every pair of numbers that fits and you get a smooth line.</p><p>Mathematicians call it an <b>elliptic curve</b>. It is not an ellipse, despite the name.</p>"
+    },
+    {
+      "type": "big",
+      "text": "It looks like a simple bendy line. It hides a monster."
+    },
+    {
+      "type": "text",
+      "body": "<p>Now the game. Find points where both x and y are whole numbers or neat fractions. These are <b>rational points</b>.</p><p>Try x = −4 and y = 6. Both sides give 36. You found one!</p>"
+    },
+    {
+      "type": "art",
+      "src": "curve.svg",
+      "alt": "A yellow curve on a purple background. A pink straight line crosses it through two white points and a third green point labelled new point.",
+      "caption": "The old trick: a straight line through two neat points hits the curve again at a third neat point."
+    },
+    {
+      "type": "text",
+      "body": "<p>That trick is magic. Two points make a third. The third helps make a fourth. Sometimes the chain never ends.</p><p>Sometimes a curve has only a few neat points, and then it stops.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "fermat.jpg",
+      "alt": "A bust of a man with long curly hair above a sign reading Fermat, mathematician.",
+      "caption": "Puzzles about whole numbers and fractions fascinated Pierre de Fermat, a French lawyer of the 1600s who did maths in his spare time.",
+      "credit": "Didier Descouens",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Capitole_Toulouse_-_Salle_Henri-Martin_-_Buste_de_Pierre_de_Fermat.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "big",
+      "text": "So how can you tell which curve has endless points?"
+    },
+    {
+      "type": "chapter",
+      "title": "How many seeds does a curve need?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Think of points as plants and the line trick as watering. From a few <b>seed points</b>, you can grow all the others.</p><p>The number of seeds that keep growing new points is called the curve's <b>rank</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "rank.svg",
+      "alt": "Three smiling flower pots labelled rank 0, rank 1 and rank 2. Higher ranks have more seedlings and more dots above them.",
+      "caption": "Rank 0 means only a handful of points. Rank 1 or more means they never run out."
+    },
+    {
+      "type": "text",
+      "body": "<p>In 1922 Louis Mordell proved that a few seeds are always enough. But he gave no sure way to count them.</p><p>You can hunt for points for years. A seed might have a fraction with huge numbers in it.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You search a curve for a week and find no endless chain of points. What does that show?",
+      "options": [
+        "The rank is definitely 0",
+        "Nothing for sure, the seed may be very big",
+        "The curve has no points at all"
+      ],
+      "answer": 1,
+      "reveal": "Not finding something is not proof it isn't there. That is why mathematicians wanted a shortcut."
+    },
+    {
+      "type": "chapter",
+      "title": "What did two men and a huge computer notice?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In the early 1960s, Bryan Birch and Peter Swinnerton-Dyer in Cambridge had a rare toy: a computer.</p><p>It was called EDSAC 2. They asked it to do thousands of dull sums.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "edsac-room.jpg",
+      "alt": "Black-and-white photo of a long row of tall electronic racks with a desk and printer at one end.",
+      "caption": "This is the first EDSAC, an older sister of the machine the pair used. One computer filled a whole room.",
+      "credit": "Computer Laboratory, University of Cambridge",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:EDSAC_(19).jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Their idea was <b>clock arithmetic</b>. On a 7-hour clock, you only use the numbers 0 to 6. After 6 comes 0 again.</p><p>So you can count every solution of the curve on that clock. Then try an 11-hour clock, a 13-hour clock, and more.</p>"
+    },
+    {
+      "type": "art",
+      "src": "clock.svg",
+      "alt": "A clock face with numbers 0 to 6, its hand pointing at 3, beside the words 10 lands on 3.",
+      "caption": "On a 7-hour clock, 10 is the same as 3. Small clocks make hard equations easy to check."
+    },
+    {
+      "type": "text",
+      "body": "<p>They saw a pattern. Curves with higher rank tended to have extra solutions on the clocks.</p><p>They bundled all the clock counts into one machine, called an <b>L-function</b>. Then they looked at it at the number 1.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Their guess: how flat that machine lies at zero tells you the rank."
+    },
+    {
+      "type": "fact",
+      "title": "A guess and a stronger guess",
+      "body": "<p>The first part says the flatness equals the rank. The fuller guess also gives an exact formula for how the machine leaves zero.</p><p>Remember these two parts. They matter a lot in the next chapter.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Do mathematicians agree it is solved?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Not yet. In 2000 the Clay Mathematics Institute picked this as one of seven great problems, each worth $1 million.</p><p>When this lesson was written, in December 2026, Clay still listed it as <b>unsolved</b>.</p>"
+    },
+    {
+      "type": "number",
+      "value": "7",
+      "label": "great problems on Clay's list, and only one was solved before the AI claims began"
+    },
+    {
+      "type": "text",
+      "body": "<p>OpenAI posted four papers, about 2,570 pages in all. The main one runs to 896 pages.</p><p>It also posted the proof in <b>Lean</b>, a computer language that checks every step of logic.</p>"
+    },
+    {
+      "type": "art",
+      "src": "checker.svg",
+      "alt": "A friendly robot points at a chain of three boxes, each with a green tick beside it.",
+      "caption": "Lean is a tireless marker. It ticks a step only when the logic truly follows."
+    },
+    {
+      "type": "text",
+      "body": "<p>MIT mathematician Andrew Sutherland ran the Lean check himself, and it passed. The statement it proves had been written by people outside OpenAI.</p><p>That is strong. But nobody has published a human review of the long written paper.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "A computer check means every part of the announcement is proven.",
+      "truth": "Lean checks the exact sentence typed into it. The written paper takes a different route, and humans must still study it."
+    },
+    {
+      "type": "text",
+      "body": "<p>Also, the claim covers the first part only, the part the prize asks about. The fuller formula is still open.</p><p>Under Clay's rules, the prize needs more than an announcement.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Publish",
+          "body": "The solution must appear in an outlet that meets Clay's rules.",
+          "src": "step-publish.svg",
+          "alt": "A cheerful sheet of paper with lines of writing."
+        },
+        {
+          "title": "Wait",
+          "body": "At least two years must pass, so people can hunt for holes.",
+          "src": "step-wait.svg",
+          "alt": "An hourglass with sand falling, labelled 2 years."
+        },
+        {
+          "title": "Win trust",
+          "body": "Mathematicians around the world must broadly accept it.",
+          "src": "step-accept.svg",
+          "alt": "Four smiling people raising their hands."
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "src": "perelman.jpg",
+      "alt": "A young man with long dark hair and a full beard looks into the camera.",
+      "caption": "Grigori Perelman solved another of the seven problems, the Poincaré conjecture. He turned down the $1 million.",
+      "credit": "George M. Bergman",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Grigori_Perelman,_1993_(re-scanned)_(cropped).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "So why would a tech company chase a puzzle about curves?"
+    },
+    {
+      "type": "chapter",
+      "title": "Why does OpenAI care?"
+    },
+    {
+      "type": "text",
+      "body": "<p>OpenAI says maths is a perfect test. The questions are exact, and answers can be checked.</p><p>If an AI can hold a long argument together, it might help in medicine, physics or engineering too.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "Sept 2026",
+          "what": "OpenAI claims a result on another of the seven problems, about flowing fluids."
+        },
+        {
+          "when": "Oct 2026",
+          "what": "It releases 722 maths papers. Three are soon withdrawn."
+        },
+        {
+          "when": "19 Dec 2026",
+          "what": "It posts its Birch and Swinnerton-Dyer proof."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>It is also a race. Since September 2026, OpenAI has made several huge maths claims. Rival labs are making claims too.</p><p>Critics have found problems too. Experts are still arguing about what the fluid claim really shows.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Is your money safe?",
+      "body": "<p>Elliptic curves help protect phone chats and Bitcoin. This proof claim does not suddenly break them.</p><p>OpenAI has also pledged $5 million to a Simons Foundation programme to help mathematicians study AI results.</p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>So hold two thoughts together. This could be a historic day. It could also need fixing.</p><p>Good scientists can be excited and careful at the same time. So can you.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "The puzzle asks how to tell how many neat points an elliptic curve has.",
+        "Birch and Swinnerton-Dyer guessed the answer from computer counts in the 1960s.",
+        "OpenAI's proof passed a computer check, but humans are still reviewing and the prize is not awarded.",
+        "OpenAI sees maths as a checkable test on the road to AI that does research."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A friend shares a headline: 'AI solves maths, case closed.' In December 2026, what is the wisest reply?",
+      "options": [
+        "It is false, since AI cannot do maths",
+        "It is promising, but experts are still checking",
+        "It is settled, because a company announced it"
+      ],
+      "answer": 1,
+      "explanation": "An announcement starts the checking. It doesn't finish it."
+    },
+    {
+      "question": "Why is finding one neat point on a curve so useful?",
+      "options": [
+        "Lines through known points can lead you to new ones",
+        "One point proves the curve goes on for ever",
+        "One point gives you the $1 million"
+      ],
+      "answer": 0,
+      "explanation": "One point alone may lead nowhere, though. Some points just loop back on themselves."
+    },
+    {
+      "question": "A curve has rank 0. What does that tell you?",
+      "options": [
+        "It has no neat points at all",
+        "Its neat points are few, so the chain does not go on for ever",
+        "Nobody has studied it"
+      ],
+      "answer": 1,
+      "explanation": "Rank counts the seeds that grow without end, not every single point."
+    },
+    {
+      "question": "You searched a curve for hours and found no endless chain. Why is that not proof of rank 0?",
+      "options": [
+        "A seed point may involve huge numbers you have not reached",
+        "Computers always make mistakes",
+        "Rank changes from day to day"
+      ],
+      "answer": 0,
+      "explanation": "Searching can show something exists, but it struggles to show nothing does."
+    },
+    {
+      "question": "Why did Birch and Swinnerton-Dyer use clock arithmetic?",
+      "options": [
+        "Clocks give finite lists that a computer can count",
+        "Clock numbers are bigger than normal numbers",
+        "It made the prize money larger"
+      ],
+      "answer": 0,
+      "explanation": "Turning an endless hunt into many small counts is a classic maths move."
+    },
+    {
+      "question": "Which is most like how their guess was born?",
+      "options": [
+        "Proving a rule first, then testing it",
+        "Noticing a pattern in lots of data, then stating a guess",
+        "Voting on which answer sounded nicest"
+      ],
+      "answer": 1,
+      "explanation": "Health researchers do this too: patterns in data suggest ideas, which must then be proved."
+    },
+    {
+      "question": "Lean says a proof is correct. What could still go wrong?",
+      "options": [
+        "The typed statement or written paper may not match what people think was proved",
+        "Lean may get tired halfway through",
+        "Correct logic expires after two years"
+      ],
+      "answer": 0,
+      "explanation": "A perfect check of the wrong sentence proves the wrong thing."
+    },
+    {
+      "question": "Why does Clay wait at least two years after publication?",
+      "options": [
+        "To give the money time to grow",
+        "To let many people search for holes",
+        "Because computers need two years to run"
+      ],
+      "answer": 1,
+      "explanation": "Time is a filter. Errors in long arguments can take months to surface."
+    },
+    {
+      "question": "Which statement about the claim is fair?",
+      "options": [
+        "It covers the whole fuller formula",
+        "It covers the rank part, while the fuller formula stays open",
+        "It breaks Bitcoin"
+      ],
+      "answer": 1,
+      "explanation": "Reading what a claim does not cover is as useful as reading what it does."
+    },
+    {
+      "question": "Why is maths a handy test for a company building research AI?",
+      "options": [
+        "Maths answers never matter to anyone",
+        "Proofs can be checked, so success is easier to judge",
+        "Maths needs no computing power"
+      ],
+      "answer": 1,
+      "explanation": "In a field like medicine, checking a new idea can take years of trials."
+    },
+    {
+      "question": "A new AI-written report says a Lagos stream is safe to drink. Using today's lesson, what do you do?",
+      "options": [
+        "Ask who tested it, what exactly was tested, and whether others agree",
+        "Trust it, since AI solves hard maths",
+        "Reject all AI work for ever"
+      ],
+      "answer": 0,
+      "explanation": "The same questions work for maths, water and news: who checked, and what exactly?"
+    }
+  ]
+}

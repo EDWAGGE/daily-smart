@@ -1,0 +1,345 @@
+{
+  "id": "ife-heads",
+  "number": 26,
+  "subject": "Art",
+  "color": "#9a3412",
+  "accent": "#fde047",
+  "title": "The Faces in the Ground at Ife",
+  "intro": "Workers digging a house foundation in 1938 hit something metal. A calm, lifelike face stared up at them.",
+  "minutes": 9,
+  "source": {
+    "name": "Wikipedia: Bronze Head from Ife",
+    "url": "https://en.wikipedia.org/wiki/Bronze_Head_from_Ife"
+  },
+  "series": null,
+  "story": [
+    {
+      "type": "chapter",
+      "title": "What did the builders dig up in 1938?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In 1938, workers were digging the foundations of a house in Ile-Ife, a Yoruba city in south-west Nigeria. Their tools struck something hard and metal.</p><p>They dug carefully. A human face looked back at them out of the soil.</p>"
+    },
+    {
+      "type": "number",
+      "value": "600",
+      "label": "years old, or thereabouts. These heads were made around the 14th and 15th centuries"
+    },
+    {
+      "type": "text",
+      "body": "<p>More followed. In all, around 18 metal sculptures came out of the ground, almost all of them heads, made of brass and copper. Some wore crowns. Some had faces so lifelike they seemed ready to speak.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Who could make something this perfect?"
+    },
+    {
+      "type": "chapter",
+      "title": "Who made them, and why did some people doubt it?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The heads reached the wider world in the late 1930s. Some Europeans refused to believe Africans had made them. They had been taught that Africa had no great art of its own.</p><p>One earlier German explorer, Leo Frobenius, had even claimed that ancient Greek settlers must have made such works in Ife. He suggested that this could be the lost city of Atlantis.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "The Ife heads were made by foreigners from Greece or from Atlantis.",
+      "truth": "They were made by Yoruba artists from Ife. By the 1940s, experts accepted this, and the Greek and Atlantis ideas were dropped."
+    },
+    {
+      "type": "guess",
+      "question": "A museum curator sees a perfect old sculpture from West Africa. What is the best way to find out who made it?",
+      "options": [
+        "Guess from how it looks",
+        "Study the metal, the casting method and the place it was found",
+        "Ask which country is richest"
+      ],
+      "answer": 1,
+      "reveal": "Evidence beats prejudice. The metal, the method and the site all pointed to local artists in Ife."
+    },
+    {
+      "type": "chapter",
+      "title": "How do you cast a head in metal?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The Ife artists used the <b>lost-wax method</b>. It is a clever way to make a metal object with fine detail.</p><p>The name tells you the secret. The wax model is lost, and metal takes its exact shape.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Shape it in wax",
+          "body": "The artist sculpts the head in wax, face, lines and all.",
+          "src": "step-wax.svg",
+          "alt": "A cartoon head made of pale wax standing on a table."
+        },
+        {
+          "title": "Wrap it in clay",
+          "body": "A thick coat of clay goes over the wax. A small hole is left at the bottom.",
+          "src": "step-clay.svg",
+          "alt": "A big brown clay ball with a small hole at the bottom."
+        },
+        {
+          "title": "Heat it",
+          "body": "Fire melts the wax, and it runs out through the hole. The clay is left as a hollow mould.",
+          "src": "step-heat.svg",
+          "alt": "A brown clay ball above five orange flames with wax dripping from the bottom."
+        },
+        {
+          "title": "Pour in metal",
+          "body": "Hot melted metal is poured in. When it cools, the clay is broken off. The head is revealed.",
+          "src": "step-pour.svg",
+          "alt": "A grey pot pouring glowing gold metal into the top of a clay ball."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>The metal in the Ife heads is a type of brass, or copper mixed with other metals. People often call them bronzes, but experts say that most are brass.</p><p>Because the wax is lost each time, every head is one of a kind.</p>"
+    },
+    {
+      "type": "art",
+      "src": "hollow.svg",
+      "alt": "Two cartoon golden heads side by side. The left shows a face and is labelled the face you see. The right is cut open to show a dark empty inside, labelled thin wall, empty.",
+      "caption": "The heads are hollow. A thin wall of metal holds all the detail."
+    },
+    {
+      "type": "fact",
+      "title": "Weight and size",
+      "body": "<p><p>The famous Ife head in the British Museum is about 35 centimetres tall. It weighs about 5 kilograms, roughly a big bag of rice.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "Now look closely at the faces."
+    },
+    {
+      "type": "chapter",
+      "title": "What are the faces telling us?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The faces are <b>naturalistic</b>, which means they look like real people. The nose, lips and eyes are shaped with great care. The expressions are calm.</p><p>Fine lines run down many faces. Some heads have rows of small holes around the mouth and hairline.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "king.jpg",
+      "alt": "A side view of a brass head with a beaded crown, a spike on top, and fine lines down the face. Small holes dot the chin and cheek.",
+      "caption": "The small holes may have held a beard or veil, but scholars are not sure. The lines may show patterns on the face.",
+      "credit": "sailko",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Ife_Kings_Head_ife_cutout.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Many experts think the heads are portraits of rulers, called <b>Oonis</b>, the title of the kings of Ife. Some may show real people, remembered after death.</p><p>Exactly what the heads were used for is still debated.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Why might a ruler be shown calm and still, rather than angry or smiling wildly?",
+      "options": [
+        "Artists were bored",
+        "Calm showed dignity and stable rule",
+        "Metal cannot show feelings"
+      ],
+      "answer": 1,
+      "reveal": "Many cultures show rulers calm to suggest self-control. Experts still debate the exact meaning of the Ife faces."
+    },
+    {
+      "type": "photo",
+      "src": "head.jpg",
+      "alt": "A dark metal head with fine lines on its face, closed calm eyes and a crown of rounded beads, standing on a white stand with a label reading Ife Bronze.",
+      "caption": "A head on display in a Nigerian museum. Crown and hairstyle show rank.",
+      "credit": "CloudyMyst",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Ife_bronze_head.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "chapter",
+      "title": "What kind of city made them?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Ile-Ife is a very old city. In Yoruba tradition, it is where the world began. Around the time the heads were made, it was large and rich, with skilled metal workers.</p><p>Benin tradition says its own brass casters learned from Ife, and Benin later made famous work of its own.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "opa.jpg",
+      "alt": "The entrance of a walled temple in Ile-Ife, with a blue and white gate, a banner on the wall, large trees behind and people walking in.",
+      "caption": "The gate of the Oranmiyan Temple in Ile-Ife today. The old city is still a living centre of Yoruba culture.",
+      "credit": "Abby's Lens",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Opa_Oranmiyan_at_Ile-Ife_01.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "About 1300 to 1450",
+          "what": "Ife artists cast the brass heads."
+        },
+        {
+          "when": "1938",
+          "what": "Workers find the heads at Wunmonije Compound."
+        },
+        {
+          "when": "1939",
+          "what": "One head reaches the British Museum in London."
+        },
+        {
+          "when": "2010",
+          "what": "The British Museum shows the Kingdom of Ife in an exhibition."
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "title": "Where should the heads live?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Not all of the heads stayed in Nigeria. Some travelled to museums abroad in the 1930s and after, and one of the best known is in London.</p><p>Today many people ask whether art taken during colonial times should be returned. Nigerian art, such as the Benin works, is at the centre of this argument.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Who should keep the past?"
+    },
+    {
+      "type": "text",
+      "body": "<p>There are good reasons on both sides. Museums say they care for objects and let millions see them. Many Nigerians say the objects belong at home, where their story began.</p><p>The heads themselves say something simple. Great art comes from everywhere, and the people who make it deserve to be named.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Six hundred years later, the faces still look back."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "In 1938, workers in Ile-Ife dug up brass heads made around 600 years ago.",
+        "Some outsiders refused to believe Africans made them, but Yoruba artists from Ife did.",
+        "The lost-wax method pours hot metal into a clay mould once the wax has melted away.",
+        "The faces are calm, lifelike portraits, probably of rulers, and where they should be kept is still debated."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why was it a mistake to say Africans could not have made the heads?",
+      "options": [
+        "The heads were too small",
+        "The claim ignored the evidence of Ife's own metal, methods and site",
+        "Greek artists were not good at metal"
+      ],
+      "answer": 1,
+      "explanation": "Prejudice often hides as common sense. The way to defeat it is to look at facts."
+    },
+    {
+      "question": "What clue best showed the heads were made locally?",
+      "options": [
+        "They were found in Ife and use a casting method seen in West Africa",
+        "They looked old",
+        "They were heavy"
+      ],
+      "answer": 0,
+      "explanation": "Where an object is found and how it is made are strong clues to who made it."
+    },
+    {
+      "question": "Why is it called the lost-wax method?",
+      "options": [
+        "Wax is lost in the sea",
+        "The wax is thrown away unused",
+        "The wax model melts away and is lost from the mould"
+      ],
+      "answer": 2,
+      "explanation": "Losing the wax is the trick. It leaves a perfect hollow shape for the metal."
+    },
+    {
+      "question": "Why does every lost-wax casting end up unique?",
+      "options": [
+        "The mould is broken to get the metal out",
+        "The artists change their minds",
+        "Metal cannot be copied"
+      ],
+      "answer": 0,
+      "explanation": "A broken mould cannot be used twice, unless a new wax is made. That makes each cast special."
+    },
+    {
+      "question": "Why would the Ife artists use a hollow cast rather than a solid head?",
+      "options": [
+        "It is bigger",
+        "It uses much less metal and is lighter to carry",
+        "It is easier to melt"
+      ],
+      "answer": 1,
+      "explanation": "Metal was costly. A thin wall keeps all the fine detail while saving a great deal of metal."
+    },
+    {
+      "question": "The lines and holes on the faces are still debated. What is the best way to treat the experts' ideas?",
+      "options": [
+        "As proven facts",
+        "As silly",
+        "As good guesses until evidence settles them"
+      ],
+      "answer": 2,
+      "explanation": "Saying we do not know is part of honest history. New finds may later settle the question."
+    },
+    {
+      "question": "Why might a king want a lifelike portrait made after death?",
+      "options": [
+        "To keep his memory and honour alive",
+        "To make coins",
+        "To scare enemies"
+      ],
+      "answer": 0,
+      "explanation": "Portraits turn a person into a lasting presence. Many cultures do this for leaders and ancestors."
+    },
+    {
+      "question": "What does the city of Ife show about Africa before 1500?",
+      "options": [
+        "Small villages only",
+        "Large cities with skilled arts and trade",
+        "No metal work"
+      ],
+      "answer": 1,
+      "explanation": "History books once left such cities out. The heads help correct that picture."
+    },
+    {
+      "question": "A museum abroad holds an Ife head. What is the strongest argument for lending it to Nigeria?",
+      "options": [
+        "It would be cheaper to store",
+        "Nobody there is interested",
+        "People in its home can see it and connect with their history"
+      ],
+      "answer": 2,
+      "explanation": "Loans and returns let communities reclaim their own stories. The argument for care is that objects need safe, skilled keeping."
+    },
+    {
+      "question": "What would a good museum in Lagos do to share Ife art with children?",
+      "options": [
+        "Lock them away",
+        "Show the heads, explain how they were made and invite questions",
+        "Ban cameras"
+      ],
+      "answer": 1,
+      "explanation": "The best displays answer how and why, not just what. Curiosity grows when people can ask."
+    },
+    {
+      "question": "Why is it wise to say experts are 'not sure' about some things on the heads?",
+      "options": [
+        "Because honest history separates what we know from what we guess",
+        "Because experts are lazy",
+        "Because the heads are fake"
+      ],
+      "answer": 0,
+      "explanation": "A good historian marks the line between evidence and theory. That is also how you spot weak claims."
+    }
+  ],
+  "hero": {
+    "src": "bm.jpg",
+    "alt": "A green-brown metal head of a person with fine vertical lines all over the face, a tall crown of beads and a spike on top, small holes around the mouth, standing on an orange block.",
+    "credit": "Vassil",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:British_Museum_Room_25_Head_of_a_king_Ife_17022019_5147.jpg",
+    "licence": "CC0"
+  }
+}

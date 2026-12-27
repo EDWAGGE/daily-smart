@@ -1,0 +1,338 @@
+{
+  "id": "shipping-container",
+  "number": 24,
+  "subject": "Technology",
+  "color": "#a21caf",
+  "accent": "#ffd23f",
+  "title": "The Box That Rebuilt World Trade",
+  "intro": "In 1956, an old oil tanker sailed with 58 metal boxes. That one trip changed how everything you own travels.",
+  "minutes": 8,
+  "source": {
+    "name": "The Geography of Transport Systems: First Containership, Ideal-X, 1956",
+    "url": "https://transportgeography.org/contents/chapter1/the-setting-of-global-transportation-systems/idealx-first-containeriship-1956/"
+  },
+  "series": null,
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Why did ships once sit in port for days?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Picture a cargo ship in the early 1950s. It ties up at the quay. Then hundreds of dockers walk up and down gangplanks, carrying sacks, barrels and crates one at a time.</p><p>Every item must be lifted, stacked in the hold, and unloaded again at the other end. Ships could wait in port longer than they sailed.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Then one man had a simple, strange idea."
+    },
+    {
+      "type": "chapter",
+      "title": "What did the trucker see?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Malcom McLean ran a trucking firm in the United States. Legend says he once sat waiting at a port while his lorry's cargo was lifted off, piece by piece. The story is told often, but historians are not sure it happened that way.</p><p>What is certain is the idea. Why unload what is inside the truck? Lift the whole truck body, box and all, onto the ship.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "mclean.jpg",
+      "alt": "Black-and-white photo of a smiling man in a hat and coat leaning on a railing above rows of metal boxes stacked beside a harbour with a tall crane.",
+      "caption": "Malcom McLean at Port Newark in 1957, looking down at his boxes. His first ship had sailed a year earlier.",
+      "credit": "Maersk Line",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Malcolm_McLean_at_railing,_Port_Newark,_1957_(7312751706).jpg",
+      "licence": "CC BY-SA 2.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>On 26 April 1956, an old oil tanker called the Ideal X left Port Newark in New Jersey. She had been given a new deck.</p><p>On it sat 58 metal boxes, bound for Houston, Texas. At the other end, 58 lorries were waiting.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "idealx.jpg",
+      "alt": "A black-and-white line drawing of a long ship with a funnel at the back, and rows of box shapes lined up along its deck.",
+      "caption": "A drawing of the Ideal X, a tanker turned box carrier. It was about the start of a revolution.",
+      "credit": "Karsten Kunibert",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Ideal_X.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "guess",
+      "question": "McLean worked out the cost of loading a ship. Which do you think fell most?",
+      "options": [
+        "The cost of the fuel",
+        "The cost of loading each tonne",
+        "The cost of the ship itself"
+      ],
+      "answer": 1,
+      "reveal": "The loading cost was the big saving. A box handled by one crane lift avoids hours of work by hand."
+    },
+    {
+      "type": "chapter",
+      "title": "How much cheaper could it be?"
+    },
+    {
+      "type": "text",
+      "body": "<p>McLean did the sums. He worked out that loading a ship the old way cost about $5.83 per ton in 1956. With containers, he estimated, it would cost less than 16 cents.</p><p>These were calculations, not an audited bill. But the gap was huge.</p>"
+    },
+    {
+      "type": "compare",
+      "title": "Loading cost per ton, McLean's estimate",
+      "items": [
+        {
+          "label": "Loose cargo",
+          "value": 5.83,
+          "display": "$5.83"
+        },
+        {
+          "label": "In a box",
+          "value": 0.16,
+          "display": "under $0.16"
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "Why so cheap?",
+      "body": "<p><p>Each box is handled once by a crane, instead of hundreds of times by hand. Fewer touches also means less theft and less damage.</p><p>It is like carrying water in one big tank instead of one cup at a time.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "A box has to be the same everywhere to work."
+    },
+    {
+      "type": "chapter",
+      "title": "What makes a box work?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The secret is that all the boxes are the same. In the 1960s, countries agreed on standard sizes. The classic box is about 6 metres long, longer than a danfo bus.</p><p>A box that fits one ship, one crane and one lorry must fit them all.</p>"
+    },
+    {
+      "type": "art",
+      "src": "box-size.svg",
+      "alt": "A small yellow cartoon danfo bus next to a longer orange shipping container on a grey road. Labels read danfo and 20-foot box.",
+      "caption": "A 20-foot container is longer than a danfo. A 40-foot one is twice that."
+    },
+    {
+      "type": "art",
+      "src": "stack.svg",
+      "alt": "Five cartoon shipping containers stacked in a pyramid, with black dots at the corners where they join. A caption reads corners lock, no ropes.",
+      "caption": "Special locks at the corners hold the boxes together."
+    },
+    {
+      "type": "text",
+      "body": "<p>Each box has strong steel corners. Twist-locks fit into them and lock one box onto the next. A crane grips the same corners.</p><p>Boxes can be stacked many high on a ship, and they ride safely through storms.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Pack once",
+          "body": "Goods are packed into the box at the factory and sealed. Nobody opens it again until it arrives.",
+          "src": "step-pack.svg",
+          "alt": "A cartoon worker packing small crates towards a big orange container."
+        },
+        {
+          "title": "Lorry to port",
+          "body": "A lorry carries the box to the harbour. No unpacking is needed on the way.",
+          "src": "step-truck.svg",
+          "alt": "A cartoon lorry with a big orange container on its back, on a grey road."
+        },
+        {
+          "title": "Crane lift",
+          "body": "A giant crane lifts the whole box in one go and swings it onto the ship.",
+          "src": "step-crane.svg",
+          "alt": "A tall red cartoon crane lifting a small orange container above the water."
+        },
+        {
+          "title": "Stacked at sea",
+          "body": "Thousands of boxes sit in stacks on a ship. Each is locked to the next.",
+          "src": "step-ship.svg",
+          "alt": "A dark ship with two rows of colourful containers across its deck."
+        }
+      ]
+    },
+    {
+      "type": "photo",
+      "src": "terminal.jpg",
+      "alt": "Three huge pale-grey cranes at a harbour with several ships beside them and a cloudy sky.",
+      "caption": "Container cranes in Hamburg. One crane can lift a box every couple of minutes.",
+      "credit": "Raimond Spekking",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Hamburg_Hafen_Containerterminal.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "Then the world rebuilt its ports around the box."
+    },
+    {
+      "type": "chapter",
+      "title": "What did the box change?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Ports that could not take boxes lost trade. Ports with deep water and big cranes gained it. Ships grew bigger, because filling them became so fast.</p><p>Factories could now be far from the shops they sold to. A shirt could be sewn on one continent and sold on another, cheaply.</p>"
+    },
+    {
+      "type": "number",
+      "value": "80%",
+      "label": "of world trade by volume goes by sea, according to the UN trade body UNCTAD"
+    },
+    {
+      "type": "myth",
+      "myth": "A container ship carries goods on a vague, unpredictable path.",
+      "truth": "Each box has a number and a place on the ship. Port computers track where it is, so one box can be found among thousands."
+    },
+    {
+      "type": "chapter",
+      "title": "What does the box mean for Lagos?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Lagos has Nigeria's busiest ports. Most of the TVs, phones, machines and packaged foods that come by sea arrive in boxes.</p><p>From the ship, boxes go onto lorries, which is why lorry queues on roads near the ports are so costly.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A box of goods lands at a Lagos port. The next link of the journey is usually...",
+      "options": [
+        "A lorry on the road",
+        "A plane",
+        "A small boat"
+      ],
+      "answer": 0,
+      "reveal": "Most boxes leave port on lorries. When the roads jam, the whole chain from the sea to the shop jams too."
+    },
+    {
+      "type": "text",
+      "body": "<p>The box is the great hidden helper of cheap goods. Whatever its drawbacks, it also made the world's trade much faster.</p><p>The next time you see a stack of colourful boxes at a port, remember: a trucker's simple idea reshaped the world.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Before containers, ships were loaded by hand, one item at a time, which was slow and costly.",
+        "Malcom McLean's Ideal X sailed with 58 boxes in April 1956 and proved the idea.",
+        "Standard sizes and corner locks let boxes move between ship, lorry and train without being unpacked.",
+        "The box made shipping cheap and fast, and about 80 percent of world trade by volume still goes by sea."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why was the old way of loading ships so slow?",
+      "options": [
+        "Ships were too small",
+        "Every item was handled by hand, many times",
+        "Ports had no water"
+      ],
+      "answer": 1,
+      "explanation": "Handling is where time and money went. Reducing the number of touches was the key insight."
+    },
+    {
+      "question": "McLean's big idea was to lift the whole truck body onto the ship. Why was that clever?",
+      "options": [
+        "It made trucks lighter",
+        "It needed no crane",
+        "It skipped unpacking and repacking at the port"
+      ],
+      "answer": 2,
+      "explanation": "The best savings often come from deleting a step, not speeding it up."
+    },
+    {
+      "question": "Why did the Ideal X make a good first test?",
+      "options": [
+        "An old tanker was cheap to convert, and a small trial was safe",
+        "It was the biggest ship in the world",
+        "Houston had no lorries"
+      ],
+      "answer": 0,
+      "explanation": "A cheap pilot lets you learn before you bet the company. McLean's later ships were designed for boxes from the start."
+    },
+    {
+      "question": "The $5.83 and 16-cent numbers were estimates. How should you treat them?",
+      "options": [
+        "As proven accounts",
+        "As a useful guide, not an exact bill",
+        "As worthless"
+      ],
+      "answer": 1,
+      "explanation": "Estimates can still show size. The gap was large enough that small errors would not change the conclusion."
+    },
+    {
+      "question": "Why does standard size matter so much?",
+      "options": [
+        "Any box can fit any ship, crane and lorry",
+        "It makes boxes look neat",
+        "It helps pirates"
+      ],
+      "answer": 0,
+      "explanation": "A standard turns many separate systems into one network. Plugs and phone chargers work on the same idea."
+    },
+    {
+      "question": "Why do corner locks help a stack of boxes survive a storm?",
+      "options": [
+        "They make the boxes lighter",
+        "They keep rain out",
+        "They tie each box to the next so the stack moves as one"
+      ],
+      "answer": 2,
+      "explanation": "A locked stack acts like one big block. Loose items would slide and smash."
+    },
+    {
+      "question": "A port with deep water and big cranes gains trade. Why?",
+      "options": [
+        "Boxes prefer deep water",
+        "Big ships can come in and load fast",
+        "Cranes are cheap"
+      ],
+      "answer": 1,
+      "explanation": "Ships need to be filled and emptied quickly to pay off. Slow ports are skipped."
+    },
+    {
+      "question": "Why could clothes be made far away and sold cheaply once boxes arrived?",
+      "options": [
+        "Shipping cost per item became very small",
+        "Factories became free",
+        "Shops began making clothes"
+      ],
+      "answer": 0,
+      "explanation": "When transport costs shrink, the cheapest place to make something can be anywhere. That reshaped where jobs were."
+    },
+    {
+      "question": "Why does a jam on the road outside a Lagos port affect shop prices?",
+      "options": [
+        "Shops make more profit",
+        "Ships cannot leave",
+        "Boxes sit waiting, and the delay adds cost to every item"
+      ],
+      "answer": 2,
+      "explanation": "Time is a cost. Waiting costs money for storage, fuel and lost sales."
+    },
+    {
+      "question": "Which change would help Nigeria get more value from the box?",
+      "options": [
+        "Banning boxes",
+        "Moving boxes by rail and well-planned port roads, so lorries wait less",
+        "Making boxes smaller"
+      ],
+      "answer": 1,
+      "explanation": "The box is only as fast as its slowest link. Fixing the link outside the port often saves more than faster cranes."
+    },
+    {
+      "question": "What does McLean's story show about big change?",
+      "options": [
+        "It can start with a simple question about a wasteful step",
+        "It needs a new invention in every part",
+        "It only happens in rich countries"
+      ],
+      "answer": 0,
+      "explanation": "He asked why something was done at all. That question beat cleverer improvements to the old way."
+    }
+  ],
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A large container ship with colourful stacks of boxes sails past a rocky shore, with a small red tugboat beside it. People watch from the shore.",
+    "credit": "Ian Kiptoo",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Container_ship_exiting_Mombasa_port,_Kenya_01.jpg",
+    "licence": "CC BY 4.0"
+  }
+}

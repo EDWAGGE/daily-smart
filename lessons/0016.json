@@ -1,0 +1,339 @@
+{
+  "id": "soap-handwashing",
+  "number": 16,
+  "subject": "Health",
+  "color": "#be185d",
+  "accent": "#ffd23f",
+  "title": "The Pepper Trick and the Doctors Who Would Not Wash",
+  "intro": "Sprinkle pepper on water, touch it with a soapy finger, and watch it flee. The same strange force protects your hands, and it once saved thousands of mothers.",
+  "minutes": 8,
+  "source": {
+    "name": "CDC: Handwashing facts and stats",
+    "url": "https://www.cdc.gov/clean-hands/data-research/facts-stats/index.html"
+  },
+  "series": null,
+  "hero": {
+    "src": "soap.jpg",
+    "alt": "A dark brown oval bar of African black soap with the words Dudu-Osun pressed into it, lying on a black surface.",
+    "credit": "Ashley Pomeroy",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:African_Black_Soap.jpg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Why does pepper run away from soap?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Try this at home. Fill a plate with water and shake black pepper over it. The pepper floats in a neat sprinkle.</p><p>Now dip your finger in plain water and touch the middle. Nothing happens. Dip it in soap and touch again. The pepper shoots to the edges as if it were scared.</p>"
+    },
+    {
+      "type": "art",
+      "src": "pepper.svg",
+      "alt": "A bowl of blue water with black pepper dots floating on it. A finger with a pink soapy tip touches the middle, and white arrows show the pepper rushing outwards.",
+      "caption": "The pepper does not run by itself. The water's surface is pulled away from the soap."
+    },
+    {
+      "type": "text",
+      "body": "<p>The top of water acts like a stretched skin, because water molecules cling tightly together. This is called <b>surface tension</b>.</p><p>Soap weakens that skin where it touches. The stronger skin around it pulls outward, and drags the pepper along.</p>"
+    },
+    {
+      "type": "big",
+      "text": "So what is soap doing to water, and to dirt?"
+    },
+    {
+      "type": "chapter",
+      "title": "What is hiding inside a soap molecule?"
+    },
+    {
+      "type": "text",
+      "body": "<p>A soap molecule is shaped like a tadpole. Its head loves water. Its long tail hates water but loves <b>grease</b>, the oily layer on skin that holds dirt and germs.</p><p>Scientists call such two-faced molecules <b>surfactants</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "molecule.svg",
+      "alt": "A purple picture of one soap molecule drawn like a tadpole: a smiling blue head labelled loves water and a long yellow tail labelled loves grease.",
+      "caption": "A soap molecule has two personalities in one body."
+    },
+    {
+      "type": "text",
+      "body": "<p>Water alone slides over grease like rain on a candle. Soap changes that. Tails dig into the grease, and heads stay pointed at the water.</p><p>Soon the grease is wrapped in a tiny ball of soap molecules.</p>"
+    },
+    {
+      "type": "art",
+      "src": "micelle.svg",
+      "alt": "A ball of orange grease at the centre with twelve yellow tails stuck into it, and blue round heads at the outer ends pointing out into blue water.",
+      "caption": "The ball, called a micelle, has water-loving heads on the outside. Water can carry it down the drain."
+    },
+    {
+      "type": "guess",
+      "question": "You scrub greasy hands with only water. Why does the grease stay?",
+      "options": [
+        "Water has no way to grip grease",
+        "Water is too cold",
+        "Grease dissolves in water but slowly"
+      ],
+      "answer": 0,
+      "reveal": "Water and grease do not mix. Soap acts as the go-between."
+    },
+    {
+      "type": "chapter",
+      "title": "How do you make soap from ash?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Soap is easy to make, and very old. Mix fat or oil with an <b>alkali</b>, a chemical that can come from wood ash. Heat and stir, and the mixture turns into soap. The process is called <b>saponification</b>.</p><p>People did this long ago. Wikipedia says the first evidence of soap-like material dates to about 2800 BC in Babylon.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Ose dudu",
+      "body": "<p><p>African black soap began with the Yoruba people and is called ose dudu. Makers burn plantain skins, palm leaves or cocoa pods, then use the ash with oils such as palm or shea.</p></p>"
+    },
+    {
+      "type": "text",
+      "body": "<p>The ash gives the alkali, and oils such as palm or shea give the fat. The mixture is cooked and stirred by hand for a day or more, then left to harden.</p><p>So a great cleaner can come from kitchen waste and a pot. Why did it take doctors so long to use it?</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Why did mothers die in a hospital?"
+    },
+    {
+      "type": "photo",
+      "src": "semmelweis.jpg",
+      "alt": "An old engraved portrait of Ignaz Semmelweis, a man with dark wavy hair, side whiskers and a dark coat.",
+      "caption": "Ignaz Semmelweis, a Hungarian doctor working in Vienna in the 1840s.",
+      "credit": "Auguste Alexis Canzi",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Semmelweis_Ign%C3%A1c_1857_Canzi_%C3%81gost.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Vienna, 1847. In one maternity ward, doctors and students came straight from the autopsy room to deliver babies. Many new mothers died of a fever, about 1 in 10 in the First Clinic.</p><p>In the Second Clinic, run by midwives who did not do autopsies, far fewer died. Dr Ignaz Semmelweis wanted to know why.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Nobody had yet seen a germ."
+    },
+    {
+      "type": "text",
+      "body": "<p>Semmelweis reasoned that something invisible was travelling from the dead on the doctors' hands. In May 1847 he ordered doctors to wash with a chlorinated lime solution.</p><p>Deaths in the First Clinic fell from about 11% to about 1% by 1848.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Not everyone cheered",
+      "body": "<p><p>Many doctors were offended by the idea that their hands could kill. His idea was widely rejected in his lifetime.</p><p>Germ theory came later, and proved him right.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "A bar of soap can beat a whole disease."
+    },
+    {
+      "type": "chapter",
+      "title": "How much does handwashing prevent?"
+    },
+    {
+      "type": "number",
+      "value": "23-40%",
+      "label": "fewer people get diarrhoea where handwashing is taught, says the CDC"
+    },
+    {
+      "type": "text",
+      "body": "<p>The CDC also says handwashing cuts colds and similar illnesses by about 16 to 21%. About 1.8 million children under 5 die each year from diarrhoea and pneumonia.</p><p>Soap does not just kill germs. It lifts them off skin so water can flush them away. And people scrub for longer when they use soap, which helps too.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "Rinsing your hands under the tap is just as good as soap.",
+      "truth": "The CDC says soap is more effective than water alone. Soap lifts grease, dirt and germs, and it makes you scrub longer."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Wet",
+          "body": "Use clean, running water, then switch off the tap if you can."
+        },
+        {
+          "title": "Lather",
+          "body": "Add soap and rub until it foams, including backs of hands, between fingers and under nails."
+        },
+        {
+          "title": "Scrub for 20 seconds",
+          "body": "At least 20 seconds. The CDC suggests humming a song twice, as a timer."
+        },
+        {
+          "title": "Rinse and dry",
+          "body": "Rinse well and dry with a clean cloth or air. Wet hands pick up germs more easily."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "timer.svg",
+      "alt": "A green picture of a round clock with a yellow wedge and the number 20 with the word seconds. Text says scrub at least this long, and lists palms, backs, fingers, thumbs and nails.",
+      "caption": "Twenty seconds feels long until you count it."
+    },
+    {
+      "type": "chapter",
+      "title": "How do you wash where there is no tap?"
+    },
+    {
+      "type": "photo",
+      "src": "wash.jpg",
+      "alt": "A boy in a light green outfit bends over a bench with a black bucket and tap while people in khaki uniforms and masks help wash hands and hold a bottle of sanitiser.",
+      "caption": "A handwashing point set up at a roadside in Nigeria. A bucket with a tap, soap and clean water is enough to start.",
+      "credit": "Davidamos234",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Washhands.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>You do not need a plumbed sink. A bucket with a tap, a bar of soap and a way for the dirty water to drain safely will do.</p><p>If soap and water are not available, the CDC says a hand sanitiser with at least 60% alcohol is the next best choice.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "club.jpg",
+      "alt": "A man in a green T-shirt stands on a raised spot with his arms spread wide, in front of a crowd of children who all hold their hands in the air. A white water tank on a blue stand sits behind them among tall trees.",
+      "caption": "A hygiene lesson for children in East Africa. Habits taught young stay for life.",
+      "credit": "Oxfam East Africa",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:A_children%27s_hygiene_club_(8073669365).jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "guess",
+      "question": "Which moment matters most for washing your hands?",
+      "options": [
+        "After using the toilet and before eating or preparing food",
+        "Only when your hands look dirty",
+        "Only on Sundays"
+      ],
+      "answer": 0,
+      "reveal": "The CDC lists these as key times, because germs from waste often travel invisibly on hands."
+    },
+    {
+      "type": "text",
+      "body": "<p>An environmental health officer builds the whole chain: safe water, a place to wash, soap that people can afford, and the habit.</p><p>Remove any one link, and the pepper has nowhere to run.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Soap molecules have a water-loving head and a grease-loving tail, so they wrap grease and germs and let water wash them away.",
+        "Soap can be made from fat and ash, as in African black soap.",
+        "Semmelweis showed in 1847 that washing hands could cut deaths in a hospital ward.",
+        "Washing with soap for at least 20 seconds prevents a large share of diarrhoea and other illness."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why does the pepper move away from the soapy finger?",
+      "options": [
+        "Soap is hot",
+        "Soap weakens the water's surface skin where it touches, so the stronger skin pulls outward",
+        "The pepper is afraid of the smell"
+      ],
+      "answer": 1,
+      "explanation": "Surface forces are strong enough to move small objects. Insects such as water striders depend on them."
+    },
+    {
+      "question": "What is special about the shape of a soap molecule?",
+      "options": [
+        "It has one end that likes water and one that likes grease",
+        "It is a perfect circle",
+        "It has no tail"
+      ],
+      "answer": 0,
+      "explanation": "That double nature lets it bridge two things that do not mix, like a translator between two languages."
+    },
+    {
+      "question": "Why can water alone not wash off oily dirt?",
+      "options": [
+        "Grease is heavier",
+        "Water is too thin",
+        "Water and grease do not mix"
+      ],
+      "answer": 2,
+      "explanation": "Soap bridges the two. That is why washing plates with only cold water leaves them greasy."
+    },
+    {
+      "question": "What does the ball of soap molecules around grease do?",
+      "options": [
+        "Lets water carry the grease away",
+        "Burns the grease",
+        "Keeps the grease on the skin"
+      ],
+      "answer": 0,
+      "explanation": "The outside of the ball loves water, so the whole ball floats away with the rinse."
+    },
+    {
+      "question": "African black soap can be made with ash from burned plant matter. What does the ash provide?",
+      "options": [
+        "The colour only",
+        "The alkali that turns oil into soap",
+        "The smell"
+      ],
+      "answer": 1,
+      "explanation": "Chemistry hides in old crafts. Makers learned the recipe long before the science was explained."
+    },
+    {
+      "question": "Semmelweis never saw a germ. Why was his handwashing rule still wise?",
+      "options": [
+        "The Emperor demanded it",
+        "He was famous",
+        "It matched a pattern in the evidence: wards with autopsy-handling doctors lost more mothers"
+      ],
+      "answer": 2,
+      "explanation": "Acting on a clear pattern can save lives before the cause is understood, as John Snow also showed."
+    },
+    {
+      "question": "Why did many doctors reject Semmelweis?",
+      "options": [
+        "The idea felt like an accusation, and nobody knew about germs yet",
+        "They disliked soap",
+        "The rule was too expensive"
+      ],
+      "answer": 0,
+      "explanation": "Good ideas can fail when they threaten pride. Present them with respect and evidence."
+    },
+    {
+      "question": "Which is the best summary of handwashing results?",
+      "options": [
+        "It stops all disease",
+        "It cuts diarrhoea by roughly a quarter to two-fifths where people are taught to do it",
+        "It has little effect"
+      ],
+      "answer": 1,
+      "explanation": "Large but not perfect. That is why handwashing works alongside safe water and toilets."
+    },
+    {
+      "question": "Why does soap beat plain water even when both are used for the same time?",
+      "options": [
+        "Soap kills every germ at once",
+        "It lifts germs and grease off the skin, and people tend to scrub longer",
+        "Soap makes water hotter"
+      ],
+      "answer": 1,
+      "explanation": "The habit matters as much as the chemistry."
+    },
+    {
+      "question": "A village clinic has no running water. What is the smartest low-cost step?",
+      "options": [
+        "Wipe hands on clothes",
+        "Skip handwashing until a pipe is built",
+        "Set up a bucket with a tap, soap and a safe drain"
+      ],
+      "answer": 2,
+      "explanation": "Start with what you can do now. A simple station can be built in an afternoon."
+    },
+    {
+      "question": "You manage a school with 500 pupils. What would make handwashing stick?",
+      "options": [
+        "Soap that never runs out, a place to wash near toilets, and teachers who show the habit",
+        "A poster only",
+        "A fine for dirty hands"
+      ],
+      "answer": 0,
+      "explanation": "Habits grow where the easy choice is also the healthy one."
+    }
+  ]
+}

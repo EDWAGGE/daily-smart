@@ -1,0 +1,340 @@
+{
+  "id": "lake-chad",
+  "number": 27,
+  "subject": "Environment",
+  "color": "#047857",
+  "accent": "#fde047",
+  "title": "The Lake That Lost Nine Tenths",
+  "intro": "From space in 1966 it was a huge blue eye in the desert. By the 1980s, most of the water was gone.",
+  "minutes": 9,
+  "source": {
+    "name": "NASA Earth Observatory: The Rise and Fall of Africa's Great Lake",
+    "url": "https://science.nasa.gov/earth/earth-observatory/lake-chad/"
+  },
+  "series": null,
+  "story": [
+    {
+      "type": "chapter",
+      "title": "What happened to a lake the size of a small country?"
+    },
+    {
+      "type": "text",
+      "body": "<p>In the 1960s, an astronaut could look down on Lake Chad and see a huge blue shape in the middle of the dry Sahel. It covered at least 22,000 square kilometres, according to NASA.</p><p>That is about six times the size of Lagos State.</p>"
+    },
+    {
+      "type": "big",
+      "text": "By the 1980s, almost all of it was gone."
+    },
+    {
+      "type": "number",
+      "value": "300 km²",
+      "label": "all that was left of the lake at its lowest in the 1980s, down from about 22,000"
+    },
+    {
+      "type": "text",
+      "body": "<p>Today the lake covers less than a tenth of what it did in the 1960s. Four countries share its shores: Chad, Cameroon, Niger and Nigeria. More than 30 million people depend on it.</p><p>So where did the water go?</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Where does a lake's water come from?"
+    },
+    {
+      "type": "text",
+      "body": "<p>A lake is like a bucket under a tap. It fills when more water comes in than leaves. Lake Chad has no outlet to the sea, so water leaves mainly by evaporating in the hot sun.</p><p>The tap is rainfall far to the south, carried in by rivers.</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Wind picks up moisture",
+          "body": "In the summer, winds blow in from the Atlantic Ocean. This is the West African monsoon.",
+          "src": "step-wind.svg",
+          "alt": "Cartoon sea on the left with blue waves, and a big arrow pointing right across the land under a sun."
+        },
+        {
+          "title": "Rain falls on the Sahel",
+          "body": "The moist air rises and drops rain on the land south of the Sahara.",
+          "src": "step-rain.svg",
+          "alt": "A white cartoon cloud dropping blue rain on four small trees."
+        },
+        {
+          "title": "Rivers fill the lake",
+          "body": "Rain runs into rivers. They carry the water into the lake.",
+          "src": "step-fill.svg",
+          "alt": "A blue river curving into an oval blue lake labelled the lake."
+        },
+        {
+          "title": "Dry years shrink it",
+          "body": "When the rains fail, less water arrives. The hot sun keeps evaporating the lake, so it drops.",
+          "src": "step-dry.svg",
+          "alt": "A big sun above dry ground with a tiny blue pond."
+        }
+      ]
+    },
+    {
+      "type": "guess",
+      "question": "A lake with no outlet to the sea has a few dry years in a row. What happens?",
+      "options": [
+        "It stays the same",
+        "It shrinks, because evaporation keeps going",
+        "It grows"
+      ],
+      "answer": 1,
+      "reveal": "Evaporation never takes a holiday. If the rivers bring less than the sun takes away, the lake must fall."
+    },
+    {
+      "type": "chapter",
+      "title": "Why did the rains fail?"
+    },
+    {
+      "type": "text",
+      "body": "<p>NASA says the main cause was rainfall. Long droughts hit the Sahel from the 1970s, lasting more than a decade. Changes in the great ocean climate cycles in the Atlantic and Pacific cut the rain.</p><p>A strong El Niño in 1982 and 1983 made things drier still.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "A lake that splits",
+      "body": "<p><p>By 1976 the lake had split in two: a northern basin and a southern basin, divided by a shallow ridge of land called the Great Barrier. The two halves have never joined into one lake again.</p></p>"
+    },
+    {
+      "type": "photo",
+      "src": "landsat73.jpg",
+      "alt": "A coloured map with a large pale blue area labelled Lac Tchad, roads in brown, dotted blue marsh areas, and town names such as Baga, Bol and Fort Lamy.",
+      "caption": "A map of the lake from 1973, when marsh still stretched far across the old shoreline.",
+      "credit": "Unknown, public domain",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Lake_Chad_1973.jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "art",
+      "src": "shrink.svg",
+      "alt": "Two blue shapes on sand. A big blob labelled 1960s: huge, an arrow, and a tiny oval labelled 1980s: tiny.",
+      "caption": "The size of the lake in the 1960s next to its size at the lowest point."
+    },
+    {
+      "type": "big",
+      "text": "What does a drying lake do to the people around it?"
+    },
+    {
+      "type": "chapter",
+      "title": "Who lives by the lake?"
+    },
+    {
+      "type": "compare",
+      "title": "How big is the lake? (square kilometres)",
+      "items": [
+        {
+          "label": "Lake Chad, 1960s",
+          "value": 22000,
+          "display": "about 22,000"
+        },
+        {
+          "label": "Lagos State",
+          "value": 3500,
+          "display": "about 3,500"
+        },
+        {
+          "label": "Lake Chad, 1980s low",
+          "value": 300,
+          "display": "about 300"
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "title": "Why satellites matter",
+      "body": "<p><p>The lake is wide and the water edges are marshy, so walking its shore to measure it is hard. Satellites photograph it again and again, so scientists can compare the same place year after year and see exactly how it changed.</p></p>"
+    },
+    {
+      "type": "art",
+      "src": "countries.svg",
+      "alt": "A blue lake in the middle with four labels around it joined by dotted lines: Niger, Chad, Nigeria and Cameroon.",
+      "caption": "One lake, four countries. A drought on the lake is a problem for all of them."
+    },
+    {
+      "type": "text",
+      "body": "<p>People around Lake Chad fish, farm the wet shores and graze cattle. When the water pulls back, fishing boats are left far from the water, and farm fields move with it.</p><p>Families must travel farther for water and food, or move away.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "baga.jpg",
+      "alt": "A child bends over to fill a yellow jerrycan from shallow brown water at a muddy shore. Several boats sit on the calm lake in the distance.",
+      "caption": "Collecting water at the Baga site on the Nigerian shore of Lake Chad, in Borno State.",
+      "credit": "Sani Ahmad Usman",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Lake_Chad_(Baga_site)_borno_state.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "guess",
+      "question": "A fisher's boat is now stranded on dry ground. What is the most useful thing a government can do?",
+      "options": [
+        "Tell the fisher to wait for rain",
+        "Help with other work, water and fish farming near the shore",
+        "Do nothing"
+      ],
+      "answer": 1,
+      "reveal": "Climate shocks hit livelihoods first. Practical help to earn money in new ways keeps families from having to leave."
+    },
+    {
+      "type": "text",
+      "body": "<p>The region has also seen conflict. In northeast Nigeria, the UN Development Programme says about 1.8 million people have been displaced. Insecurity also makes it hard to measure the lake from the ground.</p><p>This is why satellites matter so much here.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Is the lake coming back?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The story is not simply one of decline. Water returned to the northern basin around 1999, and NASA says lake levels now appear stable, with rainfall increasing somewhat.</p><p>But it is still far below the 1960s level. Scientists say they do not have enough data to know what comes next.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "reed.jpg",
+      "alt": "An old black-and-white photo of a boat made of tightly tied bundles of reeds with a high curved front, resting on grass.",
+      "caption": "A traditional reed boat of the Lake Chad region, in an old photograph. People have lived with this lake for a very long time.",
+      "credit": "Steve Bittinger",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Reed_boats_at_Lake_Chad.jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "myth",
+      "myth": "Lake Chad dried up only because people used too much water.",
+      "truth": "NASA's account says the main cause was a drop in rainfall linked to ocean climate cycles. Water use matters, but rain came first."
+    },
+    {
+      "type": "text",
+      "body": "<p>What would you do if you were a health or environment officer in the Chad Basin? Think about clean water, toilets and disease when people crowd around fewer water points.</p><p>Dirty water and crowding spread diseases like cholera. Safe water points, protected wells and soap become part of the climate story.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A lake can fall in a decade. Rebuilding trust and water takes longer."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Lake Chad shrank from about 22,000 square kilometres in the 1960s to about 300 in the 1980s.",
+        "The main cause was less rain over the Sahel, not just water use.",
+        "More than 30 million people in four countries depend on the lake.",
+        "It is now stable but small, so safe water and new livelihoods matter for the people around it."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why does a lake with no outlet shrink in a drought?",
+      "options": [
+        "The sun stops shining",
+        "Water keeps evaporating while less water flows in",
+        "The lake empties into the sea"
+      ],
+      "answer": 1,
+      "explanation": "A lake is a balance of water in and water out. Drought tips the balance."
+    },
+    {
+      "question": "Why do Chad, Niger, Cameroon and Nigeria all have a stake in the lake?",
+      "options": [
+        "They share its shores and its water",
+        "They own all its fish",
+        "It is the only lake in Africa"
+      ],
+      "answer": 0,
+      "explanation": "Shared water needs shared decisions. What one country does upstream affects all."
+    },
+    {
+      "question": "NASA says rainfall was the main cause. Why is that important for fixing the problem?",
+      "options": [
+        "It means nothing can be done",
+        "It means the lake never had water",
+        "It means local water use alone cannot bring the lake back"
+      ],
+      "answer": 2,
+      "explanation": "Knowing the cause stops you spending effort on the wrong fix. Water saving still helps, but rain sets the limit."
+    },
+    {
+      "question": "The lake split in two by 1976. What does this tell you about its shape?",
+      "options": [
+        "It is so flat that a small fall in level separates parts of it",
+        "It is deep and steep",
+        "It is made of two lakes"
+      ],
+      "answer": 0,
+      "explanation": "Shallow, flat basins change their shoreline dramatically. That is why satellites see such big changes."
+    },
+    {
+      "question": "Why are satellite pictures so valuable for Lake Chad?",
+      "options": [
+        "They make rain",
+        "They show the lake over decades and where it is unsafe to go",
+        "They are cheaper than rain"
+      ],
+      "answer": 1,
+      "explanation": "A time series of images turns opinion into evidence. It helps when ground visits are dangerous."
+    },
+    {
+      "question": "A farmer's fields move farther out as the water retreats. What problem does this cause?",
+      "options": [
+        "Crops grow faster",
+        "Fish get bigger",
+        "Land rights and travel distance become harder"
+      ],
+      "answer": 2,
+      "explanation": "Shifting shorelines shift who can use the land. Disputes can follow if no clear rules exist."
+    },
+    {
+      "question": "Why might crowding around few water points raise disease risk?",
+      "options": [
+        "Waste and germs can contaminate the water",
+        "People drink less",
+        "Water becomes warmer"
+      ],
+      "answer": 0,
+      "explanation": "Cholera spreads where waste meets drinking water. Protected wells and handwashing cut that link."
+    },
+    {
+      "question": "The lake has partly recovered since about 1999. Why do scientists still hesitate to say the problem is over?",
+      "options": [
+        "Recovery is impossible",
+        "Levels are far below the 1960s and the future is uncertain",
+        "They are paid to worry"
+      ],
+      "answer": 1,
+      "explanation": "Good science separates a hopeful sign from a settled fact. More data is needed."
+    },
+    {
+      "question": "What is the strongest reason to help families near the lake with new ways to earn a living?",
+      "options": [
+        "It is cheaper than rain",
+        "Fish will return soon",
+        "Climate swings can strike again, and diverse income gives some safety"
+      ],
+      "answer": 2,
+      "explanation": "Having more than one source of income is like having more than one well. If one dries, the family still has the other."
+    },
+    {
+      "question": "Which action helps most after floods or droughts in a lake community?",
+      "options": [
+        "More boats",
+        "Safe water, toilets and soap at water points",
+        "Longer fishing hours"
+      ],
+      "answer": 1,
+      "explanation": "After water stress, health suffers first through water. Prevention is cheaper than treating outbreaks."
+    },
+    {
+      "question": "Why compare the lake to a bucket under a tap?",
+      "options": [
+        "It shows that a lake's level depends on water in and water out",
+        "It shows lakes are small",
+        "It shows lakes are made of metal"
+      ],
+      "answer": 0,
+      "explanation": "Simple pictures make big systems easier to think about. The same idea works for dams and boreholes."
+    }
+  ],
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A view from space of a dark blue lake with a curving shoreline, surrounded by pale reddish desert and sand dunes. Part of a spacecraft is in the corner.",
+    "credit": "NASA",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:S66-38444_Lake_Chad.jpg",
+    "licence": "Public domain"
+  }
+}

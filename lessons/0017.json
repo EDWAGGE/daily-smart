@@ -1,0 +1,297 @@
+{
+  "id": "sky-colours",
+  "number": 17,
+  "subject": "Light and colour",
+  "color": "#0e7490",
+  "accent": "#ffd23f",
+  "title": "Why the Sky Is Blue, Not Violet",
+  "intro": "The Sun sends every colour at Earth, and violet should win the sky. So why do we see blue by day and red at sunset?",
+  "minutes": 8,
+  "source": {
+    "name": "US National Weather Service: Why is the sky blue?",
+    "url": "https://www.weather.gov/fgz/SkyBlue"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A calm lagoon at sunset. The sky is pink and deep orange, a long low bridge crosses the water in the distance, and the water glows orange.",
+    "credit": "Solasly",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Sunset_view_of_Third_Mailand_Bridge_from_Lagos_Lagoon.jpg",
+    "licence": "CC BY-SA 4.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Where do the colours come from?"
+    },
+    {
+      "type": "text",
+      "body": "<p>At midday the sky is blue. At sunset the same sky turns orange and pink. Nothing in the sky has changed colour. So where do these colours come from?</p><p>They are hiding in sunlight. Sunlight looks white, but it is a mixture of every colour of the rainbow.</p>"
+    },
+    {
+      "type": "art",
+      "src": "spectrum.svg",
+      "alt": "A black picture. A yellow Sun sends a white beam into a grey triangular prism, and a fan of seven coloured beams, red to violet, comes out the other side.",
+      "caption": "A prism splits white light into its colours. Red has the longest waves and violet the shortest."
+    },
+    {
+      "type": "text",
+      "body": "<p>Light travels as waves. Each colour has its own wave length. Red waves are the longest, violet waves the shortest.</p><p>A rainbow is raindrops doing the same thing a prism does. Each drop splits the sunlight, and your eye catches a different colour from each drop.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "rainbow.jpg",
+      "alt": "A rainbow arcs over green hills above a valley with bright green paddy fields and a few houses with red roofs, under a cloudy sky.",
+      "caption": "Raindrops split sunlight into its colours. The same colours are hidden in every beam of daylight.",
+      "credit": "Tshering Penjor",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:The_households_in_the_midst_of_green_paddy_field_embraced_by_beautiful_rainbow.JPG",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "So what happens when sunlight meets the air?"
+    },
+    {
+      "type": "chapter",
+      "title": "What does air do to light?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Air looks empty, but it is full of gas molecules: mostly nitrogen and oxygen. They are much smaller than the waves of visible light.</p><p>When light hits them, it gets bounced in all directions. This is called <b>scattering</b>. In the 1870s, a scientist named Lord Rayleigh worked out how it happens.</p>"
+    },
+    {
+      "type": "art",
+      "src": "scatter.svg",
+      "alt": "A blue picture of the atmosphere with dots for air molecules. A red beam goes straight through, while blue arrows bounce away in many directions.",
+      "caption": "Short waves like blue bounce around the sky much more than long red waves."
+    },
+    {
+      "type": "text",
+      "body": "<p>The shorter the wave, the more it is scattered. Blue and violet are scattered most. Red is scattered least.</p><p>So when you look at any part of the sky, away from the Sun, scattered blue light is coming at your eyes from every direction. The sky is not a painted ceiling. It is a huge, glowing screen made of air.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You look up at a clear sky. Where is the blue light you see coming from?",
+      "options": [
+        "Straight from the Sun",
+        "Bounced to you by air all over the sky",
+        "Reflected from the sea"
+      ],
+      "answer": 1,
+      "reveal": "You see the light after it has bounced off air molecules. That is why the whole sky glows blue, not just the spot around the Sun."
+    },
+    {
+      "type": "chapter",
+      "title": "But why not violet?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Here is the puzzle. Violet has even shorter waves than blue. It should be scattered even more. So why is the sky not violet?</p><p>The US National Weather Service gives the answer: our eyes are more sensitive to blue, and the Sun gives off less energy as violet than as blue.</p>"
+    },
+    {
+      "type": "art",
+      "src": "violet.svg",
+      "alt": "A purple picture with three stacked boxes joined by arrows: Sun makes less violet, Eyes see violet poorly, So we see mostly blue.",
+      "caption": "Three small effects add up. Blue wins the contest."
+    },
+    {
+      "type": "fact",
+      "title": "High above, the sky changes",
+      "body": "<p><p>The Weather Service says the sky overhead can look dark blue or bluish-violet at high elevations, where there is less air.</p><p>Go higher still and it turns black.</p></p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Why does the Sun turn red at sunset?"
+    },
+    {
+      "type": "text",
+      "body": "<p>At noon the Sun is high. Its light goes the short way down through the air. At sunset the Sun is low, so its light must cross much more air to reach you.</p><p>On that long trip, blue and violet are scattered out of your line of sight. Reds, oranges and pinks are left.</p>"
+    },
+    {
+      "type": "art",
+      "src": "path.svg",
+      "alt": "A blue picture of the curved Earth with a thin layer of air. A yellow Sun high above sends a short path to the ground, labelled short path, blue sky. An orange Sun low at the left sends a long path, labelled long path, red sun.",
+      "caption": "The low Sun shines through far more air. That is why it looks red."
+    },
+    {
+      "type": "guess",
+      "question": "When the Sun is low, why is its light redder?",
+      "options": [
+        "Blue light has been scattered away on the long trip",
+        "The Sun gets cooler at the end of the day",
+        "The sea paints it red"
+      ],
+      "answer": 0,
+      "reveal": "The air removes blue before it reaches you, and the colours left over are the warm ones."
+    },
+    {
+      "type": "fact",
+      "title": "Sunrise works the same way",
+      "body": "<p><p>The Sun is low at both ends of the day, so sunrise colours come from the same effect as sunset colours.</p><p>The difference is the air: morning air and evening air often hold different amounts of dust, moisture and smoke, so no two sunsets are the same.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "The same trick makes the sky blue and the sunset red."
+    },
+    {
+      "type": "chapter",
+      "title": "What does dust do to the sky?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Gas molecules are not the only things that scatter light. Dust and tiny water droplets do too.</p><p>The Weather Service notes that when the air holds more particles, for example after a major volcanic eruption, sunrises and sunsets can be especially bright, with more orange and red.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "dusk.jpg",
+      "alt": "A twisted green tree grows from a rocky ledge above a dry plain. Everything is washed in a pale, dusty yellow-brown haze, and the sky is almost the same colour.",
+      "caption": "The Harmattan haze near Dapaong, Togo. Dust in the air gives the whole view a tan colour.",
+      "credit": "SebEsteban",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Paysage_au_cr%C3%A9puscule_pendant_la_saison_de_l%27Harmattan_(pr%C3%A8s_de_Dapaong,_Togo).jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>In West Africa, the <b>Harmattan</b> is a dry wind that blows dust from the Sahara every year from about November to March. The air becomes hazy, the sky looks pale and the Sun can look dim.</p><p>Dust is not harmless to breathe, and it can dry the eyes, nose and throat. People with asthma and other breathing problems often suffer more in the dust.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "mbiama.jpg",
+      "alt": "A hazy street scene in Mbiama, Nigeria. Women carry bananas on their heads and a boy holds a bucket and a bottle of water. A van and a truck stand in the dusty haze, and a palm tree fades into a grey sky.",
+      "caption": "Street traders in Harmattan haze and dust in Mbiama, Nigeria, in January 2015.",
+      "credit": "Delondiny",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:20150105_Street_vendors_in_harmattan_haze_and_dust_-_Mbiama.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "myth",
+      "myth": "The sky is blue because it reflects the sea.",
+      "truth": "The sea is blue partly because it reflects the sky, not the other way round. The sky is blue because air scatters blue light."
+    },
+    {
+      "type": "text",
+      "body": "<p>For an environmental health officer, a hazy sky is a clue. Dust and smoke particles can reach deep into the lungs, and the sky tells you how much is in the air.</p><p>So a pretty sunset is also a measuring stick for the air we breathe.</p>"
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Sunlight is a mix of colours, and each colour is a wave of a different length.",
+        "Air scatters short blue waves most, so the sky looks blue.",
+        "The sky is not violet because the Sun gives less violet and our eyes see it poorly.",
+        "At sunset the light crosses more air, blue is lost on the way, and the Sun looks red."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "What is white sunlight made of?",
+      "options": [
+        "A mixture of all the colours of the rainbow",
+        "Only yellow light",
+        "Light and heat only"
+      ],
+      "answer": 0,
+      "explanation": "A prism or a raindrop simply sorts the colours out, as every rainbow shows."
+    },
+    {
+      "question": "Why does air scatter blue light more than red?",
+      "options": [
+        "Air is blue",
+        "Blue is hotter",
+        "Blue has shorter waves, which air molecules bounce more"
+      ],
+      "answer": 2,
+      "explanation": "Small particles interact more with short waves. The same idea explains why a fog lamp is yellow."
+    },
+    {
+      "question": "You see blue when you look at a clear sky away from the Sun. Why?",
+      "options": [
+        "Scattered blue light reaches your eyes from all over the sky",
+        "The Sun is blue",
+        "The ground reflects blue"
+      ],
+      "answer": 0,
+      "explanation": "The sky is a huge screen that lights up with bounced light."
+    },
+    {
+      "question": "Violet is scattered even more than blue. Why is the sky not violet?",
+      "options": [
+        "Violet is not in sunlight",
+        "The Sun gives less violet, and our eyes see it poorly",
+        "Violet is too bright"
+      ],
+      "answer": 1,
+      "explanation": "What we see depends on both the light and our eyes. A different animal might see a different sky."
+    },
+    {
+      "question": "At sunset the Sun looks red. What is the best explanation?",
+      "options": [
+        "Clouds paint it",
+        "The Sun cools down",
+        "Its light travels through more air, which removes blue"
+      ],
+      "answer": 2,
+      "explanation": "The path length matters. Same Sun, longer journey."
+    },
+    {
+      "question": "You sit on a beach and photograph the Sun at noon and again near sunset. What will be different, and why?",
+      "options": [
+        "Sunset will look redder because its light crossed more air",
+        "Noon will look redder",
+        "No difference"
+      ],
+      "answer": 0,
+      "explanation": "Time of day changes the path of light through the air."
+    },
+    {
+      "question": "Why can a volcano or a dusty wind change sunset colours?",
+      "options": [
+        "They make the Sun hotter",
+        "Extra particles scatter light as well",
+        "They make the air thinner"
+      ],
+      "answer": 1,
+      "explanation": "The sky reports what is in the air. Colour is a kind of air-quality sensor."
+    },
+    {
+      "question": "The sky overhead at a high mountain can look darker blue. Why?",
+      "options": [
+        "The Sun is dimmer",
+        "There is less air above you to scatter light",
+        "Mountains are cold"
+      ],
+      "answer": 1,
+      "explanation": "Less air means less scattering. In space, with no air, the sky is black even by day."
+    },
+    {
+      "question": "During Harmattan, the sky looks pale and the Sun dim. What is the main cause?",
+      "options": [
+        "Clouds of steam",
+        "The Sun is far away",
+        "Dust in the air scatters light"
+      ],
+      "answer": 2,
+      "explanation": "Dust is not just a nuisance for the eyes. It affects breathing too."
+    },
+    {
+      "question": "What is a sensible step for a person with asthma during heavy Harmattan haze?",
+      "options": [
+        "Limit time outdoors in the dust and keep medicines close",
+        "Exercise hard outside",
+        "Ignore it"
+      ],
+      "answer": 0,
+      "explanation": "Prevention is about reducing exposure. Masks and staying indoors on the worst days help."
+    },
+    {
+      "question": "A friend says the sky is blue because it reflects the sea. How would you answer?",
+      "options": [
+        "The sea is red",
+        "You are right",
+        "The sea gets some of its colour from the sky, not the other way round"
+      ],
+      "answer": 2,
+      "explanation": "Test a claim by thinking about what could cause it. The sky is blue far from any sea, even in a desert."
+    }
+  ]
+}

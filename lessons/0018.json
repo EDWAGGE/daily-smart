@@ -1,0 +1,321 @@
+{
+  "id": "alphabet-origin",
+  "number": 18,
+  "subject": "Language and writing",
+  "color": "#9a3412",
+  "accent": "#ffd23f",
+  "title": "The Alphabet Was Invented by Miners",
+  "intro": "Almost every letter you read today began as a scribble by tired workers in a desert mine, almost 4,000 years ago. Nobody is quite sure who they were.",
+  "minutes": 8,
+  "source": {
+    "name": "Wikipedia: Proto-Sinaitic script",
+    "url": "https://en.wikipedia.org/wiki/Proto-Sinaitic_script"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A satellite view of the Sinai Peninsula with rust-brown desert, dark mountains, a pale blue Gulf of Suez on the left and the narrow Gulf of Aqaba on the right.",
+    "credit": "NASA Earth Observatory (Lauren Dauphin, using Landsat data from USGS)",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Dry_Country_of_Turquoise.jpeg",
+    "licence": "Public domain"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Who scratched the first letters?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Winter, about 1905. The archaeologists Flinders Petrie and his wife Hilda are digging at Serabit el-Khadim, a windswept desert site in the Sinai. Egyptians once mined turquoise here.</p><p>Among the stones, they find short lines of strange signs. They look like Egyptian pictures, but no Egyptian can read them.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "stele.jpg",
+      "alt": "Tall flat stone slabs stand upright among scattered rocks in a stony desert, with two flat-topped hills under a bright turquoise sky.",
+      "caption": "Standing stones in the stony desert at Serabit el-Khadim in the Sinai.",
+      "credit": "רוני קניגסברג (Roni Konigsberg)",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_75792_stele.jpg",
+      "licence": "CC BY 2.5"
+    },
+    {
+      "type": "text",
+      "body": "<p>Years later, scholars worked out what they were. They were letters, probably written by Semitic-speaking workers in the mines.</p><p>They are called <b>Proto-Sinaitic</b>: the \"first\" script of the Sinai. About 30 to 40 inscriptions and fragments have been found there.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Why might miners, rather than kings or priests, invent a way of writing?",
+      "options": [
+        "They had the most free time",
+        "They needed a quick, simple way to write their own language",
+        "They disliked Egyptian paint"
+      ],
+      "answer": 1,
+      "reveal": "Nobody knows for sure. But a script that ordinary workers could learn quickly fits what we see: a few simple signs."
+    },
+    {
+      "type": "chapter",
+      "title": "Why was old writing so hard?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Egyptian hieroglyphs used hundreds of signs. Some stood for whole words, some for sounds, some for ideas. Scribes trained for years, and a writer had to remember all those signs.</p><p>Most people never learned to read. Writing belonged to a few.</p>"
+    },
+    {
+      "type": "art",
+      "src": "hundreds.svg",
+      "alt": "Two panels. The left panel shows a grid of many coloured squares labelled Hieroglyphs, hundreds of signs. The right panel shows six green circles labelled Alphabet, about 22 letters.",
+      "caption": "Fewer symbols means faster learning. That was the big idea."
+    },
+    {
+      "type": "text",
+      "body": "<p>The miners had a different idea. What if each sign stood for just one sound?</p><p>Then a few dozen signs would be enough to write any word in the language.</p>"
+    },
+    {
+      "type": "big",
+      "text": "How do you turn a picture into a sound?"
+    },
+    {
+      "type": "chapter",
+      "title": "What was the clever trick?"
+    },
+    {
+      "type": "text",
+      "body": "<p>They borrowed pictures from Egypt, but gave them a new job. A sign no longer meant the thing in the picture. It meant the first sound of the word for that thing.</p><p>Scholars call this trick <b>acrophony</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "letters.svg",
+      "alt": "A brown picture. An ox head becomes a big A, labelled ox, aleph. A small house becomes a big B, labelled house, bet.",
+      "caption": "Ox, aleph, became our A. House, bet, became our B."
+    },
+    {
+      "type": "text",
+      "body": "<p>The Semitic word for \"ox\" began with an \"aleph\" sound, so the ox-head picture stood for that sound. The word for \"house\" began with \"b\", so the house picture stood for \"b\".</p><p>Look at A in this lesson. Turn it upside down and you can see the horns.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "sinai351.jpg",
+      "alt": "A black ink copy of a Sinai stone slab with a tall seated figure on the right, and a column of small signs on the left, including wavy lines, a hook shape, a square and an eye-like loop. The number 351 is printed below.",
+      "caption": "A drawing of Proto-Sinaitic inscription number 351 made by the scholar Alan Gardiner. Wavy signs like these, for water, later became our letter M.",
+      "credit": "A. H. Gardiner",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Proto-Sinaitic_inscription_number_351_(cropped).jpg",
+      "licence": "Public domain"
+    },
+    {
+      "type": "chapter",
+      "title": "How did it spread?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Over the next centuries, the idea passed to the Canaanites and the Phoenicians, sea traders from the coast of what is now Lebanon. By about 1050 BC, they were using an alphabet of <b>22 letters</b>.</p><p>Phoenician traders carried it around the Mediterranean. It was easy to learn, because each sound had its own sign.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "ahiram.jpg",
+      "alt": "A stone coffin carved from pale limestone, resting on two lion-shaped feet, with figures carved in a band along its side and a heavy lid on top, inside a museum hall with railings.",
+      "caption": "The sarcophagus of Ahiram, a Phoenician king of Byblos, carries a Phoenician inscription. Phoenician had only consonants.",
+      "credit": "O.Mustafin",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Ahiram_Sarcophagus_1.JPG",
+      "licence": "Public domain"
+    },
+    {
+      "type": "text",
+      "body": "<p>Phoenician was written from right to left and had only consonants. Readers filled in the vowels in their heads, as you might when reading a text message with missing letters.</p><p>That works if you know the language well. It is harder for strangers.</p>"
+    },
+    {
+      "type": "art",
+      "src": "vowels.svg",
+      "alt": "A purple picture. The letters BKS sit in a box with an arrow pointing to three words: BAKES, BOOKS and BIKES. The caption says Greeks added vowels to remove the guessing.",
+      "caption": "Three words, one set of consonants. Without vowels, a reader has to guess."
+    },
+    {
+      "type": "text",
+      "body": "<p>When the Greeks borrowed the alphabet, they used some letters for vowels. Now words could be read without guessing.</p><p>From the Greeks, it passed to the Etruscans and Romans, and became the Latin alphabet used in English, Yoruba, Igbo and Hausa today.</p>"
+    },
+    {
+      "type": "art",
+      "src": "travel.svg",
+      "alt": "A blue picture with four dots joined by arrows: Sinai, Phoenicia, Greece and Rome.",
+      "caption": "Four steps from a desert mine to the page you are reading."
+    },
+    {
+      "type": "guess",
+      "question": "Phoenician traders spread their alphabet along the sea routes. Why would traders want a simple script?",
+      "options": [
+        "They needed fast, clear records of goods and debts",
+        "They wanted to hide their trade",
+        "They had no other choice"
+      ],
+      "answer": 0,
+      "reveal": "Trade runs on records. A script that a clerk can learn in weeks is worth more than one that takes years."
+    },
+    {
+      "type": "chapter",
+      "title": "What are scholars still arguing about?"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "About 1850 BC",
+          "what": "The earlier of the two dates suggested for the first Proto-Sinaitic writing, if the script started in Egypt."
+        },
+        {
+          "when": "About 1550 BC",
+          "what": "The later date, if the script started among Canaanites."
+        },
+        {
+          "when": "About 1050 BC",
+          "what": "The conventional start date for the Phoenician alphabet."
+        },
+        {
+          "when": "1905",
+          "what": "The Petries find the Sinai inscriptions."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": "<p>The main debate is between an early date, around 1850 BC, and a late one, around 1550 BC. The early date points to Egypt as the place of origin. The late date points to Canaan.</p><p>The script is only partly deciphered, and the evidence is thin.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "The alphabet was invented by one clever person in a single moment.",
+      "truth": "It grew over time, from Egyptian pictures to Sinai scribbles to Phoenician letters to Greek ones. Many hands shaped it."
+    },
+    {
+      "type": "text",
+      "body": "<p>Arabic and Hebrew come from this family too, through a language called Aramaic. So Hausa written in Ajami, the Arabic script, and Hausa written in the Latin letters of today, share the same distant ancestor.</p><p>Two scripts, one ancestor, in one language. So the next time you type a message, remember the miners who may have started it.</p>"
+    },
+    {
+      "type": "fact",
+      "title": "Why it matters",
+      "body": "<p><p>An alphabet turned reading from a job for a few trained scribes into a skill that many people could learn.</p><p>That shift made it easier to keep accounts, write letters, pass on laws and record stories.</p></p>"
+    },
+    {
+      "type": "big",
+      "text": "Writing for everyone began with writing for workers."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "The alphabet began as Proto-Sinaitic, a script used by Semitic-speaking workers in the Sinai, probably around 3,600 to 3,900 years ago.",
+        "The trick was to use each picture only for the first sound of its word, such as ox for A and house for B.",
+        "Phoenician traders carried it round the sea, and the Greeks added vowels.",
+        "Scholars still debate whether it began in Egypt or Canaan."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why was the new script easier to learn than hieroglyphs?",
+      "options": [
+        "It used colours",
+        "It had more pictures",
+        "It had far fewer signs, because each stood for one sound"
+      ],
+      "answer": 2,
+      "explanation": "Fewer rules and signs lower the cost of learning, so more people can read."
+    },
+    {
+      "question": "What does acrophony mean in this story?",
+      "options": [
+        "Using a picture to stand for the first sound of its name",
+        "Writing very loudly",
+        "Drawing in a circle"
+      ],
+      "answer": 0,
+      "explanation": "A clever shortcut: the same picture that meant \"ox\" now just meant the sound \"a\"."
+    },
+    {
+      "question": "Why might Semitic-speaking workers have borrowed Egyptian pictures?",
+      "options": [
+        "Egyptians gave them a dictionary",
+        "They saw them every day in the mines and temples and could reuse the shapes",
+        "They had no tools"
+      ],
+      "answer": 1,
+      "explanation": "New inventions are often recombinations of what is already around."
+    },
+    {
+      "question": "Why did the alphabet spread so widely through Phoenician traders?",
+      "options": [
+        "Kings ordered it",
+        "It was a secret",
+        "It was simple to learn and useful for record-keeping in trade"
+      ],
+      "answer": 2,
+      "explanation": "Traders need quick records across many languages. A simple tool spreads along trade routes."
+    },
+    {
+      "question": "Phoenician had no vowel letters. What problem did that cause?",
+      "options": [
+        "Readers had to guess some words from context",
+        "The words were too long",
+        "The script ran left to right"
+      ],
+      "answer": 0,
+      "explanation": "Context helps people who know the language. It is harder for learners."
+    },
+    {
+      "question": "What did the Greeks add, and why was it useful?",
+      "options": [
+        "New pictures",
+        "Vowel letters, so words could be read without guessing",
+        "Colours"
+      ],
+      "answer": 1,
+      "explanation": "Adapting a borrowed tool to your own language is how many inventions improve."
+    },
+    {
+      "question": "Historians disagree whether the script began in Egypt or Canaan. What is the best way to treat this?",
+      "options": [
+        "Pick one and ignore the other",
+        "Say both ideas are possible and explain what evidence each uses",
+        "Say nobody can know anything"
+      ],
+      "answer": 1,
+      "explanation": "Honest history separates what is known from what is argued. The date of the script is still debated."
+    },
+    {
+      "question": "You find two ancient scribbles. One has 30 different signs, one has 600. Which is more likely to be alphabetic?",
+      "options": [
+        "Neither",
+        "The one with 600",
+        "The one with 30"
+      ],
+      "answer": 2,
+      "explanation": "A small set of signs repeated many times suggests sounds rather than words."
+    },
+    {
+      "question": "Why is it fair to say many hands built the alphabet?",
+      "options": [
+        "It developed through Egyptians, Semites, Phoenicians, Greeks and Romans",
+        "One king designed it",
+        "It fell from the sky"
+      ],
+      "answer": 0,
+      "explanation": "Big ideas are often built step by step by many people."
+    },
+    {
+      "question": "A Hausa writer used Ajami (Arabic script) for centuries and the Latin alphabet today. What do they have in common?",
+      "options": [
+        "Both have no vowels",
+        "Both were invented in Rome",
+        "Both descend from the same ancient alphabet"
+      ],
+      "answer": 2,
+      "explanation": "Scripts are like languages: related ones share ancestors, even when they look different."
+    },
+    {
+      "question": "What would be the most useful thing for a new language that has no writing system today?",
+      "options": [
+        "Hundreds of picture signs",
+        "A small set of signs that match its sounds, easy to learn",
+        "A secret code"
+      ],
+      "answer": 1,
+      "explanation": "The lesson of the alphabet is to match signs to sounds. Many African languages have been given scripts this way."
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "id": "cocoa-bean",
+  "number": 21,
+  "subject": "Food and farming",
+  "color": "#7c2d12",
+  "accent": "#ffd23f",
+  "title": "Chocolate Starts Out Bitter and Rotten",
+  "intro": "A fresh cocoa seed tastes harsh and bitter. Farmers pile it up to rot on purpose, and that is the secret of chocolate.",
+  "minutes": 8,
+  "source": {
+    "name": "Wikipedia: Cocoa bean (citing FAO data and ICCO)",
+    "url": "https://en.wikipedia.org/wiki/Cocoa_bean"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "Shiny red and pink cocoa pods hang straight from the dark, mossy trunk and branches of a tree, among green leaves.",
+    "credit": "Nhobgood Nick Hobgood",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Theobroma_cacao_(red_pods_-_Haiti).jpg",
+    "licence": "CC BY-SA 3.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Why would a farmer let food rot on purpose?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Imagine you bite a raw cocoa seed. It tastes strong, harsh and bitter. Nothing like the chocolate in your biscuit.</p><p>Yet one of the world's most loved foods starts here. The trick is something farmers do for a few days: they let it <b>ferment</b>, which means tiny living things change the food as it sits.</p>"
+    },
+    {
+      "type": "big",
+      "text": "But first, meet one of the strangest trees you will ever see."
+    },
+    {
+      "type": "chapter",
+      "title": "What is strange about a cocoa tree?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Its fruit, called a pod, sprouts straight from the trunk. A ripe pod is about 17 to 20 centimetres long, like a small rugby ball.</p><p>The tree needs about five years to grow up and bear pods, and it can live for 100 years. The tree is called <b>cacao</b>, and the seeds, once fermented and dried, are called <b>cocoa beans</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "pod.svg",
+      "alt": "A green picture of a cocoa pod cut open. Brown seeds wrapped in white cream-coloured pulp sit in two rows inside a red husk.",
+      "caption": "Inside each pod are 30 to 50 seeds, packed in sweet, sticky white pulp."
+    },
+    {
+      "type": "text",
+      "body": "<p>Pods do not ripen together. A farmer walks through the trees and cuts the ripe ones with a curved knife on a long pole, over several months.</p><p>One worker can cut an estimated 650 pods in a day. Then the real magic begins.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "Which place would be best for a cocoa farm?",
+      "options": [
+        "A cool mountain top",
+        "A hot, rainy area near the equator",
+        "A dry desert"
+      ],
+      "answer": 1,
+      "reveal": "Cacao needs heat and rain, within about 20 degrees of the equator. Many places in southern Nigeria fit."
+    },
+    {
+      "type": "chapter",
+      "title": "What does fermenting do?"
+    },
+    {
+      "type": "art",
+      "src": "flavour.svg",
+      "alt": "A brown picture with a pale unhappy bean labelled raw bean, bitter, and an arrow to a dark smiling bean labelled fermented, chocolatey.",
+      "caption": "Fermenting turns a harsh seed into one that can taste of chocolate."
+    },
+    {
+      "type": "text",
+      "body": "<p>After cutting the pods, farmers scoop out the seeds and pulp. They heap them in boxes or piles, often under banana leaves.</p><p>For three to seven days, the pulp ferments and drains away. The seeds change colour from pale yellow or purple to brown.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "ferment.jpg",
+      "alt": "A wooden box full of pale cocoa seeds still coated in white pulp, with large green banana leaves laid over one side.",
+      "caption": "Cocoa seeds fermenting in a box under banana leaves.",
+      "credit": "Scot Nelson",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Fermentation_of_cacao_seeds.jpg",
+      "licence": "CC0"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Pile it",
+          "body": "Scoop seeds and pulp into a heap or a box."
+        },
+        {
+          "title": "Cover it",
+          "body": "Banana leaves or mats keep the warmth in."
+        },
+        {
+          "title": "Turn it",
+          "body": "Farmers stir or tread the heap so it ferments evenly."
+        },
+        {
+          "title": "Wait",
+          "body": "After three to seven days, the pulp is gone and the seeds are brown."
+        }
+      ]
+    },
+    {
+      "type": "guess",
+      "question": "Why do farmers cover a heap of fermenting seeds with banana leaves?",
+      "options": [
+        "To keep the warmth in so fermenting goes well",
+        "To hide it from birds",
+        "To make it smell nice"
+      ],
+      "answer": 0,
+      "reveal": "Fermenting makes its own heat. A cover keeps that heat inside, so the whole heap changes evenly."
+    },
+    {
+      "type": "fact",
+      "title": "When it goes wrong",
+      "body": "<p><p>If the fermenting is cut short, beans taste like raw potatoes and can grow mould. Too little is a waste, and so is drying too fast, which leaves them acidic.</p></p>"
+    },
+    {
+      "type": "fact",
+      "title": "A little energy in every bean",
+      "body": "<p><p>Cocoa beans contain a chemical called theobromine, and between 0.1 and 0.7 percent caffeine. That is why chocolate can feel a little bit stimulating.</p></p>"
+    },
+    {
+      "type": "chapter",
+      "title": "Who first grew it?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Where did anyone first think of eating this? A study published in 2018 in the journal Nature Ecology and Evolution points to Ecuador, in South America.</p><p>Scientists found traces of cacao on pots made by the Mayo-Chinchipe people about 5,300 years ago. Growing it in Central America began about 1,500 years later.</p>"
+    },
+    {
+      "type": "timeline",
+      "items": [
+        {
+          "when": "About 3300 BC",
+          "what": "The Mayo-Chinchipe people use cacao in what is now Ecuador."
+        },
+        {
+          "when": "About 1800 BC",
+          "what": "Cacao use appears in Central America, according to the same source."
+        },
+        {
+          "when": "Today",
+          "what": "Cocoa is grown in West Africa, Southeast Asia and Latin America."
+        }
+      ]
+    },
+    {
+      "type": "big",
+      "text": "Now it grows far from its home."
+    },
+    {
+      "type": "chapter",
+      "title": "Who grows cocoa today?"
+    },
+    {
+      "type": "text",
+      "body": "<p>The world grew about 5.8 million tonnes of cocoa beans in 2024. Côte d'Ivoire alone gave about 38 percent, followed by Ghana and Indonesia.</p><p>Nigeria is also on the list. In the 2022 figures it produced roughly 0.28 million tonnes.</p>"
+    },
+    {
+      "type": "compare",
+      "title": "Cocoa beans grown in 2022, in million tonnes",
+      "items": [
+        {
+          "label": "Côte d'Ivoire",
+          "value": 2.23,
+          "display": "2.23"
+        },
+        {
+          "label": "Ghana",
+          "value": 1.1,
+          "display": "1.10"
+        },
+        {
+          "label": "Indonesia",
+          "value": 0.68,
+          "display": "0.68"
+        },
+        {
+          "label": "Ecuador",
+          "value": 0.34,
+          "display": "0.34"
+        },
+        {
+          "label": "Cameroon",
+          "value": 0.3,
+          "display": "0.30"
+        },
+        {
+          "label": "Nigeria",
+          "value": 0.28,
+          "display": "0.28"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "belt.svg",
+      "alt": "A blue globe with a green band around the middle, the equator drawn as a dashed line, and labels showing 20 degrees north and 20 degrees south.",
+      "caption": "Cocoa trees grow in a belt about 20 degrees either side of the equator."
+    },
+    {
+      "type": "photo",
+      "src": "sorting.jpg",
+      "alt": "A hand sweeps through a big heap of dry brown cocoa beans spread on a floor, with a pink flip-flop at the edge of the picture.",
+      "caption": "Dry cocoa beans being sorted in Nigeria. Sorting removes bad beans and bits.",
+      "credit": "Ei'eke",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Sorting_cocoa_seeds.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "chapter",
+      "title": "How does a bean become a bar?"
+    },
+    {
+      "type": "art",
+      "src": "chain.svg",
+      "alt": "A purple picture of six circles joined by arrows, numbered 1 to 6: pick, ferment, dry, roast, grind and bar.",
+      "caption": "Six steps from the tree to the chocolate bar."
+    },
+    {
+      "type": "text",
+      "body": "<p>Dried beans are sun-dried by many small farmers, because the sun adds no smoke or oil flavour. Then they are bagged and sent to factories to be roasted and ground.</p><p>It takes about 400 dried beans to make one pound (about 450 grams) of chocolate.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "loading.jpg",
+      "alt": "Workers lift sacks of cocoa beans onto a flatbed lorry in front of a warehouse.",
+      "caption": "Workers loading sacks of cocoa. Most beans are sold to factories far from where they grew.",
+      "credit": "Ei'eke",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Workers_loading_cocoa_sacks.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "myth",
+      "myth": "Chocolate is made from the sweet white fruit inside the pod.",
+      "truth": "The sweet pulp feeds the fermentation and drains away. Chocolate comes from the seed inside, after it has been fermented, dried, roasted and ground."
+    },
+    {
+      "type": "text",
+      "body": "<p>There are about 12 pods in a pound of chocolate, since each pod gives only 35 to 40 grams of dried beans.</p><p>The next time you unwrap a bar, think of the tree, the heap under banana leaves and the farmer with a curved knife.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Good chocolate begins with careful farmers."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Cocoa pods grow straight from the trunk of a tree that thrives in hot, wet places near the equator.",
+        "Fermenting the seeds for several days turns a bitter seed into a bean that tastes of chocolate.",
+        "Cacao was first used in Ecuador about 5,300 years ago, and today Côte d'Ivoire, Ghana, Indonesia and Nigeria are among the big growers.",
+        "Beans are dried, roasted and ground, and it takes about 400 dried beans to make one pound of chocolate."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why do farmers ferment cocoa seeds?",
+      "options": [
+        "It makes them heavier to sell",
+        "It makes seeds bigger",
+        "It removes harshness and develops the taste that becomes chocolate"
+      ],
+      "answer": 2,
+      "explanation": "The first step in flavour is a rot managed by people. Fermenting is a kind of farming of microbes."
+    },
+    {
+      "question": "What happens if cocoa fermenting is rushed or skipped?",
+      "options": [
+        "Beans taste raw and bitter and may grow mould",
+        "The beans turn to gold",
+        "Nothing at all"
+      ],
+      "answer": 0,
+      "explanation": "Quality is made in the first week. Careless work at the farm cannot be fixed in the factory."
+    },
+    {
+      "question": "Why do pods have to be harvested over several months instead of all at once?",
+      "options": [
+        "The farmers are lazy",
+        "They do not ripen at the same time",
+        "The knife is slow"
+      ],
+      "answer": 1,
+      "explanation": "Plants set their own schedule. A farmer must keep visiting and choose carefully."
+    },
+    {
+      "question": "Why does cocoa grow best in a belt near the equator?",
+      "options": [
+        "It likes cold nights",
+        "It needs heat and plenty of rain all year",
+        "It needs snow"
+      ],
+      "answer": 1,
+      "explanation": "Climate decides which crops can grow where. This also means climate change can threaten cocoa farms."
+    },
+    {
+      "question": "A farmer in Ondo has dried cocoa beans that look good but smell smoky. What may have gone wrong?",
+      "options": [
+        "They are made of plastic",
+        "They were not picked",
+        "They may have been dried over smoke or too fast"
+      ],
+      "answer": 2,
+      "explanation": "The Wikipedia source notes sun drying adds no smoke flavour. Flavour can spoil late in the process."
+    },
+    {
+      "question": "Why is a pod count of \"about 12 pods per pound of chocolate\" a useful fact?",
+      "options": [
+        "It shows how much farm work stands behind a small bar",
+        "It shows the pods are small",
+        "It tells the price"
+      ],
+      "answer": 0,
+      "explanation": "Behind everyday things is plenty of work. Knowing numbers like this helps you value it."
+    },
+    {
+      "question": "Cocoa was first used in Ecuador about 5,300 years ago. What does this show about Nigeria's cocoa?",
+      "options": [
+        "Cocoa came from Nigeria first",
+        "Nigerians invented chocolate",
+        "The crop is not native to West Africa but was brought and grown there later"
+      ],
+      "answer": 2,
+      "explanation": "Crops travel, and farmers adapt them to new places. Many African food crops came from elsewhere."
+    },
+    {
+      "question": "Some of the world's cocoa comes from just a few countries. What risk does that create?",
+      "options": [
+        "Prices never change",
+        "One bad harvest or disease in a main country can affect prices everywhere",
+        "Beans become too sweet"
+      ],
+      "answer": 1,
+      "explanation": "Depending on a few suppliers is risky. This is true of oil, wheat and many other goods."
+    },
+    {
+      "question": "Why might a Nigerian cocoa farmer prefer to sell fermented, well-dried beans?",
+      "options": [
+        "Better-prepared beans usually fetch a better price",
+        "They weigh less",
+        "They taste of nothing"
+      ],
+      "answer": 0,
+      "explanation": "Care at the farm can raise income. Training in fermenting and drying has been a goal of many cocoa programmes."
+    },
+    {
+      "question": "You are an agriculture officer visiting a village. What is the most useful advice on drying beans?",
+      "options": [
+        "Dry them in a day on hot metal",
+        "Dry them on the road",
+        "Dry them evenly on clean mats or racks off the ground, turning them often"
+      ],
+      "answer": 2,
+      "explanation": "Clean, even drying avoids mould and dirt. It is cheap advice that can improve both safety and price."
+    },
+    {
+      "question": "Why is the sweet white pulp not the source of chocolate?",
+      "options": [
+        "It drains away while the seed inside is what is fermented and dried",
+        "It is poisonous",
+        "It tastes of nothing"
+      ],
+      "answer": 0,
+      "explanation": "Each part of the pod plays a role. The pulp feeds the microbes, and the seed becomes the bean."
+    }
+  ]
+}

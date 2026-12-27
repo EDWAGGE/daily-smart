@@ -1,0 +1,378 @@
+{
+  "id": "birthday-paradox",
+  "number": 14,
+  "subject": "Mathematics",
+  "color": "#4338ca",
+  "accent": "#ffd23f",
+  "title": "The Birthday Bet You Should Always Take",
+  "intro": "Put 23 strangers in a room and bet that two of them share a birthday. It sounds like a losing bet. It is actually a coin flip.",
+  "minutes": 8,
+  "source": {
+    "name": "Wikipedia: Birthday problem",
+    "url": "https://en.wikipedia.org/wiki/Birthday_problem"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "Eleven Nigerian football players in green shirts stand in two rows with arms around each other on a pitch, with empty green stadium seats behind them.",
+    "credit": "Дмитрий Пукалик",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Argentina-Nigeria_(8).jpg",
+    "licence": "CC BY-SA 3.0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Would you take this bet?"
+    },
+    {
+      "type": "text",
+      "body": "<p>A friend says: \"Pick any 23 people. I bet two of them were born on the same day of the year, month and date.\"</p><p>There are 365 days in a year. Only 23 people. It feels like the bet should fail.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "cake.jpg",
+      "alt": "A dark room lit only by the flames of candles on a small cake that spells Happy Birthday. An older woman on the right leans in to blow them out.",
+      "caption": "A birthday is one of 365 possible days. Surely 23 people will not land on the same one?",
+      "credit": "Sophie Riches",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Birthday_2011.jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "type": "number",
+      "value": "50.7%",
+      "label": "chance that, among just 23 people, at least two share a birthday"
+    },
+    {
+      "type": "text",
+      "body": "<p>That is slightly better than a coin flip. Mathematicians call it the <b>birthday problem</b>, or the birthday paradox. It is not really a paradox, because nothing contradicts itself.</p><p>It just feels wrong. So where is our feeling going astray?</p>"
+    },
+    {
+      "type": "guess",
+      "question": "How many people do you need in a room before a shared birthday becomes more likely than not?",
+      "options": [
+        "About 183, half of 365",
+        "About 23",
+        "About 100"
+      ],
+      "answer": 1,
+      "reveal": "Only about 23. That is far less than the half-way point most people guess."
+    },
+    {
+      "type": "chapter",
+      "title": "Why do 23 people give so many chances?"
+    },
+    {
+      "type": "text",
+      "body": "<p>We tend to think about 23 people, one birthday each. But a match is between <b>pairs</b> of people, not single people.</p><p>Count the pairs. Each person can pair with every other person.</p>"
+    },
+    {
+      "type": "art",
+      "src": "pairs.svg",
+      "alt": "Six cartoon faces around a circle, joined by yellow lines between every pair. The title says 6 people make 15 pairs.",
+      "caption": "Six people make 15 pairs. The number of pairs grows much faster than the number of people."
+    },
+    {
+      "type": "text",
+      "body": "<p>With 6 people there are 15 pairs. With 23 people there are 253 pairs, and each pair is a small chance of a match.</p><p>Add up 253 small chances and they make a big one.</p>"
+    },
+    {
+      "type": "big",
+      "text": "People grow slowly. Pairs grow fast."
+    },
+    {
+      "type": "chapter",
+      "title": "How do you work out the odds?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Here is the trick. It is hard to count all the ways to have a match. It is easy to count the ways to have none.</p><p>So mathematicians ask the opposite question: what is the chance that everyone has a different birthday?</p>"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "The first person",
+          "body": "Any birthday is fine. Nothing can clash yet."
+        },
+        {
+          "title": "The second person",
+          "body": "Must avoid one day, so 364 days out of 365 work."
+        },
+        {
+          "title": "The third person",
+          "body": "Must avoid two days, so 363 out of 365 work. And so on."
+        },
+        {
+          "title": "Multiply them all",
+          "body": "Multiplying those chances for 23 people gives about 49%. So the chance of a match is the rest: about 51%."
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "dodge.svg",
+      "alt": "Four smiling faces in a row, each with a box showing fewer free days: 365, 364, 363 and 362. Below, the words fewer free days each time, so a match gets likelier.",
+      "caption": "Each new person has fewer safe days left. That is why the odds slide towards a match."
+    },
+    {
+      "type": "fact",
+      "title": "A fair warning",
+      "body": "<p><p>This uses two simplifications: every birthday is equally likely, and 29 February is ignored.</p><p>Real birthdays are a little uneven. That makes a match slightly more likely, not less.</p></p>"
+    },
+    {
+      "type": "chapter",
+      "title": "How fast does it climb?"
+    },
+    {
+      "type": "text",
+      "body": "<p>It does not creep up. It shoots up. The curve is steep around 23 people and then flattens near 100%.</p><p>Here is the chance of at least one shared birthday for different group sizes.</p>"
+    },
+    {
+      "type": "compare",
+      "title": "Chance of a shared birthday",
+      "items": [
+        {
+          "label": "5 people",
+          "value": 2.7,
+          "display": "2.7%"
+        },
+        {
+          "label": "10 people",
+          "value": 11.7,
+          "display": "11.7%"
+        },
+        {
+          "label": "23 people",
+          "value": 50.7,
+          "display": "50.7%"
+        },
+        {
+          "label": "30 people",
+          "value": 70.6,
+          "display": "70.6%"
+        },
+        {
+          "label": "50 people",
+          "value": 97.0,
+          "display": "97%"
+        },
+        {
+          "label": "70 people",
+          "value": 99.9,
+          "display": "99.9%"
+        }
+      ]
+    },
+    {
+      "type": "art",
+      "src": "curve.svg",
+      "alt": "A blue chart with a yellow curve that rises steeply and then flattens. A red dot marks 23 people at 51 percent.",
+      "caption": "The curve climbs fast and bends over. By 70 people a match is almost certain."
+    },
+    {
+      "type": "big",
+      "text": "A class of 70 would almost never be without a birthday twin."
+    },
+    {
+      "type": "chapter",
+      "title": "Is it true on a real football pitch?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Count the people on a football pitch: 22 players and one referee. That is 23. So the chance of two sharing a birthday is about one in two.</p><p>Does the real world agree?</p>"
+    },
+    {
+      "type": "photo",
+      "src": "lineup.jpg",
+      "alt": "Nigeria players in green shirts stand in a line in front of a goal, with a referee in yellow at the left and a crowd behind the goal.",
+      "caption": "On a pitch, 22 players and a referee make 23 people. More than half of such matches should have a shared birthday.",
+      "credit": "Blaise Raise",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Black_Stars_(Ghana_national_football_team)_versus_Super_Eagles_(Nigeria_national_football_team).jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>At the 2014 World Cup, each of the 32 squads had 23 players. The maths says about half should have a shared birthday.</p><p>In fact, 16 of the 32 squads did. Five of them had two pairs.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "nigarg.jpg",
+      "alt": "Nigerian players in black and white zigzag shirts stand in a line with hands on their hearts, with young mascots in yellow and red in front and a crowded stadium behind.",
+      "caption": "A squad has 23 players, so about half of all squads should hide a birthday twin.",
+      "credit": "Кирилл Венедиктов",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:NIG-ARG_(2).jpg",
+      "licence": "CC BY-SA 3.0"
+    },
+    {
+      "type": "guess",
+      "question": "Your own class has 22 other people. You ask: what is the chance that someone shares MY birthday?",
+      "options": [
+        "About 6 in 100",
+        "About 50 in 100",
+        "About 90 in 100"
+      ],
+      "answer": 0,
+      "reveal": "Only about 6%. The 50% chance is for any pair in the room, not for a match with you."
+    },
+    {
+      "type": "chapter",
+      "title": "Why does our brain get it wrong?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Most of us think about our own birthday. \"Will anyone match mine?\" That has only 22 pairs to check, so the chance is small, about 6%.</p><p>The real question has 253 pairs. We picture ourselves in the story and forget the other pairs.</p>"
+    },
+    {
+      "type": "art",
+      "src": "trap.svg",
+      "alt": "Brown picture with two halves. On the left, one gold face labelled me links to four others, with the text only 22 pairs 6 percent. On the right, six faces are joined in a web, with the text 253 pairs 51 percent.",
+      "caption": "Matching with me is a narrow question. Matching with anyone opens up the whole web."
+    },
+    {
+      "type": "myth",
+      "myth": "If the odds of two particular people matching are 1 in 365, then 23 people cannot make a match likely.",
+      "truth": "Chances add up across pairs. Many unlikely events together can make one very likely."
+    },
+    {
+      "type": "chapter",
+      "title": "Where does this idea matter in real life?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Computers face the birthday problem all the time.</p><p>Imagine a school gives each of 120 pupils a random 4-digit code. There are 10,000 possible codes.</p><p>You might think clashes are rare. But the chance that two pupils get the same code is about 51%.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A clash among 120 codes is about a coin flip."
+    },
+    {
+      "type": "text",
+      "body": "<p>This is called a <b>collision</b>, and it is a real worry in computer security. Attackers use the same maths, called a <b>birthday attack</b>, to find two different files that give the same digital fingerprint.</p><p>So designers make codes much longer, to keep collisions far away.</p>"
+    },
+    {
+      "type": "big",
+      "text": "The same maths that surprises a classroom can break a lock."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "A shared birthday needs only about 23 people to be a coin flip, because what matters is the number of pairs.",
+        "It is easier to work out the chance that nobody matches, then take the rest.",
+        "Real data agree: about half of the 32 squads at the 2014 World Cup had a shared birthday.",
+        "Matching with you is far less likely than a match between anyone, and computer security depends on the same maths."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why does the birthday result feel wrong?",
+      "options": [
+        "We think about people, but the matches are between pairs",
+        "The maths is secret",
+        "There are really only 100 days"
+      ],
+      "answer": 0,
+      "explanation": "Our gut counts heads, not pairs. That is why so many surprising results in probability hide in counting."
+    },
+    {
+      "question": "How many pairs can be made from 23 people?",
+      "options": [
+        "23",
+        "About 2,300",
+        "253"
+      ],
+      "answer": 2,
+      "explanation": "Each of 23 people can pair with 22 others, but a pair is counted once, so the answer is 23 x 22 divided by 2."
+    },
+    {
+      "question": "To work out the chance of a match, mathematicians first find the chance of",
+      "options": [
+        "Everyone sharing the same day",
+        "Nobody matching at all",
+        "Exactly two matching"
+      ],
+      "answer": 1,
+      "explanation": "When \"at least one\" is hard to count, count \"none\" and subtract. This is a trick you can use in many other problems."
+    },
+    {
+      "question": "Why does each new person have a harder time avoiding a match?",
+      "options": [
+        "More birthdays are already taken, so fewer safe days are left",
+        "They are less lucky",
+        "Birthdays repeat every month"
+      ],
+      "answer": 0,
+      "explanation": "The pool of safe days shrinks with every person. Small steps add up to a big change."
+    },
+    {
+      "question": "Real birthdays are a little uneven, with some days more common. What does that do to the chances?",
+      "options": [
+        "Make a match slightly less likely",
+        "Make no difference at all",
+        "Make a match slightly more likely"
+      ],
+      "answer": 2,
+      "explanation": "Uneven choices pile up on popular days. Perfectly even is the hardest case for a match."
+    },
+    {
+      "question": "Out of 32 World Cup squads of 23 players, 16 had a shared birthday. What does this tell us?",
+      "options": [
+        "The maths agrees with real life",
+        "Footballers are born on the same dates",
+        "The maths is wrong for sport"
+      ],
+      "answer": 0,
+      "explanation": "A prediction that matches real data is the best sign that a theory works. Check numbers like these whenever you can."
+    },
+    {
+      "question": "Your class has 22 other people. Why is your chance of matching YOUR birthday so much lower than 50%?",
+      "options": [
+        "You are not special",
+        "You are comparing yourself with only 22 people, not all 253 pairs",
+        "Your birthday is rare"
+      ],
+      "answer": 1,
+      "explanation": "Be careful with \"any\" versus \"me\". The wording of a question can change the answer a lot."
+    },
+    {
+      "question": "A friend says \"23 people cannot match, because 1 in 365 is so small.\" What is wrong with that thinking?",
+      "options": [
+        "Birthdays never repeat",
+        "1 in 365 is a large chance",
+        "Small chances can add up over many pairs"
+      ],
+      "answer": 2,
+      "explanation": "Many small risks can make one big one. Think of a dozen small leaks in one boat."
+    },
+    {
+      "question": "A school hands out random 4-digit codes to 120 pupils. Should you be surprised if two pupils get the same code?",
+      "options": [
+        "No, it is about a coin flip",
+        "Yes, it should almost never happen",
+        "No, it must happen every time"
+      ],
+      "answer": 0,
+      "explanation": "With 10,000 codes it still feels safe, but the pairs add up. Longer codes make clashes much rarer."
+    },
+    {
+      "question": "What is a \"birthday attack\" in computer security?",
+      "options": [
+        "Sending birthday cards with viruses",
+        "Using this maths to find two different files with the same fingerprint",
+        "Guessing someone's password from their birthday"
+      ],
+      "answer": 1,
+      "explanation": "Collisions happen sooner than people expect. That is why designers use long codes."
+    },
+    {
+      "question": "A group of 70 people is gathered. What would be a sensible bet?",
+      "options": [
+        "That nobody does",
+        "That at least two share a birthday",
+        "That exactly one pair does"
+      ],
+      "answer": 1,
+      "explanation": "At 99.9% the first bet wins nearly every time. Knowing the numbers helps you decide."
+    }
+  ]
+}

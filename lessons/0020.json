@@ -1,0 +1,316 @@
+{
+  "id": "qr-code",
+  "number": 20,
+  "subject": "Technology",
+  "color": "#0f766e",
+  "accent": "#ffd23f",
+  "title": "The Little Square Born in a Car Factory",
+  "intro": "You scan one to pay, see a menu or join Wi-Fi. But the QR code was not made for phones at all. It was made to find car parts.",
+  "minutes": 8,
+  "source": {
+    "name": "Wikipedia: QR code (ISO/IEC 18004)",
+    "url": "https://en.wikipedia.org/wiki/QR_code"
+  },
+  "series": null,
+  "hero": {
+    "src": "hero.jpg",
+    "alt": "A small white car in a Tokyo street, completely covered in black-and-white QR code patterns, with shops and apartment blocks behind.",
+    "credit": "Syced",
+    "creditUrl": "https://commons.wikimedia.org/wiki/File:Car_covered_in_QR_codes,_in_Aoyama.jpg",
+    "licence": "CC0"
+  },
+  "story": [
+    {
+      "type": "chapter",
+      "title": "Why did a car factory invent a square?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Japan, 1994. A car-parts company named Denso Wave has a problem. Its factories track thousands of parts with <b>barcodes</b>, the black stripes you see on packets.</p><p>But a barcode holds only a short number. Workers had to scan many stripes on one box. It was slow.</p>"
+    },
+    {
+      "type": "big",
+      "text": "They needed a label that held far more."
+    },
+    {
+      "type": "text",
+      "body": "<p>A team led by an engineer named Masahiro Hara built something better: a small square that could hold far more. They called it the <b>QR code</b>, short for Quick Response.</p><p>It was meant to be read fast, even in a busy factory.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "go.jpg",
+      "alt": "A pile of round black and white stones, like those used in the board game Go, in two heaps on a wooden surface.",
+      "caption": "Go stones. The black and white pattern of the first QR code was influenced by stones on a Go board.",
+      "credit": "liz west",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Go_pieces.jpg",
+      "licence": "CC BY 2.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Wikipedia says the black and white pattern was influenced by the stones of the board game Go.</p><p>But how does a pattern of squares hold a message? And how can it be read from any side?</p>"
+    },
+    {
+      "type": "guess",
+      "question": "A barcode is a row of stripes, read in one line. What is the big advantage of a square of dots?",
+      "options": [
+        "It can hold information in two directions, so far more",
+        "It looks nicer",
+        "It uses less ink"
+      ],
+      "answer": 0,
+      "reveal": "Stripes carry data along one direction. A grid carries data across and down, so it can hold much more."
+    },
+    {
+      "type": "chapter",
+      "title": "Why are there three big squares?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Look at any QR code. Three corners have a big square within a square. The fourth corner does not.</p><p>Those are <b>finder patterns</b>. A scanner spots the three squares first, and that tells it which way up the code is.</p>"
+    },
+    {
+      "type": "art",
+      "src": "finder.svg",
+      "alt": "A blue picture of a QR code with three yellow circles around the three big corner squares. The caption says scan from any angle, the corners show the way.",
+      "caption": "The three big squares work like a compass. You can hold the code sideways and it still reads."
+    },
+    {
+      "type": "photo",
+      "src": "scan.jpg",
+      "alt": "A hand holds a black phone in front of a computer screen that shows a big QR code. The phone screen asks the user to confirm a link, with OK and Cancel buttons.",
+      "caption": "A phone reads a QR code and asks if you want to open the link inside it.",
+      "credit": "Kevin Lim",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:How_to_Generate_and_Read_QR_Code.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "big",
+      "text": "Next: how can a pile of black and white dots become words?"
+    },
+    {
+      "type": "chapter",
+      "title": "How do squares become a message?"
+    },
+    {
+      "type": "text",
+      "body": "<p>A QR code is a grid of tiny squares called modules. Each is black or white. A phone reads black as one thing and white as another, and turns the pattern into numbers and letters.</p><p>Bigger messages need a bigger grid.</p>"
+    },
+    {
+      "type": "art",
+      "src": "sizes.svg",
+      "alt": "A green picture showing a small QR code labelled 21 x 21, smallest, and a bigger, denser QR code labelled up to 177 x 177.",
+      "caption": "The grid grows from 21 squares on a side to as many as 177. More squares means more room for a message."
+    },
+    {
+      "type": "number",
+      "value": "7,089",
+      "label": "digits: the most one QR code can hold, in its biggest version at the lowest repair level"
+    },
+    {
+      "type": "text",
+      "body": "<p>The biggest version can hold 7,089 digits, but only about 4,300 letters and digits mixed, or about 2,950 bytes of ordinary text. The more types of character you use, the less fits.</p><p>That is enough for a short story, a web address or a payment request.</p>"
+    },
+    {
+      "type": "chapter",
+      "title": "How can a torn code still work?"
+    },
+    {
+      "type": "text",
+      "body": "<p>A code stuck on a muddy lorry, folded in a pocket or scratched in the sun still scans, and that is no accident. The designers added extra, repeated information.</p><p>This is called <b>error correction</b>.</p>"
+    },
+    {
+      "type": "art",
+      "src": "repair.svg",
+      "alt": "A brown picture of a QR code with two patches missing, an arrow to a green OK box and text saying extra codes repair gaps. A caption says levels fix about 7, 15, 25 or 30 percent.",
+      "caption": "The code carries spare pieces, so a scanner can rebuild what is missing."
+    },
+    {
+      "type": "text",
+      "body": "<p>There are four levels. They can restore about 7, 15, 25 or 30 percent of the code. Higher levels mean more spare data, so less room for your message.</p><p>But where the damage is matters. If a corner square is ruined, the scanner may not even start.</p>"
+    },
+    {
+      "type": "guess",
+      "question": "You are printing a QR code on a market sign that will be rained on and scuffed. Which error-correction level would be wiser?",
+      "options": [
+        "The lowest level to fit more data",
+        "A higher level, so damage is repaired",
+        "It does not matter"
+      ],
+      "answer": 1,
+      "reveal": "Higher levels trade space for safety. For rough outdoor use, safety is the better choice."
+    },
+    {
+      "type": "chapter",
+      "title": "Who owns a square?"
+    },
+    {
+      "type": "text",
+      "body": "<p>Denso Wave held patents on the technology. But the company chose not to enforce a key patent for standard QR codes, and the code is free to use if it follows ISO/IEC standards.</p><p>The company kept the name \"QR Code\" as a registered trademark.</p>"
+    },
+    {
+      "type": "photo",
+      "src": "artist.jpg",
+      "alt": "A close-up of a dark label on a grey concrete block. It names an artwork and its size and has a square QR code on the right for visitors to scan.",
+      "caption": "A QR code on an art gallery plaque. Scan it, and you can read more about the artwork.",
+      "credit": "Mayarionearth",
+      "creditUrl": "https://commons.wikimedia.org/wiki/File:Artist_work_QR_code.jpg",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "type": "text",
+      "body": "<p>Because it was free, it spread everywhere: tickets, menus, product tracing, Wi-Fi passwords. In China and India, QR codes became a main way to pay on a phone.</p><p>A tiny square invented to track bolts ended up in shops, buses and schools.</p>"
+    },
+    {
+      "type": "myth",
+      "myth": "A QR code is a picture that only looks like a link, so scanning is always harmless.",
+      "truth": "A QR code is just a way to carry text. That text can be a link to a bad site. The code itself cannot tell you if the link is safe."
+    },
+    {
+      "type": "chapter",
+      "title": "Can a square lie?"
+    },
+    {
+      "type": "art",
+      "src": "sticker.svg",
+      "alt": "A purple picture of a PAY HERE board with a QR code and a yellow label saying fake sticker over one corner. A question below asks if it is printed or stuck on top.",
+      "caption": "Crooks stick their own codes over real ones. Check the sticker."
+    },
+    {
+      "type": "text",
+      "body": "<p>Wikipedia describes cases where criminals put their own QR codes over real ones, for example on parking meters, so payments went to the wrong place.</p><p>Phishing emails also hide links in QR codes. In 2026 the numbers reported rose sharply, from about 8 million to 19 million in two months.</p>"
+    },
+    {
+      "type": "big",
+      "text": "Three habits keep you safe."
+    },
+    {
+      "type": "text",
+      "body": "<p>So scan with care. Look at the link before you open it. Check that a code is not a sticker on top of another. Never type a password after a surprise scan.</p><p>The square is neutral. What it points to is up to you to check.</p>"
+    },
+    {
+      "type": "big",
+      "text": "A QR code is a door. Look before you walk through."
+    },
+    {
+      "type": "recap",
+      "items": [
+        "Denso Wave built the QR code in 1994 to track car parts, using a grid that holds far more than a barcode.",
+        "Three corner squares tell a scanner which way up the code is, so it can be scanned from any angle.",
+        "Error correction lets a damaged code still work, at the cost of space for data.",
+        "Anyone can use QR codes free, but criminals can put fake ones on top of real ones, so check before you scan."
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Why did the factory need something better than a barcode?",
+      "options": [
+        "Barcodes were too colourful",
+        "A barcode holds only a short number, and the parts needed more data",
+        "Workers disliked stripes"
+      ],
+      "answer": 1,
+      "explanation": "Needs drive invention. A better label meant fewer scans and fewer mistakes."
+    },
+    {
+      "question": "Why does a QR code have three big squares in its corners?",
+      "options": [
+        "They hold the message",
+        "They are a company logo",
+        "They help a scanner find which way up the code is"
+      ],
+      "answer": 2,
+      "explanation": "A good design makes the hard part, finding the code, easy for a machine."
+    },
+    {
+      "question": "A QR code on a bus stop is scratched in one corner. Which element, if damaged, is most likely to stop it scanning?",
+      "options": [
+        "One of the three big corner squares",
+        "A small part in the middle",
+        "A white gap"
+      ],
+      "answer": 0,
+      "explanation": "The finder squares are the way in. Spare data cannot help if the scanner cannot find the code."
+    },
+    {
+      "question": "What does error correction trade away to give you safety?",
+      "options": [
+        "The colour",
+        "Some room for your message",
+        "The finder squares"
+      ],
+      "answer": 1,
+      "explanation": "More repair data means less space for the message. Engineers always trade one good thing for another."
+    },
+    {
+      "question": "You run a small shop. Your code will be on a stand in the sun and rain. What do you do?",
+      "options": [
+        "Use the lowest level to fit more text",
+        "Use a higher error-correction level and test it on a few phones",
+        "Print it tiny"
+      ],
+      "answer": 1,
+      "explanation": "Test in real conditions. A code that works on your desk may fail in the market."
+    },
+    {
+      "question": "Denso Wave chose not to enforce a key patent. What effect did this have?",
+      "options": [
+        "Nobody made codes",
+        "QR codes stayed rare",
+        "QR codes spread widely because anyone could use them freely"
+      ],
+      "answer": 2,
+      "explanation": "Giving away a standard can grow a market bigger than any one company could."
+    },
+    {
+      "question": "Why is a QR code on a parking meter or shop counter a possible risk?",
+      "options": [
+        "A criminal can stick a fake code over the real one",
+        "The code might fall off",
+        "It uses electricity"
+      ],
+      "answer": 0,
+      "explanation": "Trust the place, not just the square. A sticker costs a criminal almost nothing."
+    },
+    {
+      "question": "A stranger sends you a QR code by email saying your account is locked. What should you do?",
+      "options": [
+        "Forward it to friends",
+        "Scan it quickly",
+        "Not scan it, and contact the company using a number or site you already trust"
+      ],
+      "answer": 2,
+      "explanation": "Urgency is a trick. Real companies do not need you to rush."
+    },
+    {
+      "question": "Why can a QR code hold much more than a barcode?",
+      "options": [
+        "It is bigger always",
+        "It stores data across and down, in a grid",
+        "It uses sound"
+      ],
+      "answer": 1,
+      "explanation": "Two directions of data multiply the space. This is why a small square can carry a web address."
+    },
+    {
+      "question": "Before opening a link from a QR code, what is the best habit?",
+      "options": [
+        "Read the web address your phone shows and check that it looks right",
+        "Open it at once",
+        "Hide the screen"
+      ],
+      "answer": 0,
+      "explanation": "Most phones show the address before opening. That small pause can save you money."
+    },
+    {
+      "question": "A school in Lagos wants QR codes on its notice board to link to exam timetables. What would make this safer?",
+      "options": [
+        "Use no codes",
+        "Leave them open for anyone to change",
+        "Print the codes inside a locked glass case or on tamper-proof labels"
+      ],
+      "answer": 2,
+      "explanation": "Protect the place where the code lives. A locked case stops sticker swaps."
+    }
+  ]
+}

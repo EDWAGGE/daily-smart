@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#fde68a"/>
+<rect x="60" y="60" width="300" height="300" rx="30" fill="#fff" stroke="#1e1b4b" stroke-width="8"/>
+<circle cx="210" cy="210" r="115" fill="#e0f2fe" stroke="#1e1b4b" stroke-width="8"/>
+<path d="M210 210 L210 120 M210 210 L270 240" stroke="#1e1b4b" stroke-width="10" stroke-linecap="round"/>
+<circle cx="210" cy="210" r="10" fill="#1e1b4b"/>
+<text x="210" y="410" font-size="36" font-weight="bold" fill="#1e1b4b" text-anchor="middle">Phone clock</text>
+<text x="210" y="460" font-size="34" fill="#1e1b4b" text-anchor="middle">10:00:00.07</text>
+<rect x="440" y="60" width="300" height="300" rx="30" fill="#1e1b4b" stroke="#1e1b4b" stroke-width="8"/>
+<circle cx="590" cy="210" r="115" fill="#fcd34d" stroke="#fff" stroke-width="8"/>
+<path d="M590 210 L590 120 M590 210 L640 170" stroke="#1e1b4b" stroke-width="10" stroke-linecap="round"/>
+<circle cx="590" cy="210" r="10" fill="#1e1b4b"/>
+<text x="590" y="410" font-size="36" font-weight="bold" fill="#1e1b4b" text-anchor="middle">Message stamp</text>
+<text x="590" y="460" font-size="34" fill="#1e1b4b" text-anchor="middle">10:00:00.00</text>
+<path d="M360 210 H440" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+<text x="400" y="525" font-size="34" font-weight="bold" fill="#be123c" text-anchor="middle">gap = travel time</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+<rect width="800" height="560" fill="#fef3c7"/>
+<g stroke="#431407" stroke-width="8" stroke-linejoin="round">
+<path d="M80 160 H420 V300 H80Z" fill="#fb923c"/>
+<path d="M420 160 H720 V300 H420Z" fill="#fbbf24"/>
+<path d="M80 300 H300 V440 H80Z" fill="#a3e635"/>
+<path d="M300 300 H720 V440 H300Z" fill="#38bdf8"/>
+</g>
+<g transform="translate(0,-14)">
+<path d="M80 160 H420 V300 H80Z" fill="none"/>
+</g>
+<rect x="80" y="30" width="640" height="80" rx="40" fill="#431407"/>
+<text x="400" y="85" font-size="40" font-weight="bold" fill="#fde047" text-anchor="middle">One empire, many pieces</text>
+<g font-size="36" font-weight="bold" fill="#431407" text-anchor="middle">
+<text x="250" y="245">General 1</text><text x="570" y="245">General 2</text><text x="190" y="385">General 3</text><text x="510" y="385">General 4</text></g>
+<text x="400" y="510" font-size="34" font-weight="bold" fill="#431407" text-anchor="middle">His generals fought over the cake</text>
+</svg>
